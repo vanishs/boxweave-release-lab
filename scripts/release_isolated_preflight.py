@@ -19,7 +19,7 @@ import release_version_plan as policy
 def inspect(config,token):
     target=isolated_config(config)
     transport=Transport(token,repository=target)
-    transport.require_write_access()  # read-only repo metadata
+    transport.verify_installation_scope()  # read-only; no Contents write proof
     api=GithubIntentAPI(transport,repository=target)
     head=api.protected_head()
     sha,data=RemoteStore(transport,repository=target).read()

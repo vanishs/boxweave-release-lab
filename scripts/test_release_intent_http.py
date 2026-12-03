@@ -70,24 +70,41 @@ class IsolatedInstallationTests(unittest.TestCase):
         repo={"full_name":target.name,"id":target.id}
         return t,repo,json
 
-    def test_missing_push_requires_exact_single_installation_scope(self):
-        t,repo,j=self.make()
-        t._opener.open.side_effect=[Response(j.dumps(repo).encode()),
-            Response(j.dumps({"total_count":1,"repositories":[repo]}).encode())]
-        t.require_write_access()
-        self.assertTrue(t._write_verified)
-        self.assertEqual(t._opener.open.call_args.args[0].full_url,
-                         "https://api.github.com/installation/repositories?per_page=100&page=1")
-
-    def test_wrong_identity_or_explicit_denial_rejected(self):
-        for record in ({"full_name":"example/other","id":123456},
-                       {"full_name":"example/fixture","id":123456,"permissions":{"push":False}}):
+    def test_contents_write_proof_with_absent_or_false_push(self):
+        import hashlib
+        raw=b'{"format":1,"intents":{}}\n'
+        sha=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+        for field in ({},{"permissions":{"push":False}}):
             t,repo,j=self.make()
-            t._opener.open.return_value=Response(j.dumps(record).encode())
-            with self.assertRaises(ValueError):
+            t._opener.open.side_effect=[Response(j.dumps({**repo,**field}).encode()),
+                Response(j.dumps({"total_count":1,"repositories":[repo]}).encode()),
+                Response(j.dumps({"sha":sha}).encode())]
+            t.require_write_access()
+            self.assertTrue(t._write_verified)
+            self.assertEqual(t._opener.open.call_args_list[1].args[0].full_url,
+                             "https://api.github.com/installation/repositories?per_page=100&page=1")
+            request=t._opener.open.call_args.args[0]
+            self.assertEqual(request.full_url,t.repository.api+"git/blobs")
+            self.assertEqual(request.get_method(),"POST")
+
+    def test_wrong_identity_rejected(self):
+        t,repo,j=self.make()
+        t._opener.open.return_value=Response(j.dumps({"full_name":"example/other","id":123456}).encode())
+        with self.assertRaises(ValueError):
+            t.require_write_access()
+        self.assertFalse(t._write_verified)
+        t._opener.open.assert_called_once()
+
+    def test_actual_contents_denial_or_wrong_blob_refused(self):
+        for denied in (urllib.error.HTTPError("https://example.invalid",403,"denied",{},None),
+                       Response(b'{"sha":"wrong"}')):
+            t,repo,j=self.make()
+            t._opener.open.side_effect=[Response(j.dumps(repo).encode()),
+                Response(j.dumps({"total_count":1,"repositories":[repo]}).encode()),denied]
+            with self.assertRaises((ValueError,RequestFailed)):
                 t.require_write_access()
             self.assertFalse(t._write_verified)
-            t._opener.open.assert_called_once()
+            self.assertEqual(t._opener.open.call_count,3)
 
     def test_multi_repository_or_wrong_installation_rejected(self):
         for scope in ({"total_count":2,"repositories":[]},
