@@ -1,0 +1,20 @@
+name: Isolated preparation quality gate
+on:
+  pull_request:
+    branches: [v1]
+  push:
+    branches: [v1]
+permissions:
+  contents: read
+jobs:
+  quality-gate:
+    name: quality-gate
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify fixture identity and controller regression
+        run: |
+          python3 -c 'import json,os; x=json.load(open("isolated-repository.json")); assert x["repository"] == os.environ["GITHUB_REPOSITORY"] and str(x["repository_id"]) == os.environ["GITHUB_REPOSITORY_ID"]'
+          python3 -m unittest discover -s scripts -p 'test_release_intent*.py' -q
