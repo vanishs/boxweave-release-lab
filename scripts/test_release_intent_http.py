@@ -59,5 +59,45 @@ class TransportTests(unittest.TestCase):
             self.t.pages("commits/"+"a"*40+"/check-runs", collection="check_runs")
 
 
+
+class IsolatedInstallationTests(unittest.TestCase):
+    def make(self):
+        from release_repository import Repository
+        import json
+        target=Repository("example/fixture",123456,True)
+        t=Transport("fixture-token",repository=target)
+        t._opener=Mock()
+        repo={"full_name":target.name,"id":target.id}
+        return t,repo,json
+
+    def test_missing_push_requires_exact_single_installation_scope(self):
+        t,repo,j=self.make()
+        t._opener.open.side_effect=[Response(j.dumps(repo).encode()),
+            Response(j.dumps({"total_count":1,"repositories":[repo]}).encode())]
+        t.require_write_access()
+        self.assertTrue(t._write_verified)
+        self.assertEqual(t._opener.open.call_args.args[0].full_url,
+                         "https://api.github.com/installation/repositories?per_page=100&page=1")
+
+    def test_wrong_identity_or_explicit_denial_rejected(self):
+        for record in ({"full_name":"example/other","id":123456},
+                       {"full_name":"example/fixture","id":123456,"permissions":{"push":False}}):
+            t,repo,j=self.make()
+            t._opener.open.return_value=Response(j.dumps(record).encode())
+            with self.assertRaises(ValueError):
+                t.require_write_access()
+            self.assertFalse(t._write_verified)
+            t._opener.open.assert_called_once()
+
+    def test_multi_repository_or_wrong_installation_rejected(self):
+        for scope in ({"total_count":2,"repositories":[]},
+                      {"total_count":1,"repositories":[{"full_name":"example/foreign","id":987}]}):
+            t,repo,j=self.make()
+            t._opener.open.side_effect=[Response(j.dumps(repo).encode()),Response(j.dumps(scope).encode())]
+            with self.assertRaises(ValueError):
+                t.require_write_access()
+            self.assertFalse(t._write_verified)
+
+
 if __name__ == "__main__":
     unittest.main()

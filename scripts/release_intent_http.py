@@ -41,14 +41,15 @@ class Transport:
         self._opener = urllib.request.build_opener(NoRedirect)
 
     def _request(self, method, path, data=None, query=None):
-        allowed = ((method == "GET" and (path == "" or READ.fullmatch(path)))
+        allowed = ((method == "GET" and (path == "" or READ.fullmatch(path) or (self.repository.isolated and path == "@installation/repositories")))
                    or (method == "POST" and path in POST)
                    or (method == "PUT" and PUT.fullmatch(path))
                    or (method == "PATCH" and path == "git/refs/heads/release-intent-journal"))
         policy.require(allowed, "unsupported release preparation endpoint")
         if method!="GET" and self.repository.isolated:
             policy.require(self._write_verified,"isolated scoped write access not established")
-        url = self.repository.api + path if path else self.repository.api.rstrip("/")
+        url = ("https://api.github.com/installation/repositories" if path == "@installation/repositories"
+               else self.repository.api + path if path else self.repository.api.rstrip("/"))
         if query:
             url += "?" + urllib.parse.urlencode(query)
         raw = None if data is None else policy.json_bytes(data)
@@ -73,7 +74,29 @@ class Transport:
 
     def require_write_access(self):
         repo = self.get("")
-        self.repository.verify(repo,write=True)
+        if not self.repository.isolated:
+            self.repository.verify(repo,write=True)
+        else:
+            # An installation token may omit the user-centric push field.
+            # Verify the exact repository and single-repository token scope.
+            # Actual REST mutations still require GitHub's Contents/PR write
+            # authorization; this is not proof of successful write access.
+            identity = (repo.get("full_name")==self.repository.name and
+                        repo.get("id")==self.repository.id)
+            permissions=repo.get("permissions",{})
+            policy.require(isinstance(permissions,dict),"invalid repository permissions metadata")
+            push=permissions.get("push")
+            print("FIXTURE_REPO_PREFLIGHT", "identity_matches="+str(identity),
+                  "push_field="+("absent" if "push" not in permissions else str(push is True)))
+            self.repository.verify(repo)
+            policy.require("push" not in permissions or push is True,
+                           "explicit repository push permission not established")
+            scope=self._request("GET","@installation/repositories",query={"per_page":100,"page":1})
+            repos=scope.get("repositories")
+            policy.require(scope.get("total_count")==1 and isinstance(repos,list) and len(repos)==1,
+                           "fixture token must be scoped to exactly one repository")
+            self.repository.verify(repos[0])
+            print("FIXTURE_INSTALLATION_SCOPE_VERIFIED; actual write authorization still to be tested")
         self._write_verified=True
 
     def pages(self, path, collection=None, **query):
