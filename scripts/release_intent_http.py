@@ -5,6 +5,7 @@ Do not follow redirects, retry writes or interpret an ambiguous error as absence
 """
 from __future__ import annotations
 
+import hashlib
 import re
 import urllib.error
 import urllib.parse
@@ -72,31 +73,41 @@ class Transport:
     def get(self, path):
         return self._request("GET", path)
 
+    def verify_installation_scope(self):
+        policy.require(self.repository.isolated,"isolated installation scope only")
+        repo=self.get("")
+        self.repository.verify(repo)
+        permissions=repo.get("permissions",{})
+        policy.require(isinstance(permissions,dict),"invalid repository permissions metadata")
+        print("FIXTURE_REPO_PREFLIGHT identity_matches=True",
+              "push_field="+("absent" if "push" not in permissions else str(permissions["push"] is True)))
+        scope=self._request("GET","@installation/repositories",query={"per_page":100,"page":1})
+        repos=scope.get("repositories")
+        policy.require(scope.get("total_count")==1 and isinstance(repos,list) and len(repos)==1,
+                       "fixture token must be scoped to exactly one repository")
+        self.repository.verify(repos[0])
+        print("FIXTURE_INSTALLATION_SCOPE_VERIFIED")
+
     def require_write_access(self):
-        repo = self.get("")
+        self._write_verified=False
         if not self.repository.isolated:
-            self.repository.verify(repo,write=True)
+            self.repository.verify(self.get(""),write=True)
         else:
-            # An installation token may omit the user-centric push field.
-            # Verify the exact repository and single-repository token scope.
-            # Actual REST mutations still require GitHub's Contents/PR write
-            # authorization; this is not proof of successful write access.
-            identity = (repo.get("full_name")==self.repository.name and
-                        repo.get("id")==self.repository.id)
-            permissions=repo.get("permissions",{})
-            policy.require(isinstance(permissions,dict),"invalid repository permissions metadata")
-            push=permissions.get("push")
-            print("FIXTURE_REPO_PREFLIGHT", "identity_matches="+str(identity),
-                  "push_field="+("absent" if "push" not in permissions else str(push is True)))
-            self.repository.verify(repo)
-            policy.require("push" not in permissions or push is True,
-                           "explicit repository push permission not established")
-            scope=self._request("GET","@installation/repositories",query={"per_page":100,"page":1})
-            repos=scope.get("repositories")
-            policy.require(scope.get("total_count")==1 and isinstance(repos,list) and len(repos)==1,
-                           "fixture token must be scoped to exactly one repository")
-            self.repository.verify(repos[0])
-            print("FIXTURE_INSTALLATION_SCOPE_VERIFIED; actual write authorization still to be tested")
+            # Generic repository permissions.push describes a different
+            # authorization model. The installed App's scoped Contents
+            # permission must be proven by GitHub itself. Re-create the
+            # initial journal blob by content address, with no ref changes.
+            self.verify_installation_scope()
+            content='{"format":1,"intents":{}}\n'
+            raw=content.encode()
+            expected=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+            self._write_verified=True
+            try:
+                result=self.post("git/blobs",{"content":content,"encoding":"utf-8"})
+                policy.require(result.get("sha")==expected,"fixture Contents write proof mismatch")
+            finally:
+                self._write_verified=False
+            print("FIXTURE_CONTENTS_WRITE_VERIFIED; PR authorization still to be tested")
         self._write_verified=True
 
     def pages(self, path, collection=None, **query):
