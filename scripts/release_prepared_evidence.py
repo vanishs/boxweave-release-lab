@@ -14,6 +14,7 @@ import release_build_claim as claims
 import release_candidate as candidate
 import release_version_plan as policy
 from release_plan import Github, load_json
+from release_repository import PRODUCTION, Repository
 from pr191_s2_ci_gate import UNMAPPED_N2
 from pr191_s2_witness_map import evaluate, load_map, requirements
 from pr191_n2_evidence_identity import evaluate as n2_identity
@@ -88,13 +89,20 @@ def validate_receipt(receipt,claim,seal,lane,run,attempt):
                        "missing original crosswalk assertions")
 
 
-def collect(api,claim,seal,run_id,attempt,dispatch_source,*,cached=None):
+def collect(api,claim,seal,run_id,attempt,dispatch_source,*,cached=None,repository=PRODUCTION,workflow=WORKFLOW,head_branch="v1"):
+    policy.require(isinstance(repository,Repository),"invalid native repository")
+    if repository.isolated:
+        policy.require(api.repository==repository,"native Actions repository mismatch")
+    else:
+        policy.require(workflow==WORKFLOW and head_branch=="v1","production native workflow mismatch")
     prefix=f"actions/runs/{run_id}/attempts/{attempt}"
     run=api.get(prefix)
     policy.require(run.get("id")==run_id and run.get("run_attempt")==attempt
                    and run.get("head_sha")==dispatch_source
-                   and run.get("path","").split("@",1)[0]==WORKFLOW
-                   and run.get("event")=="workflow_dispatch" and run.get("head_branch")=="v1",
+                   and run.get("path","").split("@",1)[0]==workflow
+                   and run.get("event")=="workflow_dispatch" and run.get("head_branch")==head_branch
+                   and run.get("repository",{}).get("id")==repository.id
+                   and run.get("head_repository",{}).get("id")==repository.id,
                    "wrong original native run")
     jobs=fetch.rows(api.get(prefix+"/jobs?per_page=100"),"jobs")
     arts=fetch.rows(api.get(f"actions/runs/{run_id}/artifacts?per_page=100"),"artifacts")
@@ -122,7 +130,7 @@ def collect(api,claim,seal,run_id,attempt,dispatch_source,*,cached=None):
                            ("id","name","digest","size_in_bytes","created_at","expires_at","expired","workflow_run")),
                        "native receipt metadata drift")
         original=candidate.archive_identity(meta,run,attempt,job,claim["source"],datetime.now(timezone.utc),
-                                             dispatch_source=dispatch_source,max_archive=MAX_RECEIPT)
+                                             dispatch_source=dispatch_source,max_archive=MAX_RECEIPT,repository=repository)
         if cached is None:
             with tempfile.TemporaryDirectory(prefix="boxweave-native-receipt-") as tmp:
                 archive=Path(tmp)/"receipt.zip"
