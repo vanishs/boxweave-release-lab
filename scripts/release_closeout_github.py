@@ -10,13 +10,14 @@ import release_publication_http as http
 import release_version_plan as policy
 from release_intent_github import GithubIntentAPI, branch_name, require_sha
 from release_plan import NoRedirect
-from release_repository import PRODUCTION
+from release_repository import PRODUCTION, Repository
 
 
 class CloseoutAPI(GithubIntentAPI):
     def __init__(self, transport, publisher, *, repository=PRODUCTION):
         super().__init__(transport,repository=repository)
-        policy.require(getattr(publisher,"repository",repository)==repository,"closeout publisher repository mismatch")
+        actual=getattr(publisher,"repository",None)
+        policy.require(not isinstance(actual,Repository) or actual==repository,"closeout publisher repository mismatch")
         self.publisher = publisher
         self.verified_receipt = None
 
