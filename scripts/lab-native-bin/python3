@@ -12,9 +12,9 @@ test "${GITHUB_REPOSITORY_ID:-}" = 1482746081
 test "${GITHUB_EVENT_NAME:-}" = workflow_dispatch
 test "${GITHUB_REF:-}" = refs/heads/test/pr220-native-original
 test "${GITHUB_JOB:-}" = prepared-n2 || test "${GITHUB_JOB:-}" = prepared-s25
-test "$(pwd -P)" = "${BW_EXACT_PRODUCT_ROOT:?}"
-test "$(git rev-parse HEAD)" = f02aee73f4b6a19399fdaf22cffef53570b84d4e
 if [ "${1:-}" = scripts/release_native_input.py ]; then
+  test "$(pwd -P)" = "${BW_EXACT_PRODUCT_ROOT:?}"
+  test "$(git rev-parse HEAD)" = f02aee73f4b6a19399fdaf22cffef53570b84d4e
   shift
   exec "$BW_ORIGINAL_PYTHON" "${BW_NATIVE_HARNESS:?}/scripts/release_native_input.py" "$@"
 fi
