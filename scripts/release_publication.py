@@ -121,15 +121,20 @@ def begin(store, api, row, report, pull_requests, approval, directory, root):
                               publication_stage="TAG_PENDING")
 
 
-def inventory(release, value, *, draft, known_id=None):
-    policy.require(isinstance(release,dict) and candidate.positive(release.get("id"))
-                   and (known_id is None or release["id"]==known_id)
-                   and release.get("tag_name")==value["tag"]
-                   and release.get("target_commitish")==value["source"]
-                   and release.get("name")=="BoxWeave "+value["tag"]
-                   and release.get("draft") is draft
-                   and release.get("prerelease") is value["prerelease"]
-                   and release.get("body")==value["notes"],"foreign or changed release")
+def inventory(release, value, *, draft, tag_source, known_id=None):
+    # GitHub ignores target_commitish when the tag already exists. Source
+    # authority is the independently resolved, direct tag, never that field.
+    policy.require(tag_source==value["source"],"tag/source mismatch")
+    policy.require(isinstance(release,dict) and candidate.positive(release.get("id")),
+                   "missing release identity")
+    for name,expected in (("tag_name",value["tag"]),("name","BoxWeave "+value["tag"]),
+                          ("body",value["notes"])):
+        policy.require(release.get(name)==expected,"foreign or changed release: "+name)
+    policy.require(known_id is None or release["id"]==known_id,"foreign or changed release: id")
+    policy.require(release.get("draft") is draft,"foreign or changed release: draft")
+    policy.require(release.get("prerelease") is value["prerelease"],"foreign or changed release: prerelease")
+    if release.get("target_commitish")!=value["source"]:
+        print("RELEASE_TARGET_COMMITISH_INFORMATIONAL: exact direct tag independently verified")
     result={}
     ids=set()
     for asset in release["assets"]:
@@ -163,11 +168,11 @@ def readback(api, row, value, release):
     rid=row.get("release_id")
     policy.require(candidate.positive(rid) and release["id"]==rid,"unbound public release")
     policy.require(api.read_tag(value["tag"])==value["source"],"tag/source mismatch")
-    auth=inventory(release,value,draft=False,known_id=rid)
+    auth=inventory(release,value,draft=False,known_id=rid,tag_source=api.read_tag(value["tag"]))
     policy.require(set(auth)==set(value["files"]),"incomplete published inventory")
     verify_assets(api,auth,value)
     public=api.public_release(value["tag"])
-    pub=inventory(public,value,draft=False,known_id=rid)
+    pub=inventory(public,value,draft=False,known_id=rid,tag_source=api.public_tag(value["tag"]))
     policy.require(set(pub)==set(auth) and all(pub[k]["id"]==auth[k]["id"] for k in auth),
                    "independent public inventory differs")
     policy.require(api.public_tag(value["tag"])==value["source"],"public tag/source mismatch")
@@ -232,24 +237,24 @@ def advance(store, api, row, directory, root, approval):
         if release is None:
             api.create_draft(tag,source,value["notes"],value["prerelease"])
             release=api.find_release(tag)
-        inv=inventory(release,value,draft=True)
+        inv=inventory(release,value,draft=True,tag_source=api.read_tag(tag))
         policy.require(not inv,"unexpected assets before upload intent")
         return intents.transition(store,row,"PUBLISHING",publication_stage="UPLOAD_PENDING",
                                   release_id=release["id"])
-    inv=inventory(release,value,draft=True,known_id=row["release_id"])
+    inv=inventory(release,value,draft=True,known_id=row["release_id"],tag_source=ref)
     starters=verify_assets(api,inv,value,allow_starter=stage=="UPLOAD_PENDING")
     if stage=="UPLOAD_PENDING":
         if starters:
             name=sorted(starters)[0]
             api.delete_starter(row["release_id"],inv[name]["id"])
-            observed=inventory(api.find_release(tag),value,draft=True,known_id=row["release_id"])
+            observed=inventory(api.find_release(tag),value,draft=True,known_id=row["release_id"],tag_source=api.read_tag(tag))
             policy.require(name not in observed,"starter deletion not verified")
             return row
         missing=sorted(set(value["files"])-set(inv))
         if missing:
             name=missing[0]
             api.upload(row["release_id"],directory/name)
-            observed=inventory(api.find_release(tag),value,draft=True,known_id=row["release_id"])
+            observed=inventory(api.find_release(tag),value,draft=True,known_id=row["release_id"],tag_source=api.read_tag(tag))
             policy.require(name in observed,"upload not verified")
             verify_assets(api,{name:observed[name]},value)
             return row
