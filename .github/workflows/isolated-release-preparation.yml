@@ -9,6 +9,10 @@ on:
         description: "Original isolated intent ID"
         type: string
         required: false
+      recovery:
+        description: "One-time lost-result recovery experiment (preserves the previous intent)"
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -18,13 +22,22 @@ jobs:
   experiment:
     if: github.repository != 'vanishs/boxweave' && github.ref == 'refs/heads/v1' && github.ref_protected
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 40
     environment: isolated-release-preparation
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+      - name: Validate mutually exclusive experiment mode
+        env:
+          RECOVERY: ${{ inputs.recovery }}
+          RESUME: ${{ inputs.resume }}
+        run: |
+          if [ "$RECOVERY" = true ] && [ -n "$RESUME" ]; then
+            echo 'Recovery experiment and original resume are mutually exclusive.' >&2
+            exit 2
+          fi
       - name: Mint fixture-only App token
         id: app
         uses: actions/create-github-app-token@v2
@@ -35,7 +48,28 @@ jobs:
           permission-pull-requests: write
           permission-checks: read
       - name: Advance original isolated version PR
+        if: ${{ !inputs.recovery }}
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
           RESUME: ${{ inputs.resume }}
         run: python3 scripts/release_isolated_experiment.py --config isolated-repository.json --resume "$RESUME"
+      - name: Create original version branch and lose result
+        if: inputs.recovery
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: python3 scripts/release_isolated_recovery.py --phase branch
+      - name: Reconcile branch then create original PR and lose result
+        if: inputs.recovery
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: python3 scripts/release_isolated_recovery.py --phase pr
+      - name: Reconcile PR then perform protected merge and lose result
+        if: inputs.recovery
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: python3 scripts/release_isolated_recovery.py --phase merge
+      - name: Reconcile original merge and verify terminal history
+        if: inputs.recovery
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: python3 scripts/release_isolated_recovery.py --phase finish
