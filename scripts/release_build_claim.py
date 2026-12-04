@@ -7,6 +7,7 @@ from pathlib import Path
 
 import release_intent as intent
 import release_version_plan as policy
+from release_repository import PRODUCTION, Repository
 
 
 def validate(claim):
@@ -58,11 +59,16 @@ def artifact_name(claim, arch=None):
     return f"{prefix}-{claim['intent_id']}-{claim['run_id']}-{claim['attempt']}"
 
 
-def build_context(claim, env):
+def build_context(claim, env, *, repository=PRODUCTION):
     validate(claim)
+    policy.require(isinstance(repository, Repository), "invalid build repository")
+    if repository.isolated:
+        policy.require(env.get("GITHUB_REPOSITORY_ID") == str(repository.id)
+                       and env.get("GITHUB_WORKFLOW_REF") == repository.name + "/.github/workflows/isolated-prepared-candidate.yml@refs/heads/v1",
+                       "wrong isolated build workflow or repository ID")
     policy.require(env.get("GITHUB_ACTIONS") == "true"
                    and env.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
-                   and env.get("GITHUB_REPOSITORY") == "vanishs/boxweave"
+                   and env.get("GITHUB_REPOSITORY") == repository.name
                    and env.get("GITHUB_REF") == "refs/heads/v1"
                    and env.get("GITHUB_REF_PROTECTED") == "true"
                    and env.get("GITHUB_SHA") == claim["dispatch_source"]
