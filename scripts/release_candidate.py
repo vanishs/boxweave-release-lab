@@ -14,6 +14,7 @@ import stat
 import zipfile
 
 import release_version_plan as policy
+from release_repository import PRODUCTION, Repository
 from v1_stable_gate import verify_candidate_assets, read_regular, obj
 from v1_release_manifest import MACHINES, MAX_SCRIPT_ASSET_BYTES
 
@@ -63,12 +64,13 @@ def asset_identity(directory, tag, source, root):
 
 
 def archive_identity(meta, run, attempt, producer_job, source, now, *, dispatch_source=None,
-                     max_archive=MAX_ARCHIVE):
+                     max_archive=MAX_ARCHIVE, repository=PRODUCTION):
+    policy.require(isinstance(repository, Repository), "invalid archive repository")
     event_source = dispatch_source or source
     policy.require(all(positive(x) for x in (run.get("id"), attempt, producer_job.get("id"), meta.get("id")))
                    and run.get("head_sha") == event_source and run.get("run_attempt") == attempt
-                   and run.get("repository", {}).get("id") == REPO_ID
-                   and run.get("head_repository", {}).get("id") == REPO_ID,
+                   and run.get("repository", {}).get("id") == repository.id
+                   and run.get("head_repository", {}).get("id") == repository.id,
                    "invalid original run identity")
     policy.require(producer_job.get("run_id") == run["id"]
                    and producer_job.get("run_attempt") == attempt
@@ -78,8 +80,8 @@ def archive_identity(meta, run, attempt, producer_job, source, now, *, dispatch_
                    "original producer job not verified")
     owner = meta.get("workflow_run")
     policy.require(isinstance(owner, dict) and owner.get("id") == run["id"]
-                   and owner.get("head_sha") == event_source and owner.get("repository_id") == REPO_ID
-                   and owner.get("head_repository_id") == REPO_ID, "artifact run/source mismatch")
+                   and owner.get("head_sha") == event_source and owner.get("repository_id") == repository.id
+                   and owner.get("head_repository_id") == repository.id, "artifact run/source mismatch")
     policy.require(meta.get("expired") is False and timestamp(meta.get("expires_at")) > now,
                    "original artifact expired")
     digest = meta.get("digest", "")
@@ -112,11 +114,13 @@ def artifact_identity(meta, run, attempt, producer_job, source, now):
     return original
 
 
-def prepared_artifact_identity(meta,run,job,claim,now,arch=None):
+def prepared_artifact_identity(meta,run,job,claim,now,arch=None,*,repository=PRODUCTION):
     from release_build_claim import validate,artifact_name
     validate(claim)
+    policy.require(isinstance(repository, Repository), "invalid prepared repository")
+    workflow = ".github/workflows/isolated-prepared-candidate.yml" if repository.isolated else ".github/workflows/v1-release-orchestration.yml"
     policy.require(run.get("id")==claim["run_id"]
-                   and run.get("path","").split("@",1)[0]==".github/workflows/v1-release-orchestration.yml"
+                   and run.get("path","").split("@",1)[0]==workflow
                    and run.get("event")=="workflow_dispatch" and run.get("head_branch")=="v1",
                    "wrong prepared producer context")
     expected_job = "prepared-candidate-package" if arch is None else "prepared-candidate-build-"+arch
@@ -127,8 +131,12 @@ def prepared_artifact_identity(meta,run,job,claim,now,arch=None):
                    "missing exact prepared producer step")
     original=archive_identity(meta,run,claim["attempt"],job,claim["source"],now,
                               dispatch_source=claim["dispatch_source"],
-                              max_archive=MAX_ARCHIVE if arch is None else MAX_BINARY+1024*1024)
-    return {**original,"dispatch_source":claim["dispatch_source"]}
+                              max_archive=MAX_ARCHIVE if arch is None else MAX_BINARY+1024*1024,
+                              repository=repository)
+    receipt = {**original,"dispatch_source":claim["dispatch_source"]}
+    if repository.isolated:
+        receipt["repository_identity"] = repository.plan_identity()
+    return receipt
 
 
 def verify_archive(path, identity, assets):
