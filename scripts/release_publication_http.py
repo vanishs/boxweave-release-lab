@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import re
 import subprocess
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -53,7 +54,12 @@ class HTTP:
             headers["Content-Type"]=content_type
         req=urllib.request.Request(url,data=payload,headers=headers,method=method)
         try:
-            for hop in range(4):
+            # Only GET requests may wait and retry a confirmed rate limit.
+            # A generic 403 is never retried or interpreted as absence.
+            hops=0
+            retries=0
+            deadline=time.monotonic()+180
+            while hops<4:
                 try:
                     with self.opener.open(req,timeout=120) as response:
                         raw=response.read(limit+1)
@@ -61,10 +67,37 @@ class HTTP:
                     return raw
                 except urllib.error.HTTPError as error:
                     status=error.code
-                    target=error.headers.get("Location","") if error.headers else ""
+                    response_headers=error.headers or {}
+                    target=response_headers.get("Location","")
+                    remaining=response_headers.get("X-RateLimit-Remaining","")
+                    reset=response_headers.get("X-RateLimit-Reset","")
+                    retry_after=response_headers.get("Retry-After","")
                     error.close()
+                    if status in (403,429):
+                        # Numeric response headers only; never log tokens, body or signed URLs.
+                        safe=lambda x: x if isinstance(x,str) and x.isascii() and x.isdecimal() and len(x)<=12 else "unknown"
+                        print("RELEASE_API_LIMIT", "status="+str(status),
+                              "authenticated="+str(auth), "remaining="+safe(remaining),
+                              "reset="+safe(reset), "retry_after="+safe(retry_after),flush=True)
+                        delay=None
+                        if safe(retry_after)!="unknown":
+                            delay=max(1,int(retry_after))
+                        if remaining=="0" and safe(reset)!="unknown":
+                            until_reset=max(1,int(reset)-int(time.time())+2)
+                            delay=max(delay or 0,until_reset)
+                        if status==429 and delay is None:
+                            delay=60
+                        if (method=="GET" and req.get_method()=="GET" and
+                                urllib.parse.urlsplit(req.full_url).hostname=="api.github.com"
+                                and retries<2 and delay is not None
+                                and delay<=deadline-time.monotonic()):
+                            retries+=1
+                            print("RELEASE_READ_RATE_LIMIT_WAIT",delay,flush=True)
+                            time.sleep(delay)
+                            continue
                     if not (redirect and method=="GET" and status in (301,302,303,307,308)):
                         raise HttpFailure(method,status) from None
+                    hops+=1
                     parsed=urllib.parse.urlsplit(target)
                     policy.require(parsed.scheme=="https" and parsed.hostname in REDIRECT_HOSTS
                                    and parsed.port in (None,443) and not parsed.username and not parsed.password,
