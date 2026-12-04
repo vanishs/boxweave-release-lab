@@ -1,6 +1,5 @@
-name: isolated prepared candidate acceptance
-# Existing workflow path enables explicit branch dispatch; only read access.
-# This topic branch is not merged: the original protected v1 source remains exact.
+name: isolated original publication and metadata closeout
+# Explicit lab topic dispatch only. Never merge this harness into product v1.
 on:
   workflow_dispatch:
 permissions:
@@ -10,19 +9,13 @@ permissions:
 concurrency:
   group: isolated-release-preparation
   cancel-in-progress: false
-defaults:
-  run:
-    working-directory: product
 jobs:
-  capture:
-    name: verify original sealed candidate claim
+  isolated-publish-closeout:
+    name: exact isolated publication and protected metadata closeout
     if: github.repository == 'vanishs/boxweave-release-lab' && github.repository_id == '1482746081' && github.ref == 'refs/heads/test/pr220-native-original'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    outputs:
-      claim: ${{ steps.capture.outputs.claim }}
-      source: ${{ steps.capture.outputs.source }}
-      seal_sha256: ${{ steps.capture.outputs.seal_sha256 }}
+    timeout-minutes: 45
+    environment: isolated-release-publication
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,137 +27,33 @@ jobs:
           ref: f02aee73f4b6a19399fdaf22cffef53570b84d4e
           path: product
           persist-credentials: false
-      - name: Read original protected source and journal (no writes)
-        id: capture
+      - name: Require separately authorized exact isolated acceptance
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 "$GITHUB_WORKSPACE/harness/scripts/release_isolated_native.py" capture --root . --harness "$GITHUB_WORKSPACE/harness"
-
-  prepared-n2:
-    name: prepared-native-n2-${{ matrix.mode }}
-    needs: capture
-    runs-on: ubuntu-24.04
-    timeout-minutes: 65
-    permissions:
-      contents: read
-      actions: read
-    strategy:
-      fail-fast: false
-      matrix:
-        mode: [scoped-retirement]
-    env:
-      RUNNER_ENVIRONMENT: github-hosted
-      PR178_SCOPED_N2: '1'
-      P2_R3_OFFLINE: ${{ matrix.mode == 'scoped-offline-empty' && 'empty' || matrix.mode == 'scoped-offline-settled' && 'settled' || matrix.mode == 'scoped-offline-original' && 'original' || '' }}
-      PR182_SCOPED_RETIREMENT: ${{ matrix.mode == 'scoped-retirement' && '1' || '0' }}
-      P1B_ACK_CUT: ${{ matrix.mode == 'scoped-create-ack' && 'create' || matrix.mode == 'scoped-delete-ack' && 'delete' || matrix.mode == 'scoped-update-ack' && 'update' || matrix.mode == 'scoped-update-ack-receipt' && 'update-receipt' || '' }}
-      P1B_UPDATE_ACK_WAL: ${{ matrix.mode == 'scoped-update-ack-wal-before' && 'before' || matrix.mode == 'scoped-update-ack-wal-after' && 'after' || '' }}
-      P1B_WAL_CUT: ${{ matrix.mode == 'scoped-create-wal-before' && 'create-before' || matrix.mode == 'scoped-create-wal-after' && 'create-after' || matrix.mode == 'scoped-delete-wal-before' && 'delete-before' || matrix.mode == 'scoped-delete-wal-after' && 'delete-after' || matrix.mode == 'scoped-exec-wal-before' && 'exec-before' || matrix.mode == 'scoped-exec-wal-after' && 'exec-after' || '' }}
-      P1B_S2_EXEC_CRASH: ${{ matrix.mode == 'scoped-exec-crash' && '1' || '0' }}
-      P1B_S2_OVERLAP: ${{ matrix.mode == 'scoped-overlap' && '1' || '0' }}
-      P1B_S2_STOP_ACK: ${{ matrix.mode == 'scoped-stop-ack' && '1' || '0' }}
-      P1B_S2_MALFORMED_EXEC: ${{ matrix.mode == 'scoped-malformed-exec' && '1' || '0' }}
-      P1B_S2_AUTH_RACES: ${{ matrix.mode == 'scoped-auth-races' && '1' || '0' }}
-      P1B_S2_PHYSICAL_QUOTA: ${{ matrix.mode == 'scoped-physical-quota' && '1' || '0' }}
-      P1B_S2_NOQUOTA: ${{ matrix.mode == 'scoped-noquota' && '1' || '0' }}
-      P1B_S2_ALTPOOL: ${{ matrix.mode == 'scoped-altpool' && '1' || '0' }}
-      P1B_S2_UPDATE_TRANSPORT: ${{ matrix.mode == 'scoped-update-transport' && '1' || '0' }}
-      P1B_S2_RETENTION: ${{ matrix.mode == 'scoped-exec-retention' && '1' || '0' }}
-      P1B_S2_NATIVE: ${{ matrix.mode == 'scoped-s2-native' && '1' || '0' }}
-      P1B_S2_OLD_SDK: ${{ matrix.mode == 'scoped-sdk-compat' && '1' || '0' }}
-      PR211_SUITE: ''
-      N2_EVIDENCE_LANE: ${{ matrix.mode }}
-      N2_EXACT_HEAD: ${{ needs.capture.outputs.source }}
-      BW_BUILD_CLAIM: ${{ needs.capture.outputs.claim }}
-      BW_CANDIDATE_SEAL_SHA256: ${{ needs.capture.outputs.seal_sha256 }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-          path: harness
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          ref: f02aee73f4b6a19399fdaf22cffef53570b84d4e
-          path: product
-          persist-credentials: false
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: product/go.mod
-          cache: true
-          cache-dependency-path: product/go.sum
-      - name: Set runner-local artifact paths
+          BOXWEAVE_FIXTURE_PUBLICATION_APPROVAL: ${{ vars.BOXWEAVE_FIXTURE_PUBLICATION_APPROVAL }}
         run: |
-          printf 'BW_RELEASE_ASSETS=%s/original-release-assets\nBW_RELEASE_SEAL=%s/original-release-seal.json\n' "$RUNNER_TEMP" "$RUNNER_TEMP" >> "$GITHUB_ENV"
-      - name: Acquire exact prepared candidate
+          set -eu
+          test "$BOXWEAVE_FIXTURE_PUBLICATION_APPROVAL" = db3de4e4d70ca8be1a5e04d9ded208b58aee600f51b6ae70ffa997db92faf3a3
+      - uses: actions/create-github-app-token@v2
+        id: app
+        with:
+          app-id: ${{ vars.BOXWEAVE_FIXTURE_APP_ID }}
+          private-key: ${{ secrets.BOXWEAVE_FIXTURE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-checks: read
+      - name: Reacquire exact original acceptance, publish and reconcile metadata
+        working-directory: product
         env:
-          GH_TOKEN: ${{ github.token }}
+          BOXWEAVE_FIXTURE_PUBLICATION_APPROVAL: ${{ vars.BOXWEAVE_FIXTURE_PUBLICATION_APPROVAL }}
+          BW_ACTIONS_READ_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
         run: |
           set -eu
-          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/v1" --jq .object.sha)" = "$N2_EXACT_HEAD"
-          python3 "$GITHUB_WORKSPACE/harness/scripts/release_isolated_native.py" acquire --root . --harness "$GITHUB_WORKSPACE/harness" --directory "$BW_RELEASE_ASSETS" --seal "$BW_RELEASE_SEAL"
-      - name: Exact-head native bootstrap, Scoped install, recovery and retirement
-        shell: bash
-        run: |
-          set -euo pipefail
-          export BW_ORIGINAL_PYTHON="$(command -v python3)"
-          export BW_NATIVE_HARNESS="$GITHUB_WORKSPACE/harness"
-          export BW_EXACT_PRODUCT_ROOT="$(pwd -P)"
-          mkdir -p "$RUNNER_TEMP/lab-native-bin"
-          install -m 0755 "$BW_NATIVE_HARNESS/scripts/lab-native-bin/python3" "$RUNNER_TEMP/lab-native-bin/python3"
-          export PATH="$RUNNER_TEMP/lab-native-bin:$PATH"
-          sh scripts/n2_installed_lifecycle.sh | tee "$RUNNER_TEMP/n2-installed.log"
-          python3 scripts/pr191_n2_evidence_identity.py "$RUNNER_TEMP/n2-installed.log" "$N2_EXACT_HEAD"
-      - name: Require original installed lane assertions
-        run: |
-          set -eu
-          export BW_ORIGINAL_PYTHON="$(command -v python3)"
-          export BW_NATIVE_HARNESS="$GITHUB_WORKSPACE/harness"
-          export BW_EXACT_PRODUCT_ROOT="$(pwd -P)"
-          export PATH="$RUNNER_TEMP/lab-native-bin:$PATH"
-          bash "$BW_NATIVE_HARNESS/scripts/pr191_n2_installed_gate.sh"
-      - name: Bind exact candidate and original native receipt
-        id: receipt
-        run: |
-          set -eu
-          python3 "$GITHUB_WORKSPACE/harness/scripts/release_prepared_evidence.py" receipt --seal "$BW_RELEASE_SEAL" --log "$RUNNER_TEMP/n2-installed.log" --lane "$N2_EVIDENCE_LANE" --output "$RUNNER_TEMP/native.json"
-          echo "name=$(python3 -c 'import os,json; c=json.loads(os.environ["BW_BUILD_CLAIM"]);print("prepared-native-"+os.environ["N2_EVIDENCE_LANE"]+"-"+c["intent_id"]+"-"+os.environ["GITHUB_RUN_ID"]+"-"+os.environ["GITHUB_RUN_ATTEMPT"])')" >> "$GITHUB_OUTPUT"
-      - name: Retain exact native receipt
+          python3 "$GITHUB_WORKSPACE/harness/scripts/release_isolated_publication.py" --root . --harness "$GITHUB_WORKSPACE/harness" --output "$RUNNER_TEMP/isolated-publication-delivery.json"
+      - name: Retain exact isolated publication and metadata receipt
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ steps.receipt.outputs.name }}
-          path: ${{ runner.temp }}/native.json
-          if-no-files-found: error
-          retention-days: 30
-
-  prepared-crosswalk:
-    name: isolated exact native crosswalk
-    needs: [capture, prepared-n2]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    permissions:
-      contents: read
-      actions: read
-      checks: read
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-          path: harness
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          ref: f02aee73f4b6a19399fdaf22cffef53570b84d4e
-          path: product
-          persist-credentials: false
-      - name: Reacquire immutable candidate and collect all original native receipts
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 "$GITHUB_WORKSPACE/harness/scripts/release_isolated_native.py" collect --root . --harness "$GITHUB_WORKSPACE/harness" --output "$RUNNER_TEMP/isolated-native-crosswalk.json"
-      - name: Retain isolated core acceptance (not publication authority)
-        uses: actions/upload-artifact@v4
-        with:
-          name: isolated-native-crosswalk-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/isolated-native-crosswalk.json
+          name: isolated-publication-delivery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/isolated-publication-delivery.json
           if-no-files-found: error
           retention-days: 30
