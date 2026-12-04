@@ -1,0 +1,84 @@
+name: PR225 read-only native approval probe
+on:
+  workflow_dispatch:
+    inputs:
+      expected:
+        description: "Read-only lab approval test (not release)"
+        type: choice
+        options: [approve, reject-attestation]
+        required: true
+        default: approve
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pr225-native-approval-probe
+  cancel-in-progress: false
+jobs:
+  publication-review:
+    name: prepare-exact-publication-review
+    if: github.repository == 'vanishs/boxweave-release-lab' && github.repository_id == '1482746081' && github.ref == 'refs/heads/v1' && github.ref_protected
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          path: lab
+      - uses: actions/checkout@v4
+        with:
+          repository: vanishs/boxweave
+          # Replace once with the exact reviewed candidate commit, not a branch.
+          ref: 8e30ae7948ec60c598db6974fb46d4c12e531664
+          persist-credentials: false
+          path: controller
+      - name: Prepare immutable publication review packet
+        env:
+          ACTIONS_READ_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ inputs.expected }}
+          PYTHONPATH: ${{ github.workspace }}/controller/scripts
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 controller/scripts/release_fixtures/pr225_native_approval_probe.py prepare --root lab --expected "$EXPECTED" --output "$RUNNER_TEMP/publication-review.json"
+      - name: Retain immutable publication review packet
+        uses: actions/upload-artifact@v4
+        with:
+          name: prepared-publication-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/publication-review.json
+          if-no-files-found: error
+          retention-days: 30
+  publish-prepared:
+    # Name is intentionally shared with production packet verifier; no writes.
+    name: protected-exact-candidate-publication
+    needs: publication-review
+    if: github.repository == 'vanishs/boxweave-release-lab' && github.repository_id == '1482746081' && github.ref == 'refs/heads/v1' && github.ref_protected
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: pr225-native-approval-probe
+      url: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          path: lab
+      - uses: actions/checkout@v4
+        with:
+          repository: vanishs/boxweave
+          ref: 8e30ae7948ec60c598db6974fb46d4c12e531664
+          persist-credentials: false
+          path: controller
+      - name: Verify actual protected approval and immutable fixture packet
+        env:
+          ACTIONS_READ_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ inputs.expected }}
+          PYTHONPATH: ${{ github.workspace }}/controller/scripts
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 controller/scripts/release_fixtures/pr225_native_approval_probe.py verify --root lab --expected "$EXPECTED" --output "$RUNNER_TEMP/probe-receipt.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: isolated-native-approval-probe-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/probe-receipt.json
+          if-no-files-found: error
+          retention-days: 30
