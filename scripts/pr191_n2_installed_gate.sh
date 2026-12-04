@@ -269,13 +269,19 @@ if test "$PR182_SCOPED_RETIREMENT" = 1; then
   grep -Fxq PR188_ROUNDTRIP_SCOPED_FRESH_LEDGER_OLD_TOKEN_DENIED=PASS "$RUNNER_TEMP/n2-installed.log"
   grep -Fxq 'PR188_ROUNDTRIP_NETWORK=PASS roundtrip-second' "$RUNNER_TEMP/n2-installed.log"
   grep -Fxq PR188_ROUNDTRIP_SCOPED_REINSTALL_WORKLOAD=PASS "$RUNNER_TEMP/n2-installed.log"
-  case "${GITHUB_REF:-}" in
-    refs/heads/release/*) ;;
-    *)
-      for marker in VERSION_NEGATIVE PREACTIVATION_INTERRUPTION POSTACTIVATION_INTERRUPTION FORWARD_RESUME STATE_CONTINUITY TRAFFIC_CONTINUITY; do
-        grep -Fxq "P2_FORWARD_$marker=PASS" "$RUNNER_TEMP/n2-installed.log"
-      done ;;
-  esac
+  # Match the producer: prepared releases retain their exact installed artifact.
+  # Only the ordinary development producer runs the auxiliary forward-upgrade test.
+  if test -n "${BW_BUILD_CLAIM:-}"; then
+    python3 scripts/release_native_input.py --prepared-tag >/dev/null
+  else
+    case "${GITHUB_REF:-}" in
+      refs/heads/release/*) ;;
+      *)
+        for marker in VERSION_NEGATIVE PREACTIVATION_INTERRUPTION POSTACTIVATION_INTERRUPTION FORWARD_RESUME STATE_CONTINUITY TRAFFIC_CONTINUITY; do
+          grep -Fxq "P2_FORWARD_$marker=PASS" "$RUNNER_TEMP/n2-installed.log"
+        done ;;
+    esac
+  fi
   exit 0
 fi
 if test "$PR178_SCOPED_N2" = 1; then
