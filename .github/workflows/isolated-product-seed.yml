@@ -1,0 +1,63 @@
+name: isolated full product source seed
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: isolated-release-preparation
+  cancel-in-progress: false
+jobs:
+  seed:
+    if: github.repository == 'vanishs/boxweave-release-lab' && github.repository_id == '1482746081' && github.ref == 'refs/heads/v1' && github.ref_protected
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: isolated-release-preparation
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check protected fixture and prior evidence (read only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/branches/v1" |
+            jq -e --arg sha "$GITHUB_SHA" '.protected == true and .commit.sha == $sha' >/dev/null
+          git fetch --no-tags origin refs/heads/release-intent-journal
+          git show FETCH_HEAD:journal.json | python3 -c 'import json,sys; j=json.load(sys.stdin); rows=j["intents"]; expected={"4c2f3fadcb598d842b2d6541545e9b75f4e3c6d3644c0fe546c2a95835f283d8":"1.0.1","35dc4c8fa34427a70c1d65b1c0f197a7eb7344c0a943435ff43cc8e55f0f29eb":"1.0.2"}; assert j["format"]==1 and set(rows)==set(expected) and all(rows[k]["state"]=="SOURCE_READY" and rows[k]["revision"]==6 and rows[k]["plan"]["version"]==v for k,v in expected.items())'
+      - name: Stage exact upstream product tree (no write credential)
+        run: python3 scripts/isolated_product_seed.py
+      - name: Mint fixture-only App token
+        id: app
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.BOXWEAVE_FIXTURE_APP_ID }}
+          private-key: ${{ secrets.BOXWEAVE_FIXTURE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Create one normal isolated source-import PR
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          set -euo pipefail
+          repo=vanishs/boxweave-release-lab
+          branch=test/pr220-import-product-611bc78
+          test "$GITHUB_REPOSITORY" = "$repo"
+          test "$GITHUB_REPOSITORY_ID" = 1482746081
+          gh api /installation/repositories |
+            jq -e '.total_count == 1 and (.repositories | length) == 1 and .repositories[0].full_name == "vanishs/boxweave-release-lab" and .repositories[0].id == 1482746081' >/dev/null
+          gh api "repos/$repo/branches/v1" |
+            jq -e --arg sha "$GITHUB_SHA" '.protected == true and .commit.sha == $sha' >/dev/null
+          gh api "repos/$repo/git/matching-refs/heads/$branch" |
+            jq -e --arg ref "refs/heads/$branch" 'all(.[]; .ref != $ref)' >/dev/null
+          test "$(git branch --show-current)" = "$branch"
+          test "$(git rev-parse HEAD^)" = "$GITHUB_SHA"
+          head=$(git rev-parse HEAD)
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push "https://github.com/$repo.git" "HEAD:refs/heads/$branch"
+          test "$(gh api "repos/$repo/git/ref/heads/$branch" --jq .object.sha)" = "$head"
+          gh api "repos/$repo/branches/v1" |
+            jq -e --arg sha "$GITHUB_SHA" '.protected == true and .commit.sha == $sha' >/dev/null
+          gh api -X POST "repos/$repo/pulls" -f title='test: import exact public product source for isolated release acceptance' -f head="$branch" -f base=v1 -f body='Source import only. Public upstream 611bc787dc12c184593ff0b3392a5ee5b0e269ff, exact included Git blob/mode inventory, fixture VERSION 1.0.2 and workflow/journal preserved. Production workflows excluded. Normal required CI and review before merge. No publication authorization or prepared candidate claim.' |
+            jq -e --arg head "$head" --arg repo "$repo" --arg base "$GITHUB_SHA" 'select(.head.sha == $head and .head.repo.full_name == $repo and .base.sha == $base and .base.repo.full_name == $repo and .state == "open") | {number,html_url,head:.head.sha,base:.base.sha}'
