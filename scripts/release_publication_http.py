@@ -16,6 +16,7 @@ import release_candidate as candidate
 import release_publication as publication
 import release_version_plan as policy
 from release_plan import API, REPO, MAX_RESPONSE, NoRedirect, load_json
+from release_repository import PRODUCTION, Repository
 
 NUMBER = r"[1-9][0-9]*"
 TAG = r"v1\.[0-9]+\.[0-9]+(?:-rc\.[1-9][0-9]*)?"
@@ -33,7 +34,11 @@ class HttpFailure(RuntimeError):
 
 
 class HTTP:
-    def __init__(self, token=None):
+    def __init__(self, token=None, *, repository=PRODUCTION):
+        policy.require(isinstance(repository,Repository),"invalid publication repository")
+        self.repository=repository
+        self.api=repository.api
+        self.upload_base="https://uploads.github.com/repos/"+repository.name+"/releases/"
         policy.require(token is None or (isinstance(token,str) and token and not any(c.isspace() for c in token)),
                        "invalid publication credential")
         self.token=token
@@ -76,7 +81,7 @@ class HTTP:
                  method=="PATCH" and re.fullmatch(r"releases/"+NUMBER,path) or
                  method=="DELETE" and re.fullmatch(r"releases/assets/"+NUMBER,path))
         policy.require(allowed and (not public or method=="GET"),"unsupported release endpoint")
-        url=API+path if path else API.rstrip("/")
+        url=self.api+path if path else self.api.rstrip("/")
         if query:
             url+="?"+urllib.parse.urlencode(query)
         payload=None if data is None else policy.json_bytes(data)
@@ -100,14 +105,14 @@ class HTTP:
     def asset(self,aid,limit):
         policy.require(candidate.positive(aid) and candidate.positive(limit) and limit<=candidate.MAX_BINARY,
                        "invalid asset read")
-        return self._read(API+f"releases/assets/{aid}","GET",None,True,limit,
+        return self._read(self.api+f"releases/assets/{aid}","GET",None,True,limit,
                           "application/octet-stream",True,"application/octet-stream")
 
     def public_asset(self,tag,name):
         policy.parse_tag(tag)
         limit=candidate.candidate_files(tag).get(name)
         policy.require(limit is not None,"unexpected public asset")
-        url=f"https://github.com/{REPO}/releases/download/{tag}/{name}"
+        url=f"https://github.com/{self.repository.name}/releases/download/{tag}/{name}"
         return self._read(url,"GET",None,False,limit,"application/octet-stream",True,"application/octet-stream")
 
     def upload(self,rid,path,limit):
@@ -115,7 +120,7 @@ class HTTP:
         candidate.file_hash(path,limit)
         raw=path.read_bytes()
         policy.require(0<len(raw)<=limit,"invalid upload bytes")
-        url=UPLOAD+str(rid)+"/assets?"+urllib.parse.urlencode({"name":path.name})
+        url=self.upload_base+str(rid)+"/assets?"+urllib.parse.urlencode({"name":path.name})
         reply=self._read(url,"POST",raw,True,MAX_RESPONSE,"application/vnd.github+json",False,"application/octet-stream")
         return load_json(reply)
 
@@ -146,7 +151,11 @@ def verified_pr_delta(http,root,base,source):
 
 
 class Publisher:
-    def __init__(self,http,approval,verify_candidate,*,installation_proof=None):
+    def __init__(self,http,approval,verify_candidate,*,installation_proof=None,repository=PRODUCTION):
+        policy.require(isinstance(repository,Repository),"invalid publisher repository")
+        policy.require(not isinstance(getattr(http,"repository",None),Repository) or http.repository==repository,
+                       "publisher transport repository mismatch")
+        self.repository=repository
         self.http=http
         self.approval=approval
         self.verify_candidate=verify_candidate
@@ -156,12 +165,12 @@ class Publisher:
         policy.require(self.approval is not None and approval==self.approval,"publication authorization missing or changed")
         if self.installation_proof is not None:
             from release_intent_http import Transport
-            from release_repository import PRODUCTION
             proof=self.installation_proof
-            policy.require(isinstance(proof,Transport) and proof.repository==PRODUCTION
+            policy.require(isinstance(proof,Transport) and proof.repository==self.repository
                            and proof._token==self.http.token,"publication credential mismatch")
             proof.require_installation_proof()
             return
+        policy.require(not self.repository.isolated,"isolated publication requires scoped installation proof")
         repo=self.http.json("")
         policy.require(repo.get("id")==candidate.REPO_ID and repo.get("full_name")==REPO
                        and repo.get("permissions",{}).get("push") is True,"publication repo write access unverified")
@@ -198,6 +207,15 @@ class Publisher:
     def public_tag(self,tag): return self._tag(tag,True)
 
     def latest_id(self):
+        if self.repository.isolated:
+            # No invented historical release: establish absence through two complete inventories.
+            auth_rows=self.http.pages("releases")
+            public_rows=self.http.pages("releases",public=True)
+            auth_visible=[r for r in auth_rows if r.get("draft") is False]
+            if not auth_visible and not public_rows:
+                policy.require(all(r.get("draft") is True for r in auth_rows),
+                               "ambiguous isolated release inventory")
+                return 0
         auth=self.http.json("releases/latest")
         pub=self.http.json("releases/latest",public=True)
         policy.require(candidate.positive(pub.get("id")) and pub.get("id")==auth.get("id")
