@@ -53,6 +53,29 @@ class IsolatedNativeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             collect()
 
+    def test_recovery_collects_exact_original_subset(self):
+        x=fixture.PreparedEvidenceTests()
+        x.setUp()
+        self.addCleanup(x.doCleanups)
+        x.api.repository=lab.TARGET
+        x.run.update(path=lab.PATH,head_branch=lab.BRANCH,
+                     repository={"id":lab.TARGET.id},head_repository={"id":lab.TARGET.id})
+        for art in x.arts:
+            art["workflow_run"].update(repository_id=lab.TARGET.id,head_repository_id=lab.TARGET.id)
+        options={"repository":lab.TARGET,"workflow":lab.PATH,"head_branch":lab.BRANCH}
+        others=[lane for lane in native.required_lanes() if lane!=lab.REPAIR_LANE]
+        before=native.collect(x.api,x.claim,x.seal,21,1,fixture.DISPATCH,lanes=others,**options)
+        repaired=native.collect(x.api,x.claim,x.seal,21,1,fixture.DISPATCH,lanes=[lab.REPAIR_LANE],**options)
+        self.assertEqual(len(before),29)
+        self.assertEqual(len(repaired),1)
+        self.assertEqual(len(native.complete_crosswalk(x.claim,x.seal,before+repaired)["lanes"]),30)
+        with self.assertRaises(ValueError):
+            native.complete_crosswalk(x.claim,x.seal,before)
+        with self.assertRaises(ValueError):
+            native.complete_crosswalk(x.claim,x.seal,before+[before[0]])
+        with self.assertRaises(ValueError):
+            native.collect(x.api,x.claim,x.seal,21,1,fixture.DISPATCH,lanes=others)
+
     def test_launcher_delegates_other_scripts(self):
         launcher=Path(__file__).resolve().parent/"lab-native-bin/python3"
         env={**os.environ,**self.env(),"BW_ORIGINAL_PYTHON":"/usr/bin/python3"}
