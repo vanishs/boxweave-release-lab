@@ -27,7 +27,7 @@ class IsolatedNativeTests(unittest.TestCase):
             self.assertEqual(native_input.prepared_tag(Path.cwd(),env),lab.CLAIM["tag"])
             for key,value in (("GITHUB_REPOSITORY_ID","1428014084"),
                               ("GITHUB_REF","refs/heads/v1"),("GITHUB_JOB","prepare"),
-                              ("BW_CANDIDATE_SEAL_SHA256","a"*64")):
+                              ("BW_CANDIDATE_SEAL_SHA256","a"*64)):
                 with self.assertRaises(ValueError):
                     native_input.prepared_tag(Path.cwd(),{**env,key:value})
         with patch.object(native_input.policy,"git",return_value=b"b"*40):
