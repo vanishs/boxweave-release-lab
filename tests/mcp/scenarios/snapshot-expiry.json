@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "id": "snapshot-expiry",
+  "inputs": [
+    "box",
+    "snapshot_expiry"
+  ],
+  "tags": [
+    "native",
+    "archive",
+    "p7"
+  ],
+  "steps": [
+    {
+      "id": "expiry-stop",
+      "tool": "box_stop",
+      "args": {
+        "box_id": "${box}",
+        "idempotency_key": "${run_id}-expiry-stop",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p79-expiry-stop"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 180
+      }
+    },
+    {
+      "id": "expiry-create",
+      "tool": "box_snapshot_apply",
+      "args": {
+        "action": "create",
+        "box_id": "${box}",
+        "name": "${run_id}-expiry",
+        "idempotency_key": "${run_id}-expiry-create",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "capture": {
+        "snapshot": "/operation/snapshot_id"
+      },
+      "coverage": [
+        "p79-expiry-create"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 180
+      }
+    },
+    {
+      "id": "expiry-update",
+      "tool": "box_snapshot_apply",
+      "args": {
+        "action": "update",
+        "box_id": "${box}",
+        "snapshot_id": "${snapshot}",
+        "expires_at": "${snapshot_expiry}",
+        "idempotency_key": "${run_id}-expiry-update",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/operation/native_operation_id",
+          "exists": true
+        }
+      ],
+      "coverage": [
+        "p79-expiry-update"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 180
+      }
+    },
+    {
+      "id": "expiry-readback",
+      "tool": "box_get",
+      "args": {
+        "box_id": "${box}",
+        "view": "snapshots"
+      },
+      "assert": [
+        {
+          "path": "/archive_children/0/id",
+          "equals": "${snapshot}"
+        },
+        {
+          "path": "/archive_children/0/available",
+          "equals": true
+        },
+        {
+          "path": "/archive_children/0/observed_expires_at",
+          "equals": "${snapshot_expiry}"
+        },
+        {
+          "path": "/archive_children/0/box_id",
+          "equals": "${box}"
+        }
+      ],
+      "coverage": [
+        "p79-expiry-readback"
+      ]
+    },
+    {
+      "id": "expiry-delete",
+      "tool": "box_snapshot_apply",
+      "args": {
+        "action": "delete",
+        "box_id": "${box}",
+        "snapshot_id": "${snapshot}",
+        "idempotency_key": "${run_id}-expiry-delete",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p79-expiry-delete"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 180
+      }
+    },
+    {
+      "id": "expiry-absent",
+      "tool": "box_get",
+      "args": {
+        "box_id": "${box}",
+        "view": "snapshots"
+      },
+      "assert": [
+        {
+          "path": "/archive_children/0",
+          "exists": false
+        }
+      ],
+      "coverage": [
+        "p79-expiry-absent"
+      ]
+    },
+    {
+      "id": "expiry-start",
+      "tool": "box_start",
+      "args": {
+        "box_id": "${box}",
+        "idempotency_key": "${run_id}-expiry-start",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p79-expiry-start"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 180
+      }
+    },
+    {
+      "id": "expiry-ready",
+      "tool": "box_wait_ready",
+      "args": {
+        "box_id": "${box}",
+        "checks": [
+          "running",
+          "exec"
+        ],
+        "timeout_seconds": 90,
+        "idempotency_key": "${run_id}-expiry-ready",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/readiness/ready",
+          "equals": true
+        },
+        {
+          "path": "/readiness/guest_exit_code",
+          "equals": 0
+        }
+      ],
+      "coverage": [
+        "p79-expiry-ready"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 180
+      }
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "source": "RECORDED_REAL_MCP_RESULTS_REPLAYED_VIA_LOOPBACK_HTTP_FIXTURE",
+  "native_python_acceptance": false,
+  "runs": [
+    {
+      "mode": "normal",
+      "verdict": "PASS",
+      "completed_steps": 8,
+      "assertions_evaluated": 12,
+      "tool_calls": 8,
+      "records": [
+        {
+          "step": "create",
+          "args": {
+            "mode": "create",
+            "box_id": "9228df0d-d29e-4b24-a5df-94bdcb9646b1",
+            "path": "/root/suite-research-proof.txt",
+            "content_text": "suite-research-marker\n",
+            "idempotency_key": "suite-research-1202-file-create",
+            "work_ref": "suite-research-1202"
+          },
+          "checks": [
+            true
+          ]
+        },
+        {
+          "step": "read",
+          "args": {
+            "mode": "text",
+            "box_id": "9228df0d-d29e-4b24-a5df-94bdcb9646b1",
+            "path": "/root/suite-research-proof.txt"
+          },
+          "checks": [
+            true,
+            true
+          ]
+        },
+        {
+          "step": "artifact",
+          "args": {
+            "action": "from_file",
+            "source_box_id": "9228df0d-d29e-4b24-a5df-94bdcb9646b1",
+            "source_path": "/root/suite-research-proof.txt",
+            "idempotency_key": "suite-research-1202-artifact",
+            "work_ref": "suite-research-1202"
+          },
+          "checks": [
+            true
+          ]
+        },
+        {
+          "step": "artifact_detail",
+          "args": {
+            "mode": "detail",
+            "artifact_id": "43e3e7e4cb55f5a611ededab18ca5e2a"
+          },
+          "checks": [
+            true,
+            true
+          ]
+        },
+        {
+          "step": "transfer",
+          "args": {
+            "mode": "from_artifact",
+            "artifact_id": "43e3e7e4cb55f5a611ededab18ca5e2a",
+            "destination": {
+              "box_id": "9228df0d-d29e-4b24-a5df-94bdcb9646b1",
+              "path": "/root/suite-research-copy.txt"
+            },
+            "idempotency_key": "suite-research-1202-copy",
+            "work_ref": "suite-research-1202"
+          },
+          "checks": [
+            true
+          ]
+        },
+        {
+          "step": "verify",
+          "args": {
+            "mode": "text",
+            "box_id": "9228df0d-d29e-4b24-a5df-94bdcb9646b1",
+            "path": "/root/suite-research-copy.txt"
+          },
+          "checks": [
+            true,
+            true
+          ]
+        },
+        {
+          "step": "refuse_existing",
+          "args": {
+            "mode": "from_artifact",
+            "artifact_id": "43e3e7e4cb55f5a611ededab18ca5e2a",
+            "destination": {
+              "box_id": "9228df0d-d29e-4b24-a5df-94bdcb9646b1",
+              "path": "/root/suite-research-copy.txt"
+            },
+            "idempotency_key": "suite-research-1202-copy-negative",
+            "work_ref": "suite-research-1202"
+          },
+          "checks": [
+            true,
+            true
+          ]
+        },
+        {
+          "step": "cleanup",
+          "args": {
+            "action": "delete",
+            "artifact_id": "43e3e7e4cb55f5a611ededab18ca5e2a",
+            "idempotency_key": "suite-research-1202-artifact-delete",
+            "work_ref": "suite-research-1202"
+          },
+          "checks": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "bad_hash",
+      "verdict": "ASSERTION_FAILED",
+      "completed_steps": 3,
+      "assertions_evaluated": 6,
+      "tool_calls": 4,
+      "records": [
+        {
+          "step": "create",
+          "args": {
+            "mode": "create",
+            "box_id": "9228df0d-d29e-4b24-a5df-94bdcb9646b1",
+            "path": "/root/suite-research-proof.txt",
+            "content_text": "suite-research-marker\n",
+            "idempotency_key": "suite-research-1202-file-create",
+            "work_ref": "suite-research-1202"
+          },
+          "checks": [
+            true
+          ]
+        },
+        {
+          "step": "read",
+          "args": {
+            "mode": "text",
+            "box_id": "9228df0d-d29e-4b24-a5df-94bdcb9646b1",
+            "path": "/root/suite-research-proof.txt"
+          },
+          "checks": [
+            true,
+            true
+          ]
+        },
+        {
+          "step": "artifact",
+          "args": {
+            "action": "from_file",
+            "source_box_id": "9228df0d-d29e-4b24-a5df-94bdcb9646b1",
+            "source_path": "/root/suite-research-proof.txt",
+            "idempotency_key": "suite-research-1202-artifact",
+            "work_ref": "suite-research-1202"
+          },
+          "checks": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "unknown",
+      "verdict": "BLOCKED_UNKNOWN",
+      "completed_steps": 0,
+      "assertions_evaluated": 0,
+      "tool_calls": 1,
+      "records": []
+    }
+  ],
+  "extra_checks": [
+    "typed variable",
+    "strict boolean/integer equality",
+    "missing variable rejected"
+  ]
+}

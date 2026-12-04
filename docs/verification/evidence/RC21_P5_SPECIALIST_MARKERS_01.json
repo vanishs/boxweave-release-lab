@@ -1,0 +1,428 @@
+{
+  "source": "GitHub Actions decoded job logs; selected exact timestamped outcome lines only",
+  "lanes": [
+    {
+      "id": "queued-cancel",
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "run_id": 47006086030,
+      "job_id": 143911476502,
+      "checks": [
+        {
+          "marker": "S2_NATIVE_QUEUED_UNDISPATCHED_CANCEL_NO_NATIVE_EFFECT=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:52:19.5948275Z",
+              "line": "S2_NATIVE_QUEUED_UNDISPATCHED_CANCEL_NO_NATIVE_EFFECT=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_NATIVE_EXEC_UNSUPPORTED_CANCEL_TRUTHFUL=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:52:19.5964188Z",
+              "line": "S2_NATIVE_EXEC_UNSUPPORTED_CANCEL_TRUTHFUL=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_NATIVE_CANCELLED_LONG_POLL_IS_READ_ONLY=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:52:19.5963999Z",
+              "line": "S2_NATIVE_CANCELLED_LONG_POLL_IS_READ_ONLY=PASS"
+            }
+          ]
+        }
+      ],
+      "verdict": "VERIFIED_HISTORICAL_MARKERS"
+    },
+    {
+      "id": "physical-quota",
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "run_id": 47006086030,
+      "job_id": 143911476767,
+      "checks": [
+        {
+          "marker": "S2_MCP_QUOTA_NEAR_LIMIT_SAFE_MOUNT=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:32.0782240Z",
+              "line": "S2_MCP_QUOTA_NEAR_LIMIT_SAFE_MOUNT=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_MCP_REAL_GUEST_QUOTA_ORIGINAL_RECEIPT_OUTPUT_EXIT_ONE=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:34.2854795Z",
+              "line": "S2_MCP_REAL_GUEST_QUOTA_ORIGINAL_RECEIPT_OUTPUT_EXIT_ONE=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_MCP_NATIVE_OUTPUT_404_TYPED_WITHOUT_FALSE_EXPIRY=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:34.6118182Z",
+              "line": "S2_MCP_NATIVE_OUTPUT_404_TYPED_WITHOUT_FALSE_EXPIRY=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_QUOTA_FIXED_LEDGER_AND_NATIVE_ABSENCE=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:38.2596088Z",
+              "line": "P1B_SCOPED_QUOTA_FIXED_LEDGER_AND_NATIVE_ABSENCE=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_INDEPENDENT_EDQUOT_REAL_KERNEL_REFUSAL=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:46.4212652Z",
+              "line": "P1B_SCOPED_INDEPENDENT_EDQUOT_REAL_KERNEL_REFUSAL=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_DIRECT_QUOTA_FIXED_LEDGER_AND_NATIVE_ABSENCE=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:55.2399091Z",
+              "line": "P1B_SCOPED_DIRECT_QUOTA_FIXED_LEDGER_AND_NATIVE_ABSENCE=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_NATIVE_GUEST_QUOTA_SPACE_RECOVERED_AND_FIXTURE_REMOVED=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:55.2459263Z",
+              "line": "S2_NATIVE_GUEST_QUOTA_SPACE_RECOVERED_AND_FIXTURE_REMOVED=PASS"
+            }
+          ]
+        }
+      ],
+      "verdict": "VERIFIED_HISTORICAL_MARKERS"
+    },
+    {
+      "id": "noquota",
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "run_id": 47006086030,
+      "job_id": 143911477282,
+      "checks": [
+        {
+          "marker": "P1B_SCOPED_NOQUOTA_SEPARATE_EXT4_NO_PROJECT_QUOTA=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:51:42.3972341Z",
+              "line": "P1B_SCOPED_NOQUOTA_SEPARATE_EXT4_NO_PROJECT_QUOTA=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_NOQUOTA_INSTALLED_ROOT_AND_RESTRICTED_WARNING=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:51:50.2448198Z",
+              "line": "P1B_SCOPED_NOQUOTA_INSTALLED_ROOT_AND_RESTRICTED_WARNING=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_NOQUOTA_INSTALLED_LIFECYCLE_NATIVE_ABSENCE=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:52:05.7729029Z",
+              "line": "P1B_SCOPED_NOQUOTA_INSTALLED_LIFECYCLE_NATIVE_ABSENCE=PASS"
+            }
+          ]
+        }
+      ],
+      "verdict": "VERIFIED_HISTORICAL_MARKERS"
+    },
+    {
+      "id": "auth-races",
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "run_id": 47006086030,
+      "job_id": 143911477121,
+      "checks": [
+        {
+          "marker": "S2_P1_INSTALLED_OPERATION_LIST_POST_QUERY_PRE_RESPONSE_REVOKED_NO_LEAK=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:52:57.7904552Z",
+              "line": "S2_P1_INSTALLED_OPERATION_LIST_POST_QUERY_PRE_RESPONSE_REVOKED_NO_LEAK=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_P1_INSTALLED_OPERATION_LIST_POST_QUERY_PRE_RESPONSE_EXPIRED_NO_LEAK=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:53:06.0731439Z",
+              "line": "S2_P1_INSTALLED_OPERATION_LIST_POST_QUERY_PRE_RESPONSE_EXPIRED_NO_LEAK=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_P1_FOUR_REAL_MCP_NATIVE_PRIVATE_READ_BEARER_REVOKE_NO_LEAK=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:53:51.8809048Z",
+              "line": "S2_P1_FOUR_REAL_MCP_NATIVE_PRIVATE_READ_BEARER_REVOKE_NO_LEAK=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_P1_FOUR_REAL_MCP_NATIVE_PRIVATE_READ_BEARER_EXPIRY_NO_LEAK=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:53:51.8809548Z",
+              "line": "S2_P1_FOUR_REAL_MCP_NATIVE_PRIVATE_READ_BEARER_EXPIRY_NO_LEAK=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_P2_REAL_NATIVE_RECORDED_STDOUT_STALLED_CLIENT_DISCONNECT_RECOVER=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:53:52.0650661Z",
+              "line": "S2_P2_REAL_NATIVE_RECORDED_STDOUT_STALLED_CLIENT_DISCONNECT_RECOVER=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_P2_STALLED_NATIVE_OUTPUT_CANCEL_NO_NATIVE_CHANGE=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:53:52.1261126Z",
+              "line": "S2_P2_STALLED_NATIVE_OUTPUT_CANCEL_NO_NATIVE_CHANGE=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_AUTH_FIXED_LEDGER_NATIVE_ABSENCE=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:53:57.6545419Z",
+              "line": "P1B_SCOPED_AUTH_FIXED_LEDGER_NATIVE_ABSENCE=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_P1_REAL_INSTALLED_MCP_STATUS_CHANGED_DURING_SIGNED_CURSOR=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:54:22.0793723Z",
+              "line": "S2_P1_REAL_INSTALLED_MCP_STATUS_CHANGED_DURING_SIGNED_CURSOR=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_P1_INSTALLED_INFLIGHT_BEARER_REVOCATION_AND_EXPIRY=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:54:22.0794281Z",
+              "line": "S2_P1_INSTALLED_INFLIGHT_BEARER_REVOCATION_AND_EXPIRY=PASS"
+            }
+          ]
+        }
+      ],
+      "verdict": "VERIFIED_HISTORICAL_MARKERS"
+    },
+    {
+      "id": "sdk-oauth",
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "run_id": 47006086030,
+      "job_id": 143911476843,
+      "checks": [
+        {
+          "marker": "P1B_SCOPED_OLD_SDK_PINNED_1_6_1=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:34.2091188Z",
+              "line": "P1B_SCOPED_OLD_SDK_PINNED_1_6_1=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_P1_PREVIOUS_OFFICIAL_MCP_SDK_LEGACY_PROTOCOL_16_TOOLS_NO_NATIVE_EFFECT=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:38.5102614Z",
+              "line": "S2_P1_PREVIOUS_OFFICIAL_MCP_SDK_LEGACY_PROTOCOL_16_TOOLS_NO_NATIVE_EFFECT=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_P1_PREVIOUS_OFFICIAL_MCP_SDK_NATIVE_CREATE_UPDATE_EXEC_DELETE=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:54.0800833Z",
+              "line": "S2_P1_PREVIOUS_OFFICIAL_MCP_SDK_NATIVE_CREATE_UPDATE_EXEC_DELETE=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_OLD_SDK_FIXED_LEDGER_NATIVE_ABSENCE=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:54.1803981Z",
+              "line": "P1B_SCOPED_OLD_SDK_FIXED_LEDGER_NATIVE_ABSENCE=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S4_A_REAL_INSTALLED_OAUTH_REFRESH_GRANT_REPLAY_ONCE=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:50:26.1490783Z",
+              "line": "S4_A_REAL_INSTALLED_OAUTH_REFRESH_GRANT_REPLAY_ONCE=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S4_A_INSTALLED_OAUTH_REVOKED_GRANT_MANUAL_NO_ADMISSION=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:50:26.1491240Z",
+              "line": "S4_A_INSTALLED_OAUTH_REVOKED_GRANT_MANUAL_NO_ADMISSION=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S4_A_INDEPENDENT_GUEST_ONE_EFFECT=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:50:26.1491695Z",
+              "line": "S4_A_INDEPENDENT_GUEST_ONE_EFFECT=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_OAUTH_FIXED_LEDGER=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:50:26.1492091Z",
+              "line": "P1B_SCOPED_OAUTH_FIXED_LEDGER=PASS"
+            }
+          ]
+        }
+      ],
+      "verdict": "VERIFIED_HISTORICAL_MARKERS"
+    },
+    {
+      "id": "native-overlap",
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "run_id": 47006086030,
+      "job_id": 143911476763,
+      "checks": [
+        {
+          "marker": "S4_A_NATIVE_UUID_PREATOMIC_INDEPENDENT_INCUS_CONFIRM=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:55.0774283Z",
+              "line": "S4_A_NATIVE_UUID_PREATOMIC_INDEPENDENT_INCUS_CONFIRM=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S4_A_REAL_NATIVE_PREATOMIC_TWELVE_SDK_DELETE_REFUSED=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:50:08.8113952Z",
+              "line": "S4_A_REAL_NATIVE_PREATOMIC_TWELVE_SDK_DELETE_REFUSED=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S4_A_REAL_NATIVE_OVERLAP_ATOMIC_CREATE_DELETE_TOMBSTONE=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:50:08.8116962Z",
+              "line": "S4_A_REAL_NATIVE_OVERLAP_ATOMIC_CREATE_DELETE_TOMBSTONE=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S4_A_REAL_NATIVE_PREATOMIC_CONCURRENT_DELETE_FULL_LIFECYCLE=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:50:08.8119827Z",
+              "line": "S4_A_REAL_NATIVE_PREATOMIC_CONCURRENT_DELETE_FULL_LIFECYCLE=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_PREATOMIC_OVERLAP_FIXED_LEDGER=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:50:08.8120373Z",
+              "line": "P1B_SCOPED_PREATOMIC_OVERLAP_FIXED_LEDGER=PASS"
+            }
+          ]
+        }
+      ],
+      "verdict": "VERIFIED_HISTORICAL_MARKERS"
+    },
+    {
+      "id": "exec-crash",
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "run_id": 47006086030,
+      "job_id": 143911476894,
+      "checks": [
+        {
+          "marker": "S2_NATIVE_CRASH_DISPATCHED_ORIGINAL_RECEIPT=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:50:15.7885824Z",
+              "line": "S2_NATIVE_CRASH_DISPATCHED_ORIGINAL_RECEIPT=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_NATIVE_EXACT_SERVICE_PROCESS_KILLED=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:50:21.2655650Z",
+              "line": "S2_NATIVE_EXACT_SERVICE_PROCESS_KILLED=PASS d48de697a3f7d60be281fd4db55b3f34 0273fe2d-758b-4379-aae8-736d8d081982 11161 11993"
+            }
+          ]
+        },
+        {
+          "marker": "S2_NATIVE_COMPLETED_OUTPUT_AFTER_SQLITE_RESTART=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:50:21.3623954Z",
+              "line": "S2_NATIVE_COMPLETED_OUTPUT_AFTER_SQLITE_RESTART=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_NATIVE_PROCESS_KILL_UNKNOWN_REPLAY_DENIED=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:50:21.4029472Z",
+              "line": "S2_NATIVE_PROCESS_KILL_UNKNOWN_REPLAY_DENIED=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_NATIVE_CRASH_ORIGINAL_GUEST_EFFECT_EXACTLY_ONCE=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:50:27.9293576Z",
+              "line": "S2_NATIVE_CRASH_ORIGINAL_GUEST_EFFECT_EXACTLY_ONCE=PASS"
+            }
+          ]
+        }
+      ],
+      "verdict": "VERIFIED_HISTORICAL_MARKERS"
+    }
+  ]
+}

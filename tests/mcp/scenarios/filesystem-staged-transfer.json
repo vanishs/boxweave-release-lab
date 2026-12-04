@@ -1,0 +1,457 @@
+{
+  "schema_version": 1,
+  "id": "filesystem-staged-transfer",
+  "inputs": [
+    "box"
+  ],
+  "tags": [
+    "native",
+    "file",
+    "p4"
+  ],
+  "steps": [
+    {
+      "id": "begin",
+      "tool": "box_file_transfer",
+      "args": {
+        "mode": "begin",
+        "destination": {
+          "box_id": "${box}",
+          "path": "/root/${run_id}"
+        },
+        "size": 6,
+        "sha256": "bef57ec7f53a6d40beb640a780a639c83bc29ac8a9816f1fc6c5c6dcd93c4721",
+        "chunk_bytes": 3,
+        "max_range_attempts": 4,
+        "idempotency_key": "${run_id}-begin",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-transfer-begin"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 60
+      },
+      "capture": {
+        "transfer": "/operation/operation_id"
+      }
+    },
+    {
+      "id": "initial",
+      "tool": "operation_get",
+      "args": {
+        "operation_id": "${transfer}"
+      },
+      "assert": [
+        {
+          "path": "/transfer_progress/state",
+          "equals": "OPEN"
+        },
+        {
+          "path": "/transfer_progress/verified_prefix_bytes",
+          "equals": 0
+        },
+        {
+          "path": "/transfer_progress/stage_released",
+          "equals": false
+        },
+        {
+          "path": "/transfer_progress/transfer_id",
+          "equals": "${transfer}"
+        }
+      ],
+      "coverage": [
+        "p4-transfer-initial"
+      ]
+    },
+    {
+      "id": "chunk1",
+      "tool": "box_file_transfer",
+      "args": {
+        "mode": "chunk",
+        "transfer_id": "${transfer}",
+        "offset": 0,
+        "content_base64": "YWJj",
+        "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "idempotency_key": "${run_id}-chunk1",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-transfer-chunk1"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 60
+      }
+    },
+    {
+      "id": "prefix3",
+      "tool": "operation_get",
+      "args": {
+        "operation_id": "${transfer}"
+      },
+      "assert": [
+        {
+          "path": "/transfer_progress/state",
+          "equals": "OPEN"
+        },
+        {
+          "path": "/transfer_progress/verified_prefix_bytes",
+          "equals": 3
+        },
+        {
+          "path": "/transfer_progress/stage_released",
+          "equals": false
+        },
+        {
+          "path": "/transfer_progress/transfer_id",
+          "equals": "${transfer}"
+        }
+      ],
+      "coverage": [
+        "p4-transfer-prefix3"
+      ]
+    },
+    {
+      "id": "chunk2",
+      "tool": "box_file_transfer",
+      "args": {
+        "mode": "chunk",
+        "transfer_id": "${transfer}",
+        "offset": 3,
+        "content_base64": "ZGVm",
+        "sha256": "cb8379ac2098aa165029e3938a51da0bcecfc008fd6795f401178647f96c5b34",
+        "idempotency_key": "${run_id}-chunk2",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-transfer-chunk2"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 60
+      }
+    },
+    {
+      "id": "prefix6",
+      "tool": "operation_get",
+      "args": {
+        "operation_id": "${transfer}"
+      },
+      "assert": [
+        {
+          "path": "/transfer_progress/state",
+          "equals": "OPEN"
+        },
+        {
+          "path": "/transfer_progress/verified_prefix_bytes",
+          "equals": 6
+        },
+        {
+          "path": "/transfer_progress/stage_released",
+          "equals": false
+        },
+        {
+          "path": "/transfer_progress/transfer_id",
+          "equals": "${transfer}"
+        }
+      ],
+      "coverage": [
+        "p4-transfer-prefix6"
+      ]
+    },
+    {
+      "id": "commit",
+      "tool": "box_file_transfer",
+      "args": {
+        "mode": "commit",
+        "transfer_id": "${transfer}",
+        "idempotency_key": "${run_id}-commit",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-transfer-commit"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 60
+      }
+    },
+    {
+      "id": "committed",
+      "tool": "operation_get",
+      "args": {
+        "operation_id": "${transfer}"
+      },
+      "assert": [
+        {
+          "path": "/transfer_progress/state",
+          "equals": "COMMITTED"
+        },
+        {
+          "path": "/transfer_progress/verified_prefix_bytes",
+          "equals": 6
+        },
+        {
+          "path": "/transfer_progress/stage_released",
+          "equals": true
+        },
+        {
+          "path": "/transfer_progress/transfer_id",
+          "equals": "${transfer}"
+        }
+      ],
+      "coverage": [
+        "p4-transfer-committed"
+      ]
+    },
+    {
+      "id": "read",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "${box}",
+        "path": "/root/${run_id}",
+        "mode": "text"
+      },
+      "assert": [
+        {
+          "path": "/text",
+          "equals": "abcdef"
+        },
+        {
+          "path": "/page_sha256",
+          "equals": "bef57ec7f53a6d40beb640a780a639c83bc29ac8a9816f1fc6c5c6dcd93c4721"
+        },
+        {
+          "path": "/whole_file",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "p4-transfer-read"
+      ]
+    },
+    {
+      "id": "abort-begin",
+      "tool": "box_file_transfer",
+      "args": {
+        "mode": "begin",
+        "destination": {
+          "box_id": "${box}",
+          "path": "/root/${run_id}-aborted"
+        },
+        "size": 3,
+        "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "chunk_bytes": 3,
+        "idempotency_key": "${run_id}-abort-begin",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-transfer-abort-begin"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 60
+      },
+      "capture": {
+        "aborted": "/operation/operation_id"
+      }
+    },
+    {
+      "id": "abort-chunk",
+      "tool": "box_file_transfer",
+      "args": {
+        "mode": "chunk",
+        "transfer_id": "${aborted}",
+        "offset": 0,
+        "content_base64": "YWJj",
+        "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "idempotency_key": "${run_id}-abort-chunk",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-transfer-abort-chunk"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 60
+      }
+    },
+    {
+      "id": "abort",
+      "tool": "box_file_transfer",
+      "args": {
+        "mode": "abort",
+        "transfer_id": "${aborted}",
+        "idempotency_key": "${run_id}-abort",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-transfer-abort"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 60
+      }
+    },
+    {
+      "id": "aborted-state",
+      "tool": "operation_get",
+      "args": {
+        "operation_id": "${aborted}"
+      },
+      "assert": [
+        {
+          "path": "/transfer_progress/state",
+          "equals": "ABORTED"
+        },
+        {
+          "path": "/transfer_progress/verified_prefix_bytes",
+          "equals": 3
+        },
+        {
+          "path": "/transfer_progress/stage_released",
+          "equals": true
+        },
+        {
+          "path": "/transfer_progress/transfer_id",
+          "equals": "${aborted}"
+        }
+      ],
+      "coverage": [
+        "p4-transfer-aborted-state"
+      ]
+    },
+    {
+      "id": "abort-absence",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "${box}",
+        "argv": [
+          "test",
+          "!",
+          "-e",
+          "/root/${run_id}-aborted"
+        ],
+        "idempotency_key": "${run_id}-abort-absence",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "equals": 0
+        }
+      ],
+      "coverage": [
+        "p4-transfer-abort-absence"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 60
+      }
+    },
+    {
+      "id": "copy",
+      "tool": "box_file_transfer",
+      "args": {
+        "mode": "copy",
+        "source": {
+          "box_id": "${box}",
+          "path": "/root/${run_id}"
+        },
+        "destination": {
+          "box_id": "${box}",
+          "path": "/root/${run_id}-copy"
+        },
+        "idempotency_key": "${run_id}-copy",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-transfer-copy"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 60
+      }
+    },
+    {
+      "id": "copy-read",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "${box}",
+        "path": "/root/${run_id}-copy",
+        "mode": "text"
+      },
+      "assert": [
+        {
+          "path": "/text",
+          "equals": "abcdef"
+        },
+        {
+          "path": "/page_sha256",
+          "equals": "bef57ec7f53a6d40beb640a780a639c83bc29ac8a9816f1fc6c5c6dcd93c4721"
+        },
+        {
+          "path": "/whole_file",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "p4-transfer-copy-read"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "scope": "P7_9_REAL_OPERATOR_AUTOMATIC_LOCAL_LEASE_SMOKE_SIGNOFF",
+  "verdict": "PASS",
+  "runner_source": "df2c604242558dc88c93544249a42b11278d837a",
+  "target": {
+    "controller": "pr208-c114-native",
+    "connector": "L1 test2",
+    "outer_box_id": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+    "installed_source": "32bb92b5460313d53e1288cf03b59c53355af745",
+    "binary_sha256": "b4e25d3f3ace60a35e26b9731bf69afa81ca9e30b766b70cc030df743044ca20",
+    "version": "1.0.0-rc.21",
+    "schema_version": 8,
+    "project": "user-1001"
+  },
+  "operator_run": {
+    "profile": "smoke",
+    "evidence_kind": "INSTALLED_LOCAL_MCP",
+    "verdict": "PASS",
+    "credential": "REVOKED",
+    "elapsed_seconds": 2.9,
+    "case_seconds": 2.048,
+    "tool_calls": 5,
+    "cases": [
+      1,
+      1
+    ],
+    "steps": [
+      4,
+      4
+    ],
+    "assertions": [
+      21,
+      21
+    ],
+    "labels": [
+      4,
+      4
+    ],
+    "index_sha256": "d5885a143dd6fa826965b5c660cc6c4bb71f3516511a4b644ae70392fc4b415c",
+    "batch_sha256": "60e7fbcba77ed1c4806307589e51cecab17ddb7974c4db1848d1bfc9de3983f7",
+    "coverage_audit_sha256": "c6304a96ae5c10e17d8b1a1b6614d474faa65b4cd3cffdc1ebb10c6d56eb3017"
+  },
+  "independent_audit": {
+    "original_id": "778af6d291b7742e2c8a2e0d26cbc99d",
+    "state": "SUCCEEDED",
+    "guest_exit_code": 0,
+    "private_directory_mode": "0700",
+    "intent_project_and_ttl_valid": true,
+    "credential_id_sha256": "3fbd8bec13580d825db53321a50033674311e5c05968cbca2ff0ca826f1f1e5c",
+    "exact_credential_row_count": 1,
+    "revoked": 1,
+    "secret_or_credential_hash_selected": false,
+    "owned": 0,
+    "pending_creates": 0,
+    "active_directions": 0,
+    "ready": true
+  },
+  "complementary_evidence": {
+    "full_source": "d1349786a482569e2e85c4bbb87c1061a66839c2",
+    "full_artifact": 15693168163,
+    "full_cases": [
+      19,
+      19
+    ],
+    "full_steps": [
+      273,
+      273
+    ],
+    "full_assertions": [
+      579,
+      579
+    ],
+    "full_credential": "SUPPLIED_NOT_REVOKED",
+    "registered_primary_outcomes_cross_scope": [
+      117,
+      117
+    ],
+    "portable_selected_boundaries": [
+      35,
+      47
+    ],
+    "gc_source": "df2c604242558dc88c93544249a42b11278d837a",
+    "gc_job": 144075961723
+  },
+  "limits": [
+    "NOT_AUTOMATIC_CREDENTIAL_FULL_REPEAT",
+    "NOT_EXHAUSTIVE_PARAMETER_OR_BOUNDARY_COVERAGE",
+    "NOT_STABLE_RELEASE_CERTIFICATION",
+    "NO_MERGE_OR_PUBLICATION"
+  ]
+}

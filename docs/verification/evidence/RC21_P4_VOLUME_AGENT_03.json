@@ -1,0 +1,164 @@
+{
+  "run_id": "pr215-p4-volume-1202",
+  "environment": "L1 test2",
+  "records": [
+    {
+      "step": "volume-detach-restored",
+      "tool": "volume_apply",
+      "args": {
+        "action": "detach",
+        "volume_id": "37a6fb6870df6ac7d05756da46782711",
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "idempotency_key": "pr215-p4-volume-1202-volume-detach-restored",
+        "work_ref": "pr215-p4-volume-1202"
+      },
+      "operation_id": "2d19cd419e5be47e8c8fd59921e5c663",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-snapshot-delete",
+      "tool": "volume_apply",
+      "args": {
+        "action": "snapshot_delete",
+        "volume_id": "37a6fb6870df6ac7d05756da46782711",
+        "snapshot_id": "cfb91c3bf608ea2e0b659c2feb8d2770",
+        "idempotency_key": "pr215-p4-volume-1202-volume-snapshot-delete",
+        "work_ref": "pr215-p4-volume-1202"
+      },
+      "operation_id": "09c0b9b7a4b5eb08112803e94928cd35",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-update-description",
+      "tool": "volume_apply",
+      "args": {
+        "action": "update",
+        "volume_id": "37a6fb6870df6ac7d05756da46782711",
+        "description": "P4 restored",
+        "idempotency_key": "pr215-p4-volume-1202-volume-update-description",
+        "work_ref": "pr215-p4-volume-1202"
+      },
+      "operation_id": "68dc3c2318d2f6c360fa5033350e7f52",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-resize-grow",
+      "tool": "volume_apply",
+      "args": {
+        "action": "resize",
+        "volume_id": "37a6fb6870df6ac7d05756da46782711",
+        "size_gib": 2,
+        "idempotency_key": "pr215-p4-volume-1202-volume-resize-grow",
+        "work_ref": "pr215-p4-volume-1202"
+      },
+      "operation_id": "657f2cbb14e6fa2ee761963728522309",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-resized-metadata",
+      "tool": "volume_list",
+      "args": {
+        "mode": "detail",
+        "volume_id": "37a6fb6870df6ac7d05756da46782711"
+      },
+      "checks": [
+        {
+          "path": "/volumes/0/volume_id",
+          "expected": "37a6fb6870df6ac7d05756da46782711",
+          "actual": "37a6fb6870df6ac7d05756da46782711"
+        },
+        {
+          "path": "/volumes/0/configured_size_bytes",
+          "expected": 2147483648,
+          "actual": 2147483648
+        },
+        {
+          "path": "/volumes/0/description",
+          "expected": "P4 restored",
+          "actual": "P4 restored"
+        },
+        {
+          "path": "/volumes/0/attachment_state",
+          "expected": "detached",
+          "actual": "detached"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-copy",
+      "tool": "volume_apply",
+      "args": {
+        "action": "copy",
+        "volume_id": "37a6fb6870df6ac7d05756da46782711",
+        "name": "pr215-p4-volume-1202-copy",
+        "description": "P4 copy",
+        "idempotency_key": "pr215-p4-volume-1202-volume-copy",
+        "work_ref": "pr215-p4-volume-1202"
+      },
+      "operation_id": "fb9c33509a202c880b4da25668988d7d",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-copy-metadata",
+      "tool": "volume_list",
+      "args": {
+        "mode": "detail",
+        "volume_id": "fb9c33509a202c880b4da25668988d7d"
+      },
+      "checks": [
+        {
+          "path": "/volumes/0/volume_id",
+          "expected": "fb9c33509a202c880b4da25668988d7d",
+          "actual": "fb9c33509a202c880b4da25668988d7d"
+        },
+        {
+          "path": "/volumes/0/name",
+          "expected": "pr215-p4-volume-1202-copy",
+          "actual": "pr215-p4-volume-1202-copy"
+        },
+        {
+          "path": "/volumes/0/description",
+          "expected": "P4 copy",
+          "actual": "P4 copy"
+        }
+      ],
+      "verdict": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,918 @@
+{
+  "schema_version": 1,
+  "id": "volume-deep",
+  "inputs": [
+    "box"
+  ],
+  "tags": [
+    "native",
+    "volume",
+    "p4"
+  ],
+  "steps": [
+    {
+      "id": "volume-create",
+      "tool": "volume_apply",
+      "args": {
+        "action": "create",
+        "name": "${run_id}",
+        "size_gib": 1,
+        "description": "P4 original",
+        "idempotency_key": "${run_id}-volume-create",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-volume-create"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      },
+      "capture": {
+        "volume": "/operation/volume_id"
+      }
+    },
+    {
+      "id": "volume-attach-rw",
+      "tool": "volume_apply",
+      "args": {
+        "action": "attach",
+        "volume_id": "${volume}",
+        "box_id": "${box}",
+        "path": "/mnt/${run_id}",
+        "readonly": false,
+        "idempotency_key": "${run_id}-volume-attach-rw",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-volume-attach-rw"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "id": "volume-write-original",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "${box}",
+        "argv": [
+          "sh",
+          "-c",
+          "mountpoint -q \"$1\" && printf 'original\\n' > \"$1/marker\" && printf 'keep\\n' > \"$1/keep\"",
+          "sh",
+          "/mnt/${run_id}"
+        ],
+        "idempotency_key": "${run_id}-volume-write-original",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "equals": 0
+        }
+      ],
+      "coverage": [
+        "p4-volume-write-original"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "id": "volume-read-original",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "${box}",
+        "path": "/mnt/${run_id}/marker",
+        "mode": "text"
+      },
+      "assert": [
+        {
+          "path": "/text",
+          "equals": "original\n"
+        },
+        {
+          "path": "/whole_file",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "p4-volume-read-original"
+      ]
+    },
+    {
+      "id": "volume-detach-original",
+      "tool": "volume_apply",
+      "args": {
+        "action": "detach",
+        "volume_id": "${volume}",
+        "box_id": "${box}",
+        "idempotency_key": "${run_id}-volume-detach-original",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-volume-detach-original"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "id": "volume-snapshot-create",
+      "tool": "volume_apply",
+      "args": {
+        "action": "snapshot_create",
+        "volume_id": "${volume}",
+        "idempotency_key": "${run_id}-volume-snapshot-create",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-volume-snapshot-create"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      },
+      "capture": {
+        "snapshot": "/operation/snapshot_id"
+      }
+    },
+    {
+      "id": "volume-snapshot-update",
+      "tool": "volume_apply",
+      "args": {
+        "action": "snapshot_update",
+        "volume_id": "${volume}",
+        "snapshot_id": "${snapshot}",
+        "description": "P4 recovery point",
+        "idempotency_key": "${run_id}-volume-snapshot-update",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-volume-snapshot-update"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "id": "volume-snapshot-inspect",
+      "tool": "volume_list",
+      "args": {
+        "mode": "snapshots",
+        "volume_id": "${volume}"
+      },
+      "assert": [
+        {
+          "path": "/snapshots/0/snapshot_id",
+          "equals": "${snapshot}"
+        },
+        {
+          "path": "/snapshots/0/description",
+          "equals": "P4 recovery point"
+        }
+      ],
+      "coverage": [
+        "p4-volume-snapshot-inspect"
+      ]
+    },
+    {
+      "id": "volume-attach-for-change",
+      "tool": "volume_apply",
+      "args": {
+        "action": "attach",
+        "volume_id": "${volume}",
+        "box_id": "${box}",
+        "path": "/mnt/${run_id}",
+        "readonly": false,
+        "idempotency_key": "${run_id}-volume-attach-for-change",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-volume-attach-for-change"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "id": "volume-change-data",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "${box}",
+        "argv": [
+          "sh",
+          "-c",
+          "mountpoint -q \"$1\" && printf 'changed\\n' > \"$1/marker\" && rm \"$1/keep\" && printf 'new\\n' > \"$1/extra\"",
+          "sh",
+          "/mnt/${run_id}"
+        ],
+        "idempotency_key": "${run_id}-volume-change-data",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "equals": 0
+        }
+      ],
+      "coverage": [
+        "p4-volume-change-data"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "id": "volume-read-changed",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "${box}",
+        "path": "/mnt/${run_id}/marker",
+        "mode": "text"
+      },
+      "assert": [
+        {
+          "path": "/text",
+          "equals": "changed\n"
+        },
+        {
+          "path": "/whole_file",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "p4-volume-read-changed"
+      ]
+    },
+    {
+      "id": "volume-check-changed-set",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "${box}",
+        "argv": [
+          "sh",
+          "-c",
+          "mountpoint -q \"$1\" && test ! -e \"$1/keep\" && test \"$(cat \"$1/extra\")\" = new",
+          "sh",
+          "/mnt/${run_id}"
+        ],
+        "idempotency_key": "${run_id}-volume-check-changed-set",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "equals": 0
+        }
+      ],
+      "coverage": [
+        "p4-volume-check-changed-set"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "id": "volume-detach-changed",
+      "tool": "volume_apply",
+      "args": {
+        "action": "detach",
+        "volume_id": "${volume}",
+        "box_id": "${box}",
+        "idempotency_key": "${run_id}-volume-detach-changed",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-volume-detach-changed"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "id": "volume-snapshot-restore",
+      "tool": "volume_apply",
+      "args": {
+        "action": "snapshot_restore",
+        "volume_id": "${volume}",
+        "snapshot_id": "${snapshot}",
+        "idempotency_key": "${run_id}-volume-snapshot-restore",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-volume-snapshot-restore"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "id": "volume-attach-restored-ro",
+      "tool": "volume_apply",
+      "args": {
+        "action": "attach",
+        "volume_id": "${volume}",
+        "box_id": "${box}",
+        "path": "/mnt/${run_id}",
+        "readonly": true,
+        "idempotency_key": "${run_id}-volume-attach-restored-ro",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-volume-attach-restored-ro"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "id": "volume-read-restored",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "${box}",
+        "path": "/mnt/${run_id}/marker",
+        "mode": "text"
+      },
+      "assert": [
+        {
+          "path": "/text",
+          "equals": "original\n"
+        },
+        {
+          "path": "/whole_file",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "p4-volume-read-restored"
+      ]
+    },
+    {
+      "id": "volume-verify-restored-set-ro",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "${box}",
+        "argv": [
+          "sh",
+          "-c",
+          "mountpoint -q \"$1\" && test \"$(cat \"$1/keep\")\" = keep && test ! -e \"$1/extra\" && ! touch \"$1/forbidden\"",
+          "sh",
+          "/mnt/${run_id}"
+        ],
+        "idempotency_key": "${run_id}-volume-verify-restored-set-ro",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "equals": 0
+        }
+      ],
+      "coverage": [
+        "p4-volume-verify-restored-set-ro"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "id": "volume-detach-restored",
+      "tool": "volume_apply",
+      "args": {
+        "action": "detach",
+        "volume_id": "${volume}",
+        "box_id": "${box}",
+        "idempotency_key": "${run_id}-volume-detach-restored",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-volume-detach-restored"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "id": "volume-snapshot-delete",
+      "tool": "volume_apply",
+      "args": {
+        "action": "snapshot_delete",
+        "volume_id": "${volume}",
+        "snapshot_id": "${snapshot}",
+        "idempotency_key": "${run_id}-volume-snapshot-delete",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-volume-snapshot-delete"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "id": "volume-update-description",
+      "tool": "volume_apply",
+      "args": {
+        "action": "update",
+        "volume_id": "${volume}",
+        "description": "P4 restored",
+        "idempotency_key": "${run_id}-volume-update-description",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-volume-update-description"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "id": "volume-resize-grow",
+      "tool": "volume_apply",
+      "args": {
+        "action": "resize",
+        "volume_id": "${volume}",
+        "size_gib": 2,
+        "idempotency_key": "${run_id}-volume-resize-grow",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-volume-resize-grow"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "id": "volume-resized-metadata",
+      "tool": "volume_list",
+      "args": {
+        "mode": "detail",
+        "volume_id": "${volume}"
+      },
+      "assert": [
+        {
+          "path": "/volumes/0/volume_id",
+          "equals": "${volume}"
+        },
+        {
+          "path": "/volumes/0/configured_size_bytes",
+          "equals": 2147483648
+        },
+        {
+          "path": "/volumes/0/description",
+          "equals": "P4 restored"
+        },
+        {
+          "path": "/volumes/0/attachment_state",
+          "equals": "detached"
+        }
+      ],
+      "coverage": [
+        "p4-volume-resized-metadata"
+      ]
+    },
+    {
+      "id": "volume-copy",
+      "tool": "volume_apply",
+      "args": {
+        "action": "copy",
+        "volume_id": "${volume}",
+        "name": "${run_id}-copy",
+        "description": "P4 copy",
+        "idempotency_key": "${run_id}-volume-copy",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-volume-copy"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      },
+      "capture": {
+        "copy": "/operation/volume_id"
+      }
+    },
+    {
+      "id": "volume-copy-metadata",
+      "tool": "volume_list",
+      "args": {
+        "mode": "detail",
+        "volume_id": "${copy}"
+      },
+      "assert": [
+        {
+          "path": "/volumes/0/volume_id",
+          "equals": "${copy}"
+        },
+        {
+          "path": "/volumes/0/name",
+          "equals": "${run_id}-copy"
+        },
+        {
+          "path": "/volumes/0/description",
+          "equals": "P4 copy"
+        }
+      ],
+      "coverage": [
+        "p4-volume-copy-metadata"
+      ]
+    },
+    {
+      "id": "volume-copy-attach",
+      "tool": "volume_apply",
+      "args": {
+        "action": "attach",
+        "volume_id": "${copy}",
+        "box_id": "${box}",
+        "path": "/mnt/${run_id}",
+        "readonly": false,
+        "idempotency_key": "${run_id}-volume-copy-attach",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-volume-copy-attach"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "id": "volume-copy-read",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "${box}",
+        "path": "/mnt/${run_id}/marker",
+        "mode": "text"
+      },
+      "assert": [
+        {
+          "path": "/text",
+          "equals": "original\n"
+        },
+        {
+          "path": "/whole_file",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "p4-volume-copy-read"
+      ]
+    },
+    {
+      "id": "volume-copy-change",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "${box}",
+        "argv": [
+          "sh",
+          "-c",
+          "mountpoint -q \"$1\" && printf 'copy-only\\n' > \"$1/marker\"",
+          "sh",
+          "/mnt/${run_id}"
+        ],
+        "idempotency_key": "${run_id}-volume-copy-change",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "equals": 0
+        }
+      ],
+      "coverage": [
+        "p4-volume-copy-change"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "id": "volume-copy-read-changed",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "${box}",
+        "path": "/mnt/${run_id}/marker",
+        "mode": "text"
+      },
+      "assert": [
+        {
+          "path": "/text",
+          "equals": "copy-only\n"
+        },
+        {
+          "path": "/whole_file",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "p4-volume-copy-read-changed"
+      ]
+    },
+    {
+      "id": "volume-copy-detach",
+      "tool": "volume_apply",
+      "args": {
+        "action": "detach",
+        "volume_id": "${copy}",
+        "box_id": "${box}",
+        "idempotency_key": "${run_id}-volume-copy-detach",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-volume-copy-detach"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "id": "volume-source-reattach",
+      "tool": "volume_apply",
+      "args": {
+        "action": "attach",
+        "volume_id": "${volume}",
+        "box_id": "${box}",
+        "path": "/mnt/${run_id}",
+        "readonly": true,
+        "idempotency_key": "${run_id}-volume-source-reattach",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-volume-source-reattach"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "id": "volume-source-independent",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "${box}",
+        "path": "/mnt/${run_id}/marker",
+        "mode": "text"
+      },
+      "assert": [
+        {
+          "path": "/text",
+          "equals": "original\n"
+        },
+        {
+          "path": "/whole_file",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "p4-volume-source-independent"
+      ]
+    },
+    {
+      "id": "volume-source-independent-set",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "${box}",
+        "argv": [
+          "sh",
+          "-c",
+          "mountpoint -q \"$1\" && test \"$(cat \"$1/keep\")\" = keep && test ! -e \"$1/extra\" && ! touch \"$1/forbidden\"",
+          "sh",
+          "/mnt/${run_id}"
+        ],
+        "idempotency_key": "${run_id}-volume-source-independent-set",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "equals": 0
+        }
+      ],
+      "coverage": [
+        "p4-volume-source-independent-set"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "id": "volume-source-detach",
+      "tool": "volume_apply",
+      "args": {
+        "action": "detach",
+        "volume_id": "${volume}",
+        "box_id": "${box}",
+        "idempotency_key": "${run_id}-volume-source-detach",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-volume-source-detach"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "id": "volume-copy-delete",
+      "tool": "volume_apply",
+      "args": {
+        "action": "delete",
+        "volume_id": "${copy}",
+        "idempotency_key": "${run_id}-volume-copy-delete",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-volume-copy-delete"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "id": "volume-source-delete",
+      "tool": "volume_apply",
+      "args": {
+        "action": "delete",
+        "volume_id": "${volume}",
+        "idempotency_key": "${run_id}-volume-source-delete",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-volume-source-delete"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    }
+  ]
+}

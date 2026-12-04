@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "id": "exec-idempotency",
+  "inputs": [
+    "box"
+  ],
+  "tags": [
+    "native",
+    "exec",
+    "negative"
+  ],
+  "steps": [
+    {
+      "id": "exec",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "${box}",
+        "idempotency_key": "${run_id}-exec",
+        "work_ref": "${run_id}",
+        "argv": [
+          "sh",
+          "-c",
+          "printf 'p0-stdout'; printf 'p0-stderr' >&2; exit 7"
+        ]
+      },
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 30
+      },
+      "capture": {
+        "original": "/operation/operation_id"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "equals": 7
+        },
+        {
+          "path": "/diagnostic/guest_outcome",
+          "equals": "EXIT_NONZERO"
+        }
+      ],
+      "coverage": [
+        "exec-nonzero"
+      ]
+    },
+    {
+      "id": "duplicate",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "${box}",
+        "idempotency_key": "${run_id}-exec",
+        "work_ref": "${run_id}",
+        "argv": [
+          "sh",
+          "-c",
+          "printf 'p0-stdout'; printf 'p0-stderr' >&2; exit 7"
+        ]
+      },
+      "assert": [
+        {
+          "path": "/operation_id",
+          "equals": "${original}"
+        },
+        {
+          "path": "/duplicate",
+          "equals": true
+        },
+        {
+          "path": "/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "idempotency-duplicate"
+      ]
+    },
+    {
+      "id": "conflict",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "${box}",
+        "idempotency_key": "${run_id}-exec",
+        "work_ref": "${run_id}",
+        "argv": [
+          "true"
+        ]
+      },
+      "expect_error": {
+        "code": "IDEMPOTENCY_CONFLICT",
+        "category": "CALLER_INPUT",
+        "admission": "NOT_ADMITTED"
+      },
+      "coverage": [
+        "idempotency-conflict"
+      ]
+    },
+    {
+      "id": "output-first",
+      "tool": "operation_output_get",
+      "args": {
+        "operation_id": "${original}",
+        "stream": "both",
+        "format": "text",
+        "limit": 4
+      },
+      "capture": {
+        "stdout_offset": "/streams/0/next_offset",
+        "stderr_offset": "/streams/1/next_offset"
+      },
+      "assert": [
+        {
+          "path": "/exit_code",
+          "equals": 7
+        },
+        {
+          "path": "/command_success",
+          "equals": false
+        },
+        {
+          "path": "/streams/0/stream",
+          "equals": "stdout"
+        },
+        {
+          "path": "/streams/1/stream",
+          "equals": "stderr"
+        },
+        {
+          "path": "/streams/0/text",
+          "equals": "p0-s"
+        },
+        {
+          "path": "/streams/1/text",
+          "equals": "p0-s"
+        },
+        {
+          "path": "/streams/0/next_offset",
+          "equals": 4
+        },
+        {
+          "path": "/streams/1/next_offset",
+          "equals": 4
+        }
+      ],
+      "coverage": [
+        "exec-output-first"
+      ]
+    },
+    {
+      "id": "output-last",
+      "tool": "operation_output_get",
+      "args": {
+        "operation_id": "${original}",
+        "stream": "both",
+        "format": "text",
+        "limit": 32,
+        "stdout_offset": "${stdout_offset}",
+        "stderr_offset": "${stderr_offset}"
+      },
+      "assert": [
+        {
+          "path": "/streams/0/text",
+          "equals": "tdout"
+        },
+        {
+          "path": "/streams/1/text",
+          "equals": "tderr"
+        },
+        {
+          "path": "/streams/0/ended",
+          "equals": true
+        },
+        {
+          "path": "/streams/1/ended",
+          "equals": true
+        },
+        {
+          "path": "/streams/0/next_offset",
+          "equals": 9
+        },
+        {
+          "path": "/streams/1/next_offset",
+          "equals": 9
+        }
+      ],
+      "coverage": [
+        "exec-output-pagination"
+      ]
+    }
+  ]
+}

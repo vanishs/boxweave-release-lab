@@ -1,0 +1,122 @@
+{
+  "source_commit": "4b367813e5ad2e90042cb473c24e60dd09bf3166",
+  "scope": "Offline/replay only; executed inside the authorized nested controller guest. No live Python MCP credential initialization or native case run.",
+  "original": {
+    "commit": "32bb92b5460313d53e1288cf03b59c53355af745",
+    "diagnostic": {
+      "cause_domain": "NONE_RECORDED",
+      "evidence_source": "SQLITE_DURABLE",
+      "guest_exit_code": 0,
+      "guest_outcome": "EXIT_ZERO",
+      "native_receipt": "RECORDED",
+      "next_action": {
+        "kind": "READ_OUTPUT",
+        "operation_id": "ea84dac5b9a9f3e0fb6ddf30487f74ce",
+        "stream": "both",
+        "tool": "operation_output_get"
+      },
+      "output_metadata": "RECORDED_NOT_LIVE_VERIFIED",
+      "status_class": "TERMINAL",
+      "stderr_recorded": true,
+      "stdout_recorded": true,
+      "wait_outcome": "TERMINAL"
+    },
+    "operation": {
+      "action": "box_exec",
+      "box_uuid": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+      "created_at": 1796271056677690000,
+      "created_at_ns": "1796271056677690102",
+      "incarnation": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+      "native_operation_id": "40155488-7f41-4781-9a48-2196538db74f",
+      "next_action": {
+        "kind": "READ_OUTPUT",
+        "operation_id": "ea84dac5b9a9f3e0fb6ddf30487f74ce",
+        "stream": "both",
+        "tool": "operation_output_get"
+      },
+      "operation_id": "ea84dac5b9a9f3e0fb6ddf30487f74ce",
+      "resources": [
+        {
+          "id": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "aa8b1d63df9bbe314eca3db02b28ac97",
+      "updated_at": 1796271061489085000,
+      "updated_at_ns": "1796271061489084980",
+      "work_ref": "pr215-p4-closeout-1202"
+    },
+    "recovery_navigation": {
+      "approval_capability": "TRUSTED_CLIENT_APPROVAL_UNAVAILABLE",
+      "as_of_ns": 1796271083025153500,
+      "claim_protection": "NOT_UNKNOWN",
+      "disposition": "NO_RECOVERY_REQUIRED",
+      "legacy_window_bounded": false,
+      "links_truncated": false,
+      "native_live_verified": false,
+      "next_action": {
+        "kind": "READ_OUTPUT",
+        "operation_id": "ea84dac5b9a9f3e0fb6ddf30487f74ce",
+        "stream": "both",
+        "tool": "operation_output_get"
+      },
+      "operation_state": "SUCCEEDED",
+      "operation_updated_at_ns": 1796271061489085000,
+      "output_availability": "NOT_CHECKED_USE_OPERATION_OUTPUT_GET",
+      "recent_recoveries": [],
+      "source": "SQLITE_SNAPSHOT"
+    },
+    "recovery_snapshot_matches_operation": true,
+    "tracking_id": "0d3c6d887f835c1fbe04a898e9731df0",
+    "version": "1.0.0-rc.21"
+  },
+  "output": {
+    "availability": "per_stream",
+    "command_success": true,
+    "content_base64": "",
+    "ended": false,
+    "exit_code": 0,
+    "next_offset": 0,
+    "offset": 0,
+    "operation_id": "ea84dac5b9a9f3e0fb6ddf30487f74ce",
+    "stream": "both",
+    "streams": [
+      {
+        "availability": "available",
+        "command_success": true,
+        "content_base64": "",
+        "ended": true,
+        "exit_code": 0,
+        "format": "text",
+        "next_offset": 2000,
+        "offset": 0,
+        "operation_id": "ea84dac5b9a9f3e0fb6ddf30487f74ce",
+        "source": "native",
+        "stream": "stdout",
+        "text": "{\n  \"checks\": [\n    {\n      \"name\": \"tools_list_nonempty\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"expected_tool_count\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"host_status_schema_present\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"expected_schema_version\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"operation_list_bounded\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"activity_source_sqlite\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"activity_does_not_claim_complete_native\",\n      \"status\": \"PASS\"\n    }\n  ],\n  \"duration_ms\": 18,\n  \"failed\": 0,\n  \"limits\": [\n    \"NOT_OAUTH_BROWSER_ACCEPTANCE\",\n    \"NOT_REAL_AGENT_INTENT\",\n    \"NOT_NATIVE_POSTSTATE\",\n    \"NOT_RELEASE_SIGNOFF\"\n  ],\n  \"passed\": 7,\n  \"scope\": \"LOCAL_LOOPBACK_MCP_ONLY\",\n  \"suite\": \"boxweave-python-loopback-smoke\"\n}\n[\n  {\n    \"id\": \"volume-deep\",\n    \"inputs\": [\n      \"box\"\n    ],\n    \"steps\": 35,\n    \"tags\": [\n      \"native\",\n      \"volume\",\n      \"p4\"\n    ]\n  },\n  {\n    \"id\": \"filesystem-deep\",\n    \"inputs\": [\n      \"box\"\n    ],\n    \"steps\": 10,\n    \"tags\": [\n      \"native\",\n      \"file\",\n      \"p4\"\n    ]\n  },\n  {\n    \"id\": \"filesystem-staged-transfer\",\n    \"inputs\": [\n      \"box\"\n    ],\n    \"steps\": 16,\n    \"tags\": [\n      \"native\",\n      \"file\",\n      \"p4\"\n    ]\n  },\n  {\n    \"id\": \"peer-ipv6-packet\",\n    \"inputs\": [\n      \"box_a\",\n      \"box_b\"\n    ],\n    \"steps\": 10,\n    \"tags\": [\n      \"native\",\n      \"network\",\n      \"p4\"\n    ]\n  },\n  {\n    \"id\": \"operation-restart-streams\",\n    \"inputs\": [\n      \"box\"\n    ],\n    \"steps\": 10,\n    \"tags\": [\n      \"native\",\n      \"operation\",\n      \"p4\"\n    ]\n  },\n  {\n    \"id\": \"image-portable-boot\",\n    \"inputs\": [],\n    \"steps\": 22,\n    \"tags\": [\n      \"native\",\n      \"image\",\n      \"archive\",\n      \"p4\"\n    ]\n  },\n  {\n    \"id\": \"filesystem-cross-box-copy\",\n    \"inputs\": [\n      \"box_a\",\n      \"box_b\"\n    ],\n    \"steps\": 7,\n    \"tags\": [\n      \"native\",\n      \"file\",\n      \"p4\"\n    ]\n  }\n]\nSCENARIOS_VALIDATED 14\n",
+        "tracking_id": "8f939b785fd6c9ded11b20f8daccce4a",
+        "truncated": false
+      },
+      {
+        "availability": "available",
+        "command_success": true,
+        "content_base64": "",
+        "ended": true,
+        "exit_code": 0,
+        "format": "text",
+        "next_offset": 4186,
+        "offset": 0,
+        "operation_id": "ea84dac5b9a9f3e0fb6ddf30487f74ce",
+        "source": "native",
+        "stream": "stderr",
+        "text": "test_inline_and_opt_in (test_mcp_resource_probe.ResourceLinkWireTests.test_inline_and_opt_in) ... ok\ntest_reject_legacy_only_and_legacy_mismatch (test_mcp_resource_probe.ResourceLinkWireTests.test_reject_legacy_only_and_legacy_mismatch) ... ok\ntest_reject_unrequested_missing_and_wrong_link (test_mcp_resource_probe.ResourceLinkWireTests.test_reject_unrequested_missing_and_wrong_link) ... ok\ntest_real_loopback_replay (test_mcp_suite.RunnerTests.test_real_loopback_replay) ... ok\ntest_replay_and_failures (test_mcp_suite.RunnerTests.test_replay_and_failures) ... ok\ntest_scenarios_and_bad_schema (test_mcp_suite.RunnerTests.test_scenarios_and_bad_schema) ... ok\ntest_typed_error_and_no_untrusted_error (test_mcp_suite.RunnerTests.test_typed_error_and_no_untrusted_error) ... ok\ntest_types_and_pointer (test_mcp_suite.RunnerTests.test_types_and_pointer) ... ok\ntest_batch_stops_on_failed_shared_case (test_mcp_suite_batch.BatchTests.test_batch_stops_on_failed_shared_case) ... ok\ntest_cleanup_only_after_settled_failure (test_mcp_suite_batch.BatchTests.test_cleanup_only_after_settled_failure) ... ok\ntest_exec_read_receipt_and_journal (test_mcp_suite_batch.BatchTests.test_exec_read_receipt_and_journal) ... ok\ntest_interrupted_journal_no_replay (test_mcp_suite_batch.BatchTests.test_interrupted_journal_no_replay) ... ok\ntest_manifest_batch_junit (test_mcp_suite_batch.BatchTests.test_manifest_batch_junit) ... ok\ntest_recovery_mode_classification (test_mcp_suite_batch.BatchTests.test_recovery_mode_classification) ... ok\ntest_wire_cancel_receipt (test_mcp_suite_batch.BatchTests.test_wire_cancel_receipt) ... ok\ntest_busy_refusal_preserves_only_recovery_coordinates (test_mcp_testkit.LoopbackSuite.test_busy_refusal_preserves_only_recovery_coordinates) ... ok\ntest_cli_smoke_and_safe_default (test_mcp_testkit.LoopbackSuite.test_cli_smoke_and_safe_default) ... ERROR: MCPUnsafeMutation: local MCP probe failed (details omitted)\nok\ntest_disposable_explicit_mutation_opt_in (test_mcp_testkit.LoopbackSuite.test_disposable_explicit_mutation_opt_in) ... ok\ntest_error_result_redacts_secret (test_mcp_testkit.LoopbackSuite.test_error_result_redacts_secret) ... ok\ntest_fault_injection_after_response_read_only (test_mcp_testkit.LoopbackSuite.test_fault_injection_after_response_read_only) ... ok\ntest_http_redirect_refused (test_mcp_testkit.LoopbackSuite.test_http_redirect_refused) ... ok\ntest_initialize_and_catalog (test_mcp_testkit.LoopbackSuite.test_initialize_and_catalog) ... ok\ntest_ipv6_loopback_allowed_but_not_other_ipv6 (test_mcp_testkit.LoopbackSuite.test_ipv6_loopback_allowed_but_not_other_ipv6) ... ok\ntest_legacy_text_fallback_is_not_arbitrary_text (test_mcp_testkit.LoopbackSuite.test_legacy_text_fallback_is_not_arbitrary_text) ... ok\ntest_mutation_unannotated_rejected_without_http_effect (test_mcp_testkit.LoopbackSuite.test_mutation_unannotated_rejected_without_http_effect) ... ok\ntest_network_mutations_refused_even_if_misannotated (test_mcp_testkit.LoopbackSuite.test_network_mutations_refused_even_if_misannotated) ... ok\ntest_pagination_recovery_and_unknown_no_auto_retry (test_mcp_testkit.LoopbackSuite.test_pagination_recovery_and_unknown_no_auto_retry) ... ok\ntest_remote_url_and_auth_in_url_forbidden (test_mcp_testkit.LoopbackSuite.test_remote_url_and_auth_in_url_forbidden) ... ok\ntest_report_excludes_arbitrary_secret_details (test_mcp_testkit.LoopbackSuite.test_report_excludes_arbitrary_secret_details) ... ok\ntest_secure_token_file_and_env (test_mcp_testkit.LoopbackSuite.test_secure_token_file_and_env) ... ok\ntest_sse_bounded_one_reply (test_mcp_testkit.LoopbackSuite.test_sse_bounded_one_reply) ... ok\ntest_token_receipt_id_excludes_expiry_and_secret (test_mcp_testkit.LoopbackSuite.test_token_receipt_id_excludes_expiry_and_secret) ... ok\ntest_unknown_refusal_preserves_only_exact_inspection_coordinates (test_mcp_testkit.LoopbackSuite.test_unknown_refusal_preserves_only_exact_inspection_coordinates) ... ok\ntest_wrong_response_id_and_invalid_json_rejected (test_mcp_testkit.LoopbackSuite.test_wrong_response_id_and_invalid_json_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 34 tests in 4.090s\n\nOK\n",
+        "tracking_id": "7e6cb5a39e7d7882aa05513a62ab851d",
+        "truncated": false
+      }
+    ],
+    "tracking_id": "8f939b785fd6c9ded11b20f8daccce4a",
+    "truncated": false
+  }
+}

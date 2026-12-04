@@ -1,0 +1,36 @@
+{
+  "scope": "Agent connector observation, not raw MCP wire",
+  "environment": "L1 test2 RC21 32bb92b5460313d53e1288cf03b59c53355af745",
+  "box_id": "9b351049-5980-4356-89de-3434f3368415",
+  "path": "/root/pr215-p4-filedeep-1202/lines.txt",
+  "observations": [
+    {
+      "tool": "box_file_read",
+      "omitted_tracking_id": "4226b03a82a3228a08d35ff8a25d4735",
+      "false_tracking_id": "f9f503a93837792f20a416b378119dff",
+      "true_tracking_id": "3dedb856f628746a81081071ba04d9de",
+      "inline_text": "alpha\nbeta\ngamma\n",
+      "whole_file": true,
+      "sha256": "4fdbc441ea7b546100e086ac1e4fc5ae6749b7314311c99db05be450eca12996",
+      "explicit_opt_in_attachment_observed": "lines.txt"
+    },
+    {
+      "tool": "box_file_list",
+      "omitted_tracking_id": "e0fd20e9598576f4ab4453b110f7e40f",
+      "false_tracking_id": "5062c448e8f70c65986e9e3614c999e8",
+      "structured_inline_parity": true
+    },
+    {
+      "tool": "box_file_search",
+      "omitted_tracking_id": "4d4b47949e5aa8ba4a45d9351716a0a6",
+      "false_tracking_id": "ff1bb562649b7ab8094120f0e0f27a88",
+      "structured_inline_parity": true,
+      "uri_metadata_preserved": true
+    }
+  ],
+  "limits": [
+    "Connector attachment materialization is a separate client behavior, not raw Content/structuredContent evidence.",
+    "No raw content arrays or opt-in list/search links verified.",
+    "Installed Python loopback batch and explicit wire preference checks remain not executed after a platform refusal on the prior credential initialization call. No credential workaround attempted."
+  ]
+}

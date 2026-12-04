@@ -1,0 +1,41 @@
+# Copy ONLY into the approved disposable fixture repository at:
+# .github/workflows/isolated-release-preparation.yml
+# Never install this workflow in the production repository.
+name: isolated release preparation experiment
+on:
+  workflow_dispatch:
+    inputs:
+      resume:
+        description: "Original isolated intent ID"
+        type: string
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: isolated-release-preparation
+  cancel-in-progress: false
+jobs:
+  experiment:
+    if: github.repository != 'vanishs/boxweave' && github.ref == 'refs/heads/v1' && github.ref_protected
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    environment: isolated-release-preparation
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Mint fixture-only App token
+        id: app
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.BOXWEAVE_FIXTURE_APP_ID }}
+          private-key: ${{ secrets.BOXWEAVE_FIXTURE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-checks: read
+      - name: Advance original isolated version PR
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          RESUME: ${{ inputs.resume }}
+        run: python3 scripts/release_isolated_experiment.py --config isolated-repository.json --resume "$RESUME"

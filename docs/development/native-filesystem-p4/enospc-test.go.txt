@@ -1,0 +1,100 @@
+package state
+
+import (
+	"bytes"
+	"context"
+	"fmt"
+	"os"
+	"strings"
+	"syscall"
+	"testing"
+)
+
+func TestP4BoundedRealENOSPC(t *testing.T) {
+	for _, limit := range []int{64, 96} {
+		t.Run(fmt.Sprint(limit), func(t *testing.T) {
+			ctx := context.Background()
+			s, tok, b := s3OwnedFileFixture(t)
+			dir := s.transferDirectory()
+			if e := os.Mkdir(dir, 0700); e != nil {
+				t.Fatal(e)
+			}
+			if e := syscall.Mount("tmpfs", dir, "tmpfs", syscall.MS_NOSUID|syscall.MS_NODEV, fmt.Sprintf("size=%dk,mode=0700", limit)); e != nil {
+				t.Fatal(e)
+			}
+			defer func() {
+				if e := syscall.Unmount(dir, 0); e != nil {
+					t.Error(e)
+				}
+			}()
+			data := bytes.Repeat([]byte{42}, 2*int(TransferChunkBytes))
+			begin := beginTransferTest(t, s, b, tok, "disk-begin", int64(len(data)), hashTransferBytes(data))
+			part := data[:TransferChunkBytes]
+			first := admitTransferTest(t, s, b, tok, "disk-first", TransferRequest{Mode: "chunk", TransferID: begin.ID, Size: TransferChunkBytes, SHA256: hashTransferBytes(part)})
+			if e := (Worker{Store: s}).SubmitFileTransfer(first.ID, part, nil, nil); e != nil {
+				t.Fatal(e)
+			}
+			waitTransferTest(t, s, first.ID, "SUCCEEDED")
+			second := admitTransferTest(t, s, b, tok, "disk-second", TransferRequest{Mode: "chunk", TransferID: begin.ID, Size: TransferChunkBytes, Offset: TransferChunkBytes, SHA256: hashTransferBytes(part)})
+			if e := (Worker{Store: s}).SubmitFileTransfer(second.ID, part, nil, nil); e != nil {
+				t.Fatal(e)
+			}
+			waitTransferTest(t, s, second.ID, "UNKNOWN")
+			tr, e := readTransfer(ctx, s.db, b.Project, begin.ID)
+			if e != nil {
+				t.Fatal(e)
+			}
+			root, e := s.openTransferDirectory(false)
+			if e != nil {
+				t.Fatal(e)
+			}
+			f, e := openTransferStage(root, tr.StageID, tr.Identity, os.O_RDWR)
+			if e != nil {
+				t.Fatal(e)
+			}
+			st, e := f.Stat()
+			if e != nil {
+				t.Fatal(e)
+			}
+			if st.Size() != int64(limit)*1024 {
+				t.Fatalf("size=%d limit=%d", st.Size(), limit)
+			}
+			var fs syscall.Statfs_t
+			if e = syscall.Fstatfs(int(f.Fd()), &fs); e != nil || fs.Bavail != 0 {
+				t.Fatal("filesystem not full", fs.Bavail, e)
+			}
+			if _, e = f.WriteAt([]byte{1}, st.Size()); e == nil || !strings.Contains(e.Error(), "no space left") {
+				t.Fatal("missing ENOSPC", e)
+			}
+			f.Close()
+			root.Close()
+			p, e := s.ReadTransferProgress(ctx, b.Project, begin)
+			if e != nil || p.State != "UNKNOWN" || p.VerifiedPrefixBytes != TransferChunkBytes || p.NextRange != nil || p.StageReleased {
+				t.Fatal(p, e)
+			}
+			if _, e = s.Recover(ctx); e != nil {
+				t.Fatal(e)
+			}
+			if e = s.RecoverFileTransfers(ctx); e != nil {
+				t.Fatal(e)
+			}
+			want := "UNKNOWN"
+			if limit == 64 {
+				want = "FAILED"
+			}
+			waitTransferTest(t, s, second.ID, want)
+			p, e = s.ReadTransferProgress(ctx, b.Project, begin)
+			if e != nil || p.VerifiedPrefixBytes != TransferChunkBytes || p.StageReleased {
+				t.Fatal(p, e)
+			}
+			if limit == 64 {
+				if p.State != "OPEN" || p.NextRange == nil || p.NextRange.Offset != TransferChunkBytes {
+					t.Fatal(p)
+				}
+			} else if p.State != "UNKNOWN" || p.NextRange != nil {
+				t.Fatal(p)
+			}
+			fmt.Println("REAL_ENOSPC_PASS", limit, second.ID, want)
+		})
+	}
+}

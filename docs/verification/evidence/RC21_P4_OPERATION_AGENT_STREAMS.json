@@ -1,0 +1,254 @@
+{
+  "run_id": "pr215-p4-operation-1202",
+  "box": "9b351049-5980-4356-89de-3434f3368415",
+  "original": {
+    "commit": "32bb92b5460313d53e1288cf03b59c53355af745",
+    "diagnostic": {
+      "cause_domain": "NONE_RECORDED",
+      "evidence_source": "SQLITE_DURABLE",
+      "guest_exit_code": 7,
+      "guest_outcome": "EXIT_NONZERO",
+      "native_receipt": "RECORDED",
+      "next_action": {
+        "kind": "READ_OUTPUT",
+        "operation_id": "b72b65d831b13ad855dacb9a560a9fe9",
+        "stream": "both",
+        "tool": "operation_output_get"
+      },
+      "output_metadata": "RECORDED_NOT_LIVE_VERIFIED",
+      "status_class": "TERMINAL",
+      "stderr_recorded": true,
+      "stdout_recorded": true,
+      "wait_outcome": "TERMINAL"
+    },
+    "operation": {
+      "action": "box_exec",
+      "box_uuid": "9b351049-5980-4356-89de-3434f3368415",
+      "created_at": 1796269747236393700,
+      "created_at_ns": "1796269747236393755",
+      "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+      "native_operation_id": "840eaedb-9e83-414d-9a63-e5b073803ffb",
+      "next_action": {
+        "kind": "READ_OUTPUT",
+        "operation_id": "b72b65d831b13ad855dacb9a560a9fe9",
+        "stream": "both",
+        "tool": "operation_output_get"
+      },
+      "operation_id": "b72b65d831b13ad855dacb9a560a9fe9",
+      "resources": [
+        {
+          "id": "9b351049-5980-4356-89de-3434f3368415",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "a69fdf885a70555dec4ec3729a70706a",
+      "updated_at": 1796269747548796000,
+      "updated_at_ns": "1796269747548795814",
+      "work_ref": "pr215-p4-operation-1202"
+    },
+    "recovery_navigation": {
+      "approval_capability": "TRUSTED_CLIENT_APPROVAL_UNAVAILABLE",
+      "as_of_ns": 1796269808273498000,
+      "claim_protection": "NOT_UNKNOWN",
+      "disposition": "NO_RECOVERY_REQUIRED",
+      "legacy_window_bounded": false,
+      "links_truncated": false,
+      "native_live_verified": false,
+      "next_action": {
+        "kind": "READ_OUTPUT",
+        "operation_id": "b72b65d831b13ad855dacb9a560a9fe9",
+        "stream": "both",
+        "tool": "operation_output_get"
+      },
+      "operation_state": "SUCCEEDED",
+      "operation_updated_at_ns": 1796269747548796000,
+      "output_availability": "NOT_CHECKED_USE_OPERATION_OUTPUT_GET",
+      "recent_recoveries": [],
+      "source": "SQLITE_SNAPSHOT"
+    },
+    "recovery_snapshot_matches_operation": true,
+    "tracking_id": "d3583148ab74165111bf791bc28cc920",
+    "version": "1.0.0-rc.21"
+  },
+  "records": [
+    {
+      "name": "both",
+      "args": {
+        "stream": "both",
+        "format": "text",
+        "stdout_offset": 1,
+        "stderr_offset": 2,
+        "limit": 3
+      },
+      "result": {
+        "availability": "per_stream",
+        "command_success": false,
+        "content_base64": "",
+        "ended": false,
+        "exit_code": 7,
+        "next_offset": 0,
+        "offset": 0,
+        "operation_id": "b72b65d831b13ad855dacb9a560a9fe9",
+        "stream": "both",
+        "streams": [
+          {
+            "availability": "available",
+            "command_success": false,
+            "content_base64": "",
+            "ended": false,
+            "exit_code": 7,
+            "format": "text",
+            "next_offset": 4,
+            "offset": 1,
+            "operation_id": "b72b65d831b13ad855dacb9a560a9fe9",
+            "source": "native",
+            "stream": "stdout",
+            "text": "bcd",
+            "tracking_id": "b399d1a5dba72e97ad7a6370691b37fb",
+            "truncated": false
+          },
+          {
+            "availability": "available",
+            "command_success": false,
+            "content_base64": "",
+            "ended": false,
+            "exit_code": 7,
+            "format": "text",
+            "next_offset": 5,
+            "offset": 2,
+            "operation_id": "b72b65d831b13ad855dacb9a560a9fe9",
+            "source": "native",
+            "stream": "stderr",
+            "text": "wxy",
+            "tracking_id": "7f8514d27570cb64f50befa59c449a04",
+            "truncated": false
+          }
+        ],
+        "tracking_id": "b399d1a5dba72e97ad7a6370691b37fb",
+        "truncated": false
+      },
+      "checks": [
+        {
+          "path": "/streams/0/text",
+          "expected": "bcd",
+          "actual": "bcd"
+        },
+        {
+          "path": "/streams/1/text",
+          "expected": "wxy",
+          "actual": "wxy"
+        },
+        {
+          "path": "/streams/0/next_offset",
+          "expected": 4,
+          "actual": 4
+        },
+        {
+          "path": "/streams/1/next_offset",
+          "expected": 5,
+          "actual": 5
+        },
+        {
+          "path": "/command_success",
+          "expected": false,
+          "actual": false
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "name": "stdout",
+      "args": {
+        "stream": "stdout",
+        "format": "text",
+        "offset": 3,
+        "limit": 3
+      },
+      "result": {
+        "availability": "available",
+        "command_success": false,
+        "content_base64": "",
+        "ended": true,
+        "exit_code": 7,
+        "format": "text",
+        "next_offset": 6,
+        "offset": 3,
+        "operation_id": "b72b65d831b13ad855dacb9a560a9fe9",
+        "source": "native",
+        "stream": "stdout",
+        "text": "def",
+        "tracking_id": "8eb3f78f90287c33ae777c2797fddebd",
+        "truncated": false
+      },
+      "checks": [
+        {
+          "path": "/text",
+          "expected": "def",
+          "actual": "def"
+        },
+        {
+          "path": "/ended",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "path": "/next_offset",
+          "expected": 6,
+          "actual": 6
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "name": "tail",
+      "args": {
+        "stream": "stderr",
+        "format": "text",
+        "tail": true,
+        "limit": 2
+      },
+      "result": {
+        "availability": "available",
+        "command_success": false,
+        "content_base64": "",
+        "ended": true,
+        "exit_code": 7,
+        "format": "text",
+        "next_offset": 6,
+        "offset": 4,
+        "operation_id": "b72b65d831b13ad855dacb9a560a9fe9",
+        "source": "native",
+        "stream": "stderr",
+        "tail_scope": "whole_stream",
+        "text": "yz",
+        "tracking_id": "50606cc9e5a2207f2c48bd868a3e904f",
+        "truncated": false
+      },
+      "checks": [
+        {
+          "path": "/text",
+          "expected": "yz",
+          "actual": "yz"
+        },
+        {
+          "path": "/tail_scope",
+          "expected": "whole_stream",
+          "actual": "whole_stream"
+        },
+        {
+          "path": "/offset",
+          "expected": 4,
+          "actual": 4
+        },
+        {
+          "path": "/next_offset",
+          "expected": 6,
+          "actual": 6
+        }
+      ],
+      "verdict": "PASS"
+    }
+  ]
+}

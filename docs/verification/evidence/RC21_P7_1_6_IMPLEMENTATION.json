@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "scope": "P7_1_THROUGH_P7_6_IMPLEMENTATION_OFFLINE",
+  "tested_source": "6ea328f51f5bdccd9c4b3c1680bd62e6d256cd36",
+  "previous_p6_head": "5253cf099da2fb1e3408fe698e5a49da814c8807",
+  "development_box": "08e95578-f550-4f7a-be7e-4d0041eb720b",
+  "worktree": "/root/pr215-p7-8a0113c",
+  "original_failed_ci": [
+    47044569572,
+    47044569560,
+    47044569855
+  ],
+  "first_regression": {
+    "operation_id": "fc4b92bbd75f9d9e0aa02fc4252633ee",
+    "guest_exit_code": 0,
+    "mcp_tests": 45,
+    "witness_tests": 15
+  },
+  "final_regression": {
+    "operation_id": "82bca3ca4d661d6769d3d9b980fd854c",
+    "guest_exit_code": 0,
+    "mcp_tests": {
+      "passed": 45,
+      "total": 45,
+      "seconds": 4.92
+    },
+    "witness_tests": {
+      "passed": 15,
+      "total": 15,
+      "seconds": 0.159
+    },
+    "plan": {
+      "cases": 15,
+      "steps": 235,
+      "assertions": 471
+    },
+    "yaml_parsed": true
+  },
+  "documentation": {
+    "changed_files_reviewed": 13,
+    "guide_link_targets_resolved": 12
+  },
+  "live_observation": "RC21 L1 host_status read-only identity fields and default-image-on-demand",
+  "limits": [
+    "NO_NEW_LIVE_TOKEN_ISSUANCE",
+    "NO_INSTALLED_ONE_COMMAND_FULL_RUN",
+    "NEW_EXACT_HEAD_HOSTED_CI_PENDING",
+    "P7_7_TO_P7_9_NOT_SIGNED_OFF",
+    "NO_RELEASE_OR_MERGE"
+  ]
+}

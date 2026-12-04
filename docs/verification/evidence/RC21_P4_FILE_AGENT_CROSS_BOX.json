@@ -1,0 +1,217 @@
+{
+  "run_id": "pr215-p4-cross-file-1202",
+  "verdict": "PASS",
+  "original": {
+    "commit": "32bb92b5460313d53e1288cf03b59c53355af745",
+    "diagnostic": {
+      "cause_domain": "NONE_RECORDED",
+      "evidence_source": "SQLITE_DURABLE",
+      "guest_outcome": "NOT_APPLICABLE",
+      "native_receipt": "NOT_RECORDED",
+      "next_action": {
+        "kind": "NONE"
+      },
+      "output_metadata": "NOT_APPLICABLE",
+      "status_class": "TERMINAL",
+      "stderr_recorded": false,
+      "stdout_recorded": false,
+      "wait_outcome": "TERMINAL"
+    },
+    "operation": {
+      "action": "box_file_transfer",
+      "box_uuid": "e191586f-9648-410d-9eff-3919453cf47c",
+      "created_at": 1796270945838533000,
+      "created_at_ns": "1796270945838533078",
+      "incarnation": "e191586f-9648-410d-9eff-3919453cf47c",
+      "next_action": {
+        "kind": "NONE"
+      },
+      "operation_id": "524855d0752eca5488126214de29c785",
+      "resources": [
+        {
+          "id": "e191586f-9648-410d-9eff-3919453cf47c",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "9b351049-5980-4356-89de-3434f3368415",
+          "role": "source",
+          "type": "box"
+        },
+        {
+          "id": "e191586f-9648-410d-9eff-3919453cf47c",
+          "role": "target",
+          "type": "box"
+        },
+        {
+          "box_id": "9b351049-5980-4356-89de-3434f3368415",
+          "id": "boxweave://boxes/9b351049-5980-4356-89de-3434f3368415/9b351049-5980-4356-89de-3434f3368415/fs/root/pr215-p4-filedeep-1202/binary",
+          "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+          "path": "/root/pr215-p4-filedeep-1202/binary",
+          "role": "source",
+          "type": "file"
+        },
+        {
+          "box_id": "e191586f-9648-410d-9eff-3919453cf47c",
+          "id": "boxweave://boxes/e191586f-9648-410d-9eff-3919453cf47c/e191586f-9648-410d-9eff-3919453cf47c/fs/root/pr215-p4-cross-file-1202",
+          "incarnation": "e191586f-9648-410d-9eff-3919453cf47c",
+          "path": "/root/pr215-p4-cross-file-1202",
+          "role": "target",
+          "type": "file"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "d820f5e827d6d0f1e9918f06a116f7b2",
+      "updated_at": 1796270946615343600,
+      "updated_at_ns": "1796270946615343531",
+      "work_ref": "pr215-p4-cross-file-1202"
+    },
+    "recovery_navigation": {
+      "approval_capability": "TRUSTED_CLIENT_APPROVAL_UNAVAILABLE",
+      "as_of_ns": 1796270964345276000,
+      "claim_protection": "NOT_UNKNOWN",
+      "disposition": "NO_RECOVERY_REQUIRED",
+      "legacy_window_bounded": false,
+      "links_truncated": false,
+      "native_live_verified": false,
+      "next_action": {
+        "kind": "NONE"
+      },
+      "operation_state": "SUCCEEDED",
+      "operation_updated_at_ns": 1796270946615343600,
+      "output_availability": "NOT_APPLICABLE",
+      "recent_recoveries": [],
+      "source": "SQLITE_SNAPSHOT"
+    },
+    "recovery_snapshot_matches_operation": true,
+    "tracking_id": "f31246c27bc7de00b4db87331b22dee9",
+    "version": "1.0.0-rc.21"
+  },
+  "expected_exclusive_failure": {
+    "commit": "32bb92b5460313d53e1288cf03b59c53355af745",
+    "diagnostic": {
+      "cause_domain": "ADMISSION_PRECONDITION",
+      "evidence_source": "SQLITE_DURABLE",
+      "guest_outcome": "NOT_APPLICABLE",
+      "native_receipt": "NOT_RECORDED",
+      "next_action": {
+        "kind": "READ_EVIDENCE",
+        "operation_id": "0e83e23ff29cff4a7633a2a7d2eb35d2",
+        "tool": "box_activity_get",
+        "view": "evidence"
+      },
+      "output_metadata": "NOT_APPLICABLE",
+      "status_class": "FAILED",
+      "stderr_recorded": false,
+      "stdout_recorded": false,
+      "wait_outcome": "TERMINAL"
+    },
+    "operation": {
+      "action": "box_file_transfer",
+      "box_uuid": "e191586f-9648-410d-9eff-3919453cf47c",
+      "created_at": 1796270956052275200,
+      "created_at_ns": "1796270956052275075",
+      "error_class": "SFTP_EXCLUSIVE_TARGET_EXISTS",
+      "incarnation": "e191586f-9648-410d-9eff-3919453cf47c",
+      "next_action": {
+        "kind": "NONE"
+      },
+      "operation_id": "0e83e23ff29cff4a7633a2a7d2eb35d2",
+      "resources": [
+        {
+          "id": "e191586f-9648-410d-9eff-3919453cf47c",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "9b351049-5980-4356-89de-3434f3368415",
+          "role": "source",
+          "type": "box"
+        },
+        {
+          "id": "e191586f-9648-410d-9eff-3919453cf47c",
+          "role": "target",
+          "type": "box"
+        },
+        {
+          "box_id": "9b351049-5980-4356-89de-3434f3368415",
+          "id": "boxweave://boxes/9b351049-5980-4356-89de-3434f3368415/9b351049-5980-4356-89de-3434f3368415/fs/root/pr215-p4-filedeep-1202/binary",
+          "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+          "path": "/root/pr215-p4-filedeep-1202/binary",
+          "role": "source",
+          "type": "file"
+        },
+        {
+          "box_id": "e191586f-9648-410d-9eff-3919453cf47c",
+          "id": "boxweave://boxes/e191586f-9648-410d-9eff-3919453cf47c/e191586f-9648-410d-9eff-3919453cf47c/fs/root/pr215-p4-cross-file-1202",
+          "incarnation": "e191586f-9648-410d-9eff-3919453cf47c",
+          "path": "/root/pr215-p4-cross-file-1202",
+          "role": "target",
+          "type": "file"
+        }
+      ],
+      "state": "FAILED",
+      "tracking_id": "dd63361382f1790e5fceb9b9ac88f158",
+      "updated_at": 1796270956347800000,
+      "updated_at_ns": "1796270956347800119",
+      "work_ref": "pr215-p4-cross-file-1202"
+    },
+    "recovery_navigation": {
+      "approval_capability": "TRUSTED_CLIENT_APPROVAL_UNAVAILABLE",
+      "as_of_ns": 1796270964000521200,
+      "claim_protection": "NOT_UNKNOWN",
+      "disposition": "NO_RECOVERY_REQUIRED",
+      "legacy_window_bounded": false,
+      "links_truncated": false,
+      "native_live_verified": false,
+      "next_action": {
+        "kind": "NONE"
+      },
+      "operation_state": "FAILED",
+      "operation_updated_at_ns": 1796270956347800000,
+      "output_availability": "NOT_APPLICABLE",
+      "recent_recoveries": [],
+      "source": "SQLITE_SNAPSHOT"
+    },
+    "recovery_snapshot_matches_operation": true,
+    "tracking_id": "23eea3a1d2428044428c4abee6425e59",
+    "version": "1.0.0-rc.21"
+  },
+  "source": {
+    "box_id": "9b351049-5980-4356-89de-3434f3368415",
+    "complete": true,
+    "consistent_snapshot": false,
+    "covered_bytes": 5,
+    "data_base64": "/wBhYmM=",
+    "ended": true,
+    "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+    "mode": "bytes",
+    "offset": 0,
+    "page_sha256": "671c41a0cc12aac8fe94341219eca4d57319f6937d24a02d7613f4d6a9c7bb61",
+    "path": "/root/pr215-p4-filedeep-1202/binary",
+    "size": 5,
+    "tracking_id": "7cb95c23e8f7e84a8ad7455244c94e55",
+    "whole_file": true
+  },
+  "destination": {
+    "box_id": "e191586f-9648-410d-9eff-3919453cf47c",
+    "complete": true,
+    "consistent_snapshot": false,
+    "covered_bytes": 5,
+    "data_base64": "/wBhYmM=",
+    "ended": true,
+    "incarnation": "e191586f-9648-410d-9eff-3919453cf47c",
+    "mode": "bytes",
+    "offset": 0,
+    "page_sha256": "671c41a0cc12aac8fe94341219eca4d57319f6937d24a02d7613f4d6a9c7bb61",
+    "path": "/root/pr215-p4-cross-file-1202",
+    "size": 5,
+    "tracking_id": "483d03f9d88267346798c4c008fde555",
+    "whole_file": true
+  },
+  "duplicate_observation": {
+    "operation_id": "524855d0752eca5488126214de29c785",
+    "duplicate": true,
+    "state": "SUCCEEDED"
+  }
+}

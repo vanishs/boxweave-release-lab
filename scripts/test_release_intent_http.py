@@ -106,6 +106,31 @@ class IsolatedInstallationTests(unittest.TestCase):
             self.assertFalse(t._write_verified)
             self.assertEqual(t._opener.open.call_count,3)
 
+    def test_production_app_proof_is_bound_to_the_same_credential(self):
+        import hashlib
+        import json
+        from release_repository import PRODUCTION
+        from release_plan import Github
+        from release_publication_http import HTTP,Publisher
+        t=Transport("app",installation=True)
+        t._opener=Mock()
+        repo={"full_name":PRODUCTION.name,"id":PRODUCTION.id,"permissions":{"push":False}}
+        raw=b'{"format":1,"intents":{}}\n'
+        sha=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+        t._opener.open.side_effect=[Response(json.dumps(repo).encode()),
+            Response(json.dumps({"total_count":1,"repositories":[repo]}).encode()),
+            Response(json.dumps({"sha":sha}).encode())]
+        with self.assertRaisesRegex(ValueError,"proof unavailable"):
+            Github("app",installation_proof=t).require_draft_access()
+        t.require_write_access()
+        Github("app",installation_proof=t).require_draft_access()
+        Publisher(HTTP("app"),{"approved":True},None,installation_proof=t).require_authorized({"approved":True})
+        with self.assertRaisesRegex(ValueError,"credential mismatch"):
+            Github("foreign",installation_proof=t).require_draft_access()
+        with self.assertRaisesRegex(ValueError,"credential mismatch"):
+            Publisher(HTTP("foreign"),{"approved":True},None,installation_proof=t).require_authorized({"approved":True})
+        self.assertEqual(t._opener.open.call_count,3)
+
     def test_multi_repository_or_wrong_installation_rejected(self):
         for scope in ({"total_count":2,"repositories":[]},
                       {"total_count":1,"repositories":[{"full_name":"example/foreign","id":987}]}):

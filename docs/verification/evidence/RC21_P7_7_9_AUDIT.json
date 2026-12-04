@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "scope": "P7_7_9_IMPLEMENTATION_COVERAGE_AUDIT_AND_SCOPED_AGENT_WITNESSES",
+  "tested_source": "457f10ce091752b52733c160e0b1017b2956a57c",
+  "development_box": "08e95578-f550-4f7a-be7e-4d0041eb720b",
+  "worktree": "/root/pr215-p7-789-2b47c25",
+  "regression": {
+    "operation_id": "8858e050ac47ddbd2384313db520df88",
+    "guest_exit_code": 0,
+    "mcp": {
+      "passed": 51,
+      "total": 51,
+      "seconds": 5.668
+    },
+    "witness": {
+      "passed": 15,
+      "total": 15,
+      "seconds": 0.164
+    },
+    "cli_http_replay": {
+      "steps": 4,
+      "assertions": 21,
+      "evidence_kind": "SYNTHETIC_HTTP_REPLAY"
+    }
+  },
+  "plan": {
+    "cases": 18,
+    "steps": 265,
+    "assertions": 565,
+    "typed_errors": 2,
+    "labels": 263,
+    "tool_names": {
+      "planned": 37,
+      "total": 37
+    },
+    "selector_exercised": {
+      "planned": 106,
+      "total": 117
+    },
+    "selector_expected_outcome": {
+      "planned": 105,
+      "total": 117
+    },
+    "selected_boundaries": {
+      "planned": 34,
+      "total": 46
+    },
+    "unmapped": []
+  },
+  "prior_ci": {
+    "head": "4b48b0d68323c950e83f0418da2ca7e9679811f1",
+    "runs": [
+      47047214305,
+      47047214250,
+      47047214229,
+      47047214323,
+      47047214281,
+      47047214261
+    ],
+    "conclusions": "6_SUCCESS",
+    "n2": {
+      "total": 32,
+      "success": 32
+    },
+    "advisory": {
+      "job_id": 144049862884,
+      "artifact_id": 15691041945,
+      "verdict": "FAIL",
+      "step": "review",
+      "error_type": "MCPUnsafeMutation",
+      "candidate_binary": "c8b9ebf5000080ca638f80d58dff636e45826bfbbc9b70b7d8a83bc0f97775fc"
+    }
+  },
+  "live_agent": {
+    "installed_commit": "32bb92b5460313d53e1288cf03b59c53355af745",
+    "version": "1.0.0-rc.21",
+    "connector": "L1 test1",
+    "project": "user-1001",
+    "inventory": {
+      "scenario": "inventory-readonly",
+      "steps": 10,
+      "assertions": 28,
+      "elapsed_seconds": 7.112,
+      "owned_before": 4,
+      "owned_after": 4,
+      "tracking_ids": [
+        "c0d05cb768517a2a20631c729536a4e9",
+        "ac94dfabccf018625767a5e70b378224",
+        "56d3ad75b8ec17665fd8776baf1175ab",
+        "bff9d77df86ee4c55ff4a898f0bc014e",
+        "0e18d3a73e9413bd2221aa87bf0fe008",
+        "a407da4045206abf1e35dd87a6ad2632",
+        "fd151b8db1a12eb5dddd79601b78a3d8",
+        "c2666b2f3b52fa036e31c3eedbdda240",
+        "63886385c268567261747b065b4e2db0",
+        "8dc069a04473941c259399ef6d3e23a8"
+      ]
+    },
+    "artifact": {
+      "evidence_kind": "AGENT_SEMANTIC_NATIVE_PROBE_NOT_FINAL_JSON_ORDER",
+      "work_ref": "pr215-p7-artifact-stage-20261202",
+      "originals": [
+        {
+          "action": "begin",
+          "id": "228215a27e7962b9efa058db6c39bf6e",
+          "state": "SUCCEEDED"
+        },
+        {
+          "action": "chunk",
+          "id": "a6aadc2729975df2f917ac23b9ff73e8",
+          "state": "SUCCEEDED"
+        },
+        {
+          "action": "commit",
+          "id": "12f30646160fb3893f91e3be25e62efd",
+          "state": "SUCCEEDED"
+        },
+        {
+          "action": "delete",
+          "id": "347da8bcbb7a517b2529303d230f0ecb",
+          "state": "SUCCEEDED"
+        },
+        {
+          "action": "begin",
+          "id": "dcb6d88d3f4a0ee7cd445ad5c6e23714",
+          "state": "SUCCEEDED"
+        },
+        {
+          "action": "abort",
+          "id": "fa3a9f9d5ff39279cd0967b817bf4b2d",
+          "state": "SUCCEEDED"
+        }
+      ],
+      "full_digest": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "prefix_bytes": 3,
+      "range_read_tracking": "6b4bc37fc2eb0cc75d8f45f1e5022a91",
+      "deleted_and_aborted_detail_refusal": "RESOURCE_NOT_FOUND_OR_NOT_OWNED",
+      "batch_tracking": "328ad47f0f4a79957bafcbeebcb0e1a0",
+      "batch_status": [
+        "FOUND",
+        "FOUND",
+        "NOT_FOUND_OR_NOT_AUTHORIZED"
+      ],
+      "activity_evidence_tracking": "111f5d8452dc3afa0f905405add5baa9"
+    },
+    "fixture_observation": {
+      "evidence_kind": "AGENT_SEMANTIC_NATIVE_PROBE",
+      "existing_owned_box": "4a4dcf14-2631-4fae-8158-ffd4f61ef8f0",
+      "read_only_tracking": [
+        "37765ad272cae2b4e7bbc3d3786694b8",
+        "62bb388fa9f7ea7b7b584ddc2845d4ca",
+        "2c843f9936af28dfbac0a1db98547702",
+        "3cdb0f52e67a049b032041c6fc35ddcc"
+      ],
+      "volume": {
+        "create": "178dfd2b22cfd851ee1065c762ba9d91",
+        "delete": "ecb6f008c738012c37dfd5bca5153a55",
+        "both_state": "SUCCEEDED",
+        "attachments_tracking": "0a7e9c299aa42bdb1a1288d341a80fa5",
+        "usage_tracking": "a4376c24db3193885d03034b4f1d9f43",
+        "usage_status": "native_reported",
+        "post_delete": "RESOURCE_NOT_FOUND_OR_NOT_OWNED"
+      }
+    }
+  },
+  "limits": [
+    "NEW_EXACT_HEAD_CI_PENDING",
+    "NO_NEW_LIVE_CREDENTIAL_ISSUANCE",
+    "NO_INSTALLED_ONE_COMMAND_FULL_PASS",
+    "NO_CONTROLLED_NATIVE_SPEEDUP_MEASUREMENT",
+    "STABLE_RELEASE_GAPS_OPEN",
+    "NO_RELEASE_OR_MERGE"
+  ]
+}

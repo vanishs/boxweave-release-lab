@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "id": "inventory-readonly",
+  "inputs": [],
+  "tags": [
+    "native",
+    "readonly",
+    "p7"
+  ],
+  "steps": [
+    {
+      "id": "inventory-before",
+      "tool": "host_status",
+      "args": {},
+      "assert": [
+        {
+          "path": "/ready",
+          "equals": true
+        },
+        {
+          "path": "/mcp_ready",
+          "equals": true
+        },
+        {
+          "path": "/native/ready",
+          "equals": true
+        }
+      ],
+      "capture": {
+        "project": "/native/project",
+        "owned": "/project_capacity/owned",
+        "commit": "/commit",
+        "peer": "/scoped_peer_capacity/active_directions"
+      },
+      "coverage": [
+        "p7-inventory-before"
+      ]
+    },
+    {
+      "id": "inventory-image-catalog",
+      "tool": "image_list",
+      "args": {
+        "mode": "catalog",
+        "limit": 1
+      },
+      "assert": [
+        {
+          "path": "/tracking_id",
+          "exists": true
+        }
+      ],
+      "coverage": [
+        "p7-inventory-image-catalog"
+      ]
+    },
+    {
+      "id": "inventory-image-owned",
+      "tool": "image_list",
+      "args": {
+        "mode": "owned",
+        "limit": 1
+      },
+      "assert": [
+        {
+          "path": "/tracking_id",
+          "exists": true
+        }
+      ],
+      "coverage": [
+        "p7-inventory-image-owned"
+      ]
+    },
+    {
+      "id": "inventory-artifacts",
+      "tool": "artifact_read",
+      "args": {
+        "mode": "list",
+        "limit": 1
+      },
+      "assert": [
+        {
+          "path": "/max_read_chunk_bytes",
+          "equals": 131072
+        },
+        {
+          "path": "/max_upload_chunk_bytes",
+          "equals": 1048576
+        },
+        {
+          "path": "/max_artifact_bytes",
+          "exists": true
+        }
+      ],
+      "coverage": [
+        "p7-inventory-artifacts"
+      ]
+    },
+    {
+      "id": "inventory-volumes",
+      "tool": "volume_list",
+      "args": {
+        "mode": "list",
+        "limit": 1
+      },
+      "assert": [
+        {
+          "path": "/volumes",
+          "exists": true
+        },
+        {
+          "path": "/tracking_id",
+          "exists": true
+        }
+      ],
+      "coverage": [
+        "p7-inventory-volumes"
+      ]
+    },
+    {
+      "id": "inventory-issues",
+      "tool": "box_activity_get",
+      "args": {
+        "view": "issues",
+        "limit": 1
+      },
+      "assert": [
+        {
+          "path": "/activity/scope",
+          "equals": "${project}"
+        },
+        {
+          "path": "/activity/source",
+          "equals": "SQLITE_SNAPSHOT"
+        },
+        {
+          "path": "/activity/coverage_details/authorized_project_only",
+          "equals": true
+        },
+        {
+          "path": "/activity/coverage_details/native_live_verified",
+          "equals": false
+        }
+      ],
+      "coverage": [
+        "p7-inventory-issues"
+      ]
+    },
+    {
+      "id": "inventory-network",
+      "tool": "box_activity_get",
+      "args": {
+        "view": "native_network",
+        "limit": 1
+      },
+      "assert": [
+        {
+          "path": "/activity/scope",
+          "equals": "${project}"
+        },
+        {
+          "path": "/activity/source",
+          "equals": "SQLITE_AND_NATIVE_READONLY"
+        },
+        {
+          "path": "/activity/coverage_details/authorized_project_only",
+          "equals": true
+        },
+        {
+          "path": "/activity/native_network/cross_source_atomic",
+          "equals": false
+        },
+        {
+          "path": "/activity/native_network/owned",
+          "exists": true
+        }
+      ],
+      "coverage": [
+        "p7-inventory-network"
+      ]
+    },
+    {
+      "id": "inventory-box-page",
+      "tool": "box_list",
+      "args": {
+        "limit": 1
+      },
+      "assert": [
+        {
+          "path": "/boxes",
+          "exists": true
+        },
+        {
+          "path": "/tracking_id",
+          "exists": true
+        }
+      ],
+      "coverage": [
+        "p7-inventory-box-page"
+      ]
+    },
+    {
+      "id": "inventory-box-status",
+      "tool": "box_list",
+      "args": {
+        "status": "Running",
+        "limit": 1
+      },
+      "assert": [
+        {
+          "path": "/coverage",
+          "equals": "BOUNDED_SCAN"
+        },
+        {
+          "path": "/boxes",
+          "exists": true
+        },
+        {
+          "path": "/tracking_id",
+          "exists": true
+        }
+      ],
+      "coverage": [
+        "p7-inventory-box-status"
+      ]
+    },
+    {
+      "id": "inventory-after",
+      "tool": "host_status",
+      "args": {},
+      "assert": [
+        {
+          "path": "/native/project",
+          "equals": "${project}"
+        },
+        {
+          "path": "/project_capacity/owned",
+          "equals": "${owned}"
+        },
+        {
+          "path": "/commit",
+          "equals": "${commit}"
+        },
+        {
+          "path": "/scoped_peer_capacity/active_directions",
+          "equals": "${peer}"
+        }
+      ],
+      "coverage": [
+        "p7-inventory-after"
+      ]
+    }
+  ]
+}

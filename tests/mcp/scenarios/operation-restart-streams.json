@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "id": "operation-restart-streams",
+  "inputs": [
+    "box"
+  ],
+  "tags": [
+    "native",
+    "operation",
+    "p4"
+  ],
+  "steps": [
+    {
+      "id": "streams",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "${box}",
+        "argv": [
+          "sh",
+          "-c",
+          "printf 'abcdef'; printf 'uvwxyz' >&2; exit 7"
+        ],
+        "idempotency_key": "${run_id}-streams",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "equals": 7
+        }
+      ],
+      "coverage": [
+        "p4-operation-streams"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      },
+      "capture": {
+        "streams": "/operation/operation_id"
+      }
+    },
+    {
+      "id": "both-offsets",
+      "tool": "operation_output_get",
+      "args": {
+        "operation_id": "${streams}",
+        "stream": "both",
+        "format": "text",
+        "stdout_offset": 1,
+        "stderr_offset": 2,
+        "limit": 3
+      },
+      "assert": [
+        {
+          "path": "/command_success",
+          "equals": false
+        },
+        {
+          "path": "/streams/0/text",
+          "equals": "bcd"
+        },
+        {
+          "path": "/streams/1/text",
+          "equals": "wxy"
+        },
+        {
+          "path": "/streams/0/next_offset",
+          "equals": 4
+        },
+        {
+          "path": "/streams/1/next_offset",
+          "equals": 5
+        }
+      ],
+      "coverage": [
+        "p4-operation-both-offsets"
+      ]
+    },
+    {
+      "id": "stdout-page",
+      "tool": "operation_output_get",
+      "args": {
+        "operation_id": "${streams}",
+        "stream": "stdout",
+        "format": "text",
+        "offset": 3,
+        "limit": 3
+      },
+      "assert": [
+        {
+          "path": "/text",
+          "equals": "def"
+        },
+        {
+          "path": "/ended",
+          "equals": true
+        },
+        {
+          "path": "/next_offset",
+          "equals": 6
+        }
+      ],
+      "coverage": [
+        "p4-operation-stdout-page"
+      ]
+    },
+    {
+      "id": "stderr-tail",
+      "tool": "operation_output_get",
+      "args": {
+        "operation_id": "${streams}",
+        "stream": "stderr",
+        "format": "text",
+        "tail": true,
+        "limit": 2
+      },
+      "assert": [
+        {
+          "path": "/text",
+          "equals": "yz"
+        },
+        {
+          "path": "/tail_scope",
+          "equals": "whole_stream"
+        },
+        {
+          "path": "/offset",
+          "equals": 4
+        },
+        {
+          "path": "/next_offset",
+          "equals": 6
+        }
+      ],
+      "coverage": [
+        "p4-operation-stderr-tail"
+      ]
+    },
+    {
+      "id": "binary-stream",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "${box}",
+        "argv": [
+          "sh",
+          "-c",
+          "printf '\\377\\000x'"
+        ],
+        "idempotency_key": "${run_id}-binary-stream",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "equals": 0
+        }
+      ],
+      "coverage": [
+        "p4-operation-binary-stream"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      },
+      "capture": {
+        "binary": "/operation/operation_id"
+      }
+    },
+    {
+      "id": "binary-fallback",
+      "tool": "operation_output_get",
+      "args": {
+        "operation_id": "${binary}",
+        "stream": "stdout",
+        "format": "text"
+      },
+      "assert": [
+        {
+          "path": "/format",
+          "equals": "base64"
+        },
+        {
+          "path": "/content_base64",
+          "equals": "/wB4"
+        },
+        {
+          "path": "/command_success",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "p4-operation-binary-fallback"
+      ]
+    },
+    {
+      "id": "marker",
+      "tool": "box_file_apply",
+      "args": {
+        "mode": "create",
+        "box_id": "${box}",
+        "path": "/root/${run_id}-restart-marker",
+        "content_text": "p4-restart-marker\n",
+        "idempotency_key": "${run_id}-marker",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-operation-marker"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "id": "restart",
+      "tool": "box_start",
+      "args": {
+        "box_id": "${box}",
+        "mode": "restart",
+        "idempotency_key": "${run_id}-restart",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-operation-restart"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "id": "ready",
+      "tool": "box_wait_ready",
+      "args": {
+        "box_id": "${box}",
+        "checks": [
+          "running",
+          "exec",
+          "ipv4",
+          "ipv6"
+        ],
+        "timeout_seconds": 60,
+        "idempotency_key": "${run_id}-ready",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/readiness/ready",
+          "equals": true
+        },
+        {
+          "path": "/readiness/ipv4_assigned",
+          "equals": "ready"
+        },
+        {
+          "path": "/readiness/ipv6_assigned",
+          "equals": "ready"
+        }
+      ],
+      "coverage": [
+        "p4-operation-ready"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "id": "persist",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "${box}",
+        "path": "/root/${run_id}-restart-marker",
+        "mode": "text"
+      },
+      "assert": [
+        {
+          "path": "/text",
+          "equals": "p4-restart-marker\n"
+        },
+        {
+          "path": "/whole_file",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "p4-operation-persist"
+      ]
+    }
+  ]
+}

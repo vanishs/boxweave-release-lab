@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "scenarios": [
+    {
+      "id": "inventory-readonly",
+      "path": "scenarios/inventory-readonly.json",
+      "tags": [
+        "native",
+        "readonly",
+        "p7"
+      ]
+    },
+    {
+      "id": "artifact-staging-lifecycle",
+      "path": "scenarios/artifact-staging-lifecycle.json",
+      "tags": [
+        "native",
+        "artifact",
+        "p7"
+      ]
+    },
+    {
+      "id": "fixture-observations",
+      "path": "scenarios/fixture-observations.json",
+      "tags": [
+        "native",
+        "observation",
+        "p7"
+      ]
+    },
+    {
+      "id": "snapshot-expiry",
+      "path": "scenarios/snapshot-expiry.json",
+      "tags": [
+        "native",
+        "archive",
+        "p7"
+      ]
+    }
+  ]
+}

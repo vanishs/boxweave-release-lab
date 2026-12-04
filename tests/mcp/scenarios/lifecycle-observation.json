@@ -1,0 +1,608 @@
+{
+  "schema_version": 1,
+  "id": "lifecycle-observation",
+  "tags": [
+    "native",
+    "lifecycle",
+    "operations"
+  ],
+  "steps": [
+    {
+      "id": "status",
+      "tool": "host_status",
+      "args": {},
+      "assert": [
+        {
+          "path": "/ready",
+          "equals": true
+        },
+        {
+          "path": "/mcp_ready",
+          "equals": true
+        },
+        {
+          "path": "/schema_version",
+          "exists": true
+        },
+        {
+          "path": "/binary_sha256",
+          "exists": true
+        }
+      ],
+      "coverage": [
+        "host_status-status"
+      ]
+    },
+    {
+      "id": "create",
+      "tool": "box_create",
+      "args": {
+        "name": "${run_id}-box",
+        "cpu": 1,
+        "memory_mib": 512,
+        "disk_gib": 4,
+        "internet": false,
+        "start": true,
+        "idempotency_key": "${run_id}-create",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_create-create"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 90
+      },
+      "capture": {
+        "box": "/operation/box_id"
+      }
+    },
+    {
+      "id": "list-exact",
+      "tool": "box_list",
+      "args": {
+        "box_ids": [
+          "${box}"
+        ]
+      },
+      "assert": [
+        {
+          "path": "/boxes/0/box_id",
+          "equals": "${box}"
+        },
+        {
+          "path": "/boxes/0/name",
+          "equals": "${run_id}-box"
+        },
+        {
+          "path": "/coverage",
+          "equals": "EXPLICIT_IDS"
+        }
+      ],
+      "coverage": [
+        "box_list-list-exact"
+      ]
+    },
+    {
+      "id": "update",
+      "tool": "box_update",
+      "args": {
+        "box_id": "${box}",
+        "cpu": 2,
+        "memory_mib": 768,
+        "description": "p3 lifecycle",
+        "idempotency_key": "${run_id}-update",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_update-update"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 90
+      }
+    },
+    {
+      "id": "get-updated",
+      "tool": "box_get",
+      "args": {
+        "box_id": "${box}"
+      },
+      "assert": [
+        {
+          "path": "/box/box_id",
+          "equals": "${box}"
+        },
+        {
+          "path": "/box/cpu",
+          "equals": "2"
+        },
+        {
+          "path": "/box/memory",
+          "equals": "768MiB"
+        },
+        {
+          "path": "/box/description",
+          "equals": "p3 lifecycle"
+        },
+        {
+          "path": "/box/internet",
+          "equals": false
+        },
+        {
+          "path": "/box/native_state",
+          "equals": "Running"
+        }
+      ],
+      "coverage": [
+        "box_get-get-updated"
+      ]
+    },
+    {
+      "id": "ready",
+      "tool": "box_wait_ready",
+      "args": {
+        "box_id": "${box}",
+        "checks": [
+          "running",
+          "exec",
+          "ipv4",
+          "ipv6"
+        ],
+        "timeout_seconds": 60,
+        "idempotency_key": "${run_id}-ready",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_wait_ready-ready"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 90
+      }
+    },
+    {
+      "id": "exec",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "${box}",
+        "argv": [
+          "printf",
+          "p3-lifecycle"
+        ],
+        "idempotency_key": "${run_id}-exec",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "equals": 0
+        }
+      ],
+      "coverage": [
+        "box_exec-exec"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 90
+      },
+      "capture": {
+        "exec_original": "/operation/operation_id"
+      }
+    },
+    {
+      "id": "output",
+      "tool": "operation_output_get",
+      "args": {
+        "operation_id": "${exec_original}",
+        "stream": "stdout",
+        "format": "text"
+      },
+      "assert": [
+        {
+          "path": "/text",
+          "equals": "p3-lifecycle"
+        },
+        {
+          "path": "/command_success",
+          "equals": true
+        },
+        {
+          "path": "/exit_code",
+          "equals": 0
+        }
+      ],
+      "coverage": [
+        "operation_output_get-output"
+      ]
+    },
+    {
+      "id": "sections",
+      "tool": "box_get",
+      "args": {
+        "box_id": "${box}",
+        "include": [
+          "metrics",
+          "snapshots",
+          "backups",
+          "volumes",
+          "peers",
+          "forwards",
+          "operations",
+          "readiness"
+        ],
+        "section_limit": 2
+      },
+      "assert": [
+        {
+          "path": "/sections/peers/coverage",
+          "equals": "LEDGER_ONLY"
+        },
+        {
+          "path": "/sections/metrics/coverage",
+          "exists": true
+        },
+        {
+          "path": "/sections/snapshots/coverage",
+          "exists": true
+        },
+        {
+          "path": "/sections/backups/coverage",
+          "exists": true
+        },
+        {
+          "path": "/sections/volumes/coverage",
+          "exists": true
+        },
+        {
+          "path": "/sections/forwards/coverage",
+          "exists": true
+        },
+        {
+          "path": "/sections/operations/coverage",
+          "exists": true
+        },
+        {
+          "path": "/sections/readiness/coverage",
+          "exists": true
+        }
+      ],
+      "coverage": [
+        "box_get-sections"
+      ]
+    },
+    {
+      "id": "log-list",
+      "tool": "box_log_read",
+      "args": {
+        "box_id": "${box}",
+        "mode": "list"
+      },
+      "assert": [
+        {
+          "path": "/log/mode",
+          "equals": "list"
+        },
+        {
+          "path": "/log/names/0",
+          "exists": true
+        }
+      ],
+      "coverage": [
+        "box_log_read-log-list"
+      ],
+      "capture": {
+        "log_name": "/log/names/0"
+      }
+    },
+    {
+      "id": "log-read",
+      "tool": "box_log_read",
+      "args": {
+        "box_id": "${box}",
+        "mode": "instance",
+        "log_name": "${log_name}",
+        "format": "text",
+        "limit": 4096
+      },
+      "assert": [
+        {
+          "path": "/box_id",
+          "equals": "${box}"
+        },
+        {
+          "path": "/log/mode",
+          "equals": "instance"
+        },
+        {
+          "path": "/log/coverage",
+          "exists": true
+        }
+      ],
+      "coverage": [
+        "box_log_read-log-read"
+      ]
+    },
+    {
+      "id": "cancel-terminal",
+      "tool": "operation_cancel",
+      "args": {
+        "target_operation_id": "${exec_original}",
+        "idempotency_key": "${run_id}-cancel-terminal",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "FAILED"
+        },
+        {
+          "path": "/operation/error_class",
+          "equals": "ORIGINAL_ALREADY_DISPATCHED_CANCEL_UNSUPPORTED"
+        }
+      ],
+      "coverage": [
+        "operation_cancel-cancel-terminal"
+      ],
+      "wait": {
+        "state": "FAILED",
+        "timeout_seconds": 90
+      }
+    },
+    {
+      "id": "recover-terminal",
+      "tool": "operation_recover",
+      "args": {
+        "mode": "inspect",
+        "operation_id": "${exec_original}"
+      },
+      "assert": [
+        {
+          "path": "/diagnosis/original_operation_id",
+          "equals": "${exec_original}"
+        },
+        {
+          "path": "/diagnosis/original_state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnosis/disposition",
+          "equals": "NOT_REQUIRED"
+        },
+        {
+          "path": "/native_retried",
+          "equals": false
+        }
+      ],
+      "coverage": [
+        "operation_recover-recover-terminal"
+      ]
+    },
+    {
+      "id": "history-first",
+      "tool": "operation_list",
+      "args": {
+        "work_ref": "${run_id}",
+        "limit": 1
+      },
+      "assert": [
+        {
+          "path": "/page/operations/0/work_ref",
+          "equals": "${run_id}"
+        },
+        {
+          "path": "/page/next_cursor",
+          "exists": true
+        }
+      ],
+      "coverage": [
+        "operation_list-history-first"
+      ],
+      "capture": {
+        "cursor": "/page/next_cursor"
+      }
+    },
+    {
+      "id": "history-next",
+      "tool": "operation_list",
+      "args": {
+        "work_ref": "${run_id}",
+        "limit": 1,
+        "cursor": "${cursor}"
+      },
+      "assert": [
+        {
+          "path": "/page/operations/0/work_ref",
+          "equals": "${run_id}"
+        },
+        {
+          "path": "/page/operations/0/operation_id",
+          "exists": true
+        }
+      ],
+      "coverage": [
+        "operation_list-history-next"
+      ]
+    },
+    {
+      "id": "activity",
+      "tool": "box_activity_get",
+      "args": {
+        "view": "overview",
+        "work_ref": "${run_id}",
+        "limit": 1
+      },
+      "assert": [
+        {
+          "path": "/activity/attention_complete",
+          "equals": false
+        },
+        {
+          "path": "/activity/operations/0/operation_id",
+          "exists": true
+        }
+      ],
+      "coverage": [
+        "box_activity_get-activity"
+      ]
+    },
+    {
+      "id": "stop",
+      "tool": "box_stop",
+      "args": {
+        "box_id": "${box}",
+        "idempotency_key": "${run_id}-stop",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_stop-stop"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 90
+      }
+    },
+    {
+      "id": "get-stopped",
+      "tool": "box_get",
+      "args": {
+        "box_id": "${box}"
+      },
+      "assert": [
+        {
+          "path": "/box/native_state",
+          "equals": "Stopped"
+        }
+      ],
+      "coverage": [
+        "box_get-get-stopped"
+      ]
+    },
+    {
+      "id": "start",
+      "tool": "box_start",
+      "args": {
+        "box_id": "${box}",
+        "idempotency_key": "${run_id}-start",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_start-start"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 90
+      }
+    },
+    {
+      "id": "get-running",
+      "tool": "box_get",
+      "args": {
+        "box_id": "${box}"
+      },
+      "assert": [
+        {
+          "path": "/box/native_state",
+          "equals": "Running"
+        }
+      ],
+      "coverage": [
+        "box_get-get-running"
+      ]
+    },
+    {
+      "id": "stop-final",
+      "tool": "box_stop",
+      "args": {
+        "box_id": "${box}",
+        "idempotency_key": "${run_id}-stop-final",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_stop-stop-final"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 90
+      }
+    },
+    {
+      "id": "delete",
+      "tool": "box_delete",
+      "args": {
+        "box_id": "${box}",
+        "idempotency_key": "${run_id}-delete",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_delete-delete"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 90
+      }
+    },
+    {
+      "id": "verify-deleted",
+      "tool": "box_list",
+      "args": {
+        "name": "${run_id}-box"
+      },
+      "assert": [
+        {
+          "path": "/boxes",
+          "equals": []
+        }
+      ],
+      "coverage": [
+        "box_list-verify-deleted"
+      ]
+    }
+  ]
+}

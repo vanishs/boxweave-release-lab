@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "id": "filesystem-browse",
+  "inputs": [
+    "box"
+  ],
+  "tags": [
+    "native",
+    "file"
+  ],
+  "steps": [
+    {
+      "id": "mkdir",
+      "tool": "box_file_apply",
+      "args": {
+        "mode": "mkdir",
+        "box_id": "${box}",
+        "path": "/root/${run_id}-files",
+        "idempotency_key": "${run_id}-mkdir",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_file_apply-mkdir"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 60
+      }
+    },
+    {
+      "id": "create-marker",
+      "tool": "box_file_apply",
+      "args": {
+        "mode": "create",
+        "box_id": "${box}",
+        "path": "/root/${run_id}-files/marker.txt",
+        "content_text": "p3-file-marker\n",
+        "idempotency_key": "${run_id}-create-marker",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_file_apply-create-marker"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 60
+      }
+    },
+    {
+      "id": "stat",
+      "tool": "box_file_list",
+      "args": {
+        "mode": "stat",
+        "box_id": "${box}",
+        "path": "/root/${run_id}-files/marker.txt"
+      },
+      "assert": [
+        {
+          "path": "/metadata/type",
+          "equals": "file"
+        },
+        {
+          "path": "/metadata/size",
+          "equals": 15
+        },
+        {
+          "path": "/complete",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "box_file_list-stat"
+      ]
+    },
+    {
+      "id": "list",
+      "tool": "box_file_list",
+      "args": {
+        "mode": "list",
+        "box_id": "${box}",
+        "path": "/root/${run_id}-files",
+        "limit": 10
+      },
+      "assert": [
+        {
+          "path": "/entries/0/name",
+          "equals": "marker.txt"
+        },
+        {
+          "path": "/complete",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "box_file_list-list"
+      ]
+    },
+    {
+      "id": "tree",
+      "tool": "box_file_list",
+      "args": {
+        "mode": "tree",
+        "box_id": "${box}",
+        "path": "/root/${run_id}-files",
+        "depth": 2,
+        "limit": 10
+      },
+      "assert": [
+        {
+          "path": "/entries/0/path",
+          "equals": "marker.txt"
+        },
+        {
+          "path": "/entries/0/metadata/type",
+          "equals": "file"
+        },
+        {
+          "path": "/complete",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "box_file_list-tree"
+      ]
+    },
+    {
+      "id": "filename",
+      "tool": "box_file_search",
+      "args": {
+        "mode": "filename",
+        "box_id": "${box}",
+        "path": "/root/${run_id}-files",
+        "query": "marker.txt",
+        "depth": 2
+      },
+      "assert": [
+        {
+          "path": "/matches/0/path",
+          "equals": "marker.txt"
+        },
+        {
+          "path": "/complete",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "box_file_search-filename"
+      ]
+    },
+    {
+      "id": "text",
+      "tool": "box_file_search",
+      "args": {
+        "mode": "text",
+        "box_id": "${box}",
+        "path": "/root/${run_id}-files",
+        "query": "p3-file-marker",
+        "depth": 2
+      },
+      "assert": [
+        {
+          "path": "/matches/0/path",
+          "equals": "marker.txt"
+        },
+        {
+          "path": "/matches/0/text",
+          "equals": "p3-file-marker\n"
+        },
+        {
+          "path": "/matches/0/line",
+          "equals": 1
+        }
+      ],
+      "coverage": [
+        "box_file_search-text"
+      ]
+    },
+    {
+      "id": "regex",
+      "tool": "box_file_search",
+      "args": {
+        "mode": "regex",
+        "box_id": "${box}",
+        "path": "/root/${run_id}-files",
+        "query": "p3-file-[a-z]+",
+        "depth": 2
+      },
+      "assert": [
+        {
+          "path": "/matches/0/path",
+          "equals": "marker.txt"
+        },
+        {
+          "path": "/matches/0/text",
+          "equals": "p3-file-marker\n"
+        }
+      ],
+      "coverage": [
+        "box_file_search-regex"
+      ]
+    },
+    {
+      "id": "read-text",
+      "tool": "box_file_read",
+      "args": {
+        "mode": "text",
+        "box_id": "${box}",
+        "path": "/root/${run_id}-files/marker.txt"
+      },
+      "assert": [
+        {
+          "path": "/text",
+          "equals": "p3-file-marker\n"
+        },
+        {
+          "path": "/whole_file",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "box_file_read-read-text"
+      ],
+      "capture": {
+        "digest": "/page_sha256"
+      }
+    },
+    {
+      "id": "read-bytes",
+      "tool": "box_file_read",
+      "args": {
+        "mode": "bytes",
+        "box_id": "${box}",
+        "path": "/root/${run_id}-files/marker.txt"
+      },
+      "assert": [
+        {
+          "path": "/data_base64",
+          "equals": "cDMtZmlsZS1tYXJrZXIK"
+        },
+        {
+          "path": "/whole_file",
+          "equals": true
+        },
+        {
+          "path": "/page_sha256",
+          "equals": "${digest}"
+        }
+      ],
+      "coverage": [
+        "box_file_read-read-bytes"
+      ]
+    }
+  ]
+}

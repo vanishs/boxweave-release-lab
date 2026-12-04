@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BoxWeave MCP scenario report v1",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "suite",
+        "suite_sha256",
+        "inputs_sha256",
+        "run_id",
+        "evidence_kind",
+        "catalog_sha256",
+        "tool_count",
+        "candidate",
+        "started_at",
+        "finished_at",
+        "records",
+        "verdict",
+        "coverage",
+        "tool_calls",
+        "elapsed_seconds"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "suite": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$"
+        },
+        "suite_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "inputs_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$"
+        },
+        "evidence_kind": {
+          "type": "string"
+        },
+        "catalog_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "tool_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "candidate": {
+          "type": "object"
+        },
+        "started_at": {
+          "type": "string"
+        },
+        "finished_at": {
+          "type": "string"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "step",
+              "tool",
+              "verdict",
+              "checks",
+              "coverage"
+            ],
+            "properties": {
+              "step": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$"
+              },
+              "tool": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+              },
+              "verdict": {
+                "type": "string"
+              },
+              "checks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "path",
+                    "passed",
+                    "expected_sha256",
+                    "actual_sha256",
+                    "present"
+                  ]
+                }
+              },
+              "coverage": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$"
+                }
+              }
+            }
+          }
+        },
+        "verdict": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "BLOCKED_UNKNOWN",
+            "BLOCKED_BUSY",
+            "BLOCKED_UNCERTAIN",
+            "BLOCKED_TIMEOUT",
+            "BLOCKED_UNSETTLED"
+          ]
+        },
+        "coverage": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$"
+          }
+        },
+        "tool_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "elapsed_seconds": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "suite",
+        "verdict",
+        "evidence_kind",
+        "reason",
+        "coverage",
+        "records"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "suite": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$"
+        },
+        "verdict": {
+          "const": "SKIP"
+        },
+        "evidence_kind": {
+          "type": "string"
+        },
+        "reason": {
+          "const": "DEPENDENCY_NOT_PASSED"
+        },
+        "coverage": {
+          "const": []
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "step",
+              "tool",
+              "verdict",
+              "checks",
+              "coverage"
+            ],
+            "properties": {
+              "step": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$"
+              },
+              "tool": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+              },
+              "verdict": {
+                "const": "SKIP"
+              },
+              "checks": {
+                "const": []
+              },
+              "coverage": {
+                "const": []
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}

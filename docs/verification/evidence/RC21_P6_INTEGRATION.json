@@ -1,0 +1,67 @@
+{
+  "scope": "Offline source and replay regression for P6 integration; no fresh native CI execution claimed.",
+  "base": "9056d0038188cfd2de6e4b40bb1c01bbd5518227",
+  "validated_source": "c4a5844e094da5b330a9669a3df6374eb33b63f4",
+  "development_box": "08e95578-f550-4f7a-be7e-4d0041eb720b",
+  "regressions": [
+    {
+      "source": "d066e89c01a6c59d83607027fb9acc225705dd97",
+      "operation_id": "25f490a98e8badcdffb221b98dd143af",
+      "state": "SUCCEEDED",
+      "guest_exit_code": 0,
+      "tests": 40,
+      "passed": 40,
+      "seconds": 4.823,
+      "workflow_yaml_valid": true,
+      "shell_syntax_valid": true
+    },
+    {
+      "source": "c4a5844e094da5b330a9669a3df6374eb33b63f4",
+      "operation_id": "bf6066e413ea6b05e1e1a5687b104628",
+      "state": "SUCCEEDED",
+      "guest_exit_code": 0,
+      "tests": 40,
+      "passed": 40,
+      "seconds": 4.914,
+      "workflow_yaml_valid": true,
+      "shell_syntax_valid": true,
+      "external_json_schema_validator": "UNAVAILABLE",
+      "marker": "P6_FINAL_OFFLINE=PASS"
+    }
+  ],
+  "portable_plan": {
+    "cases": 15,
+    "steps": 235,
+    "assertions": 471,
+    "expected_typed_errors": 2,
+    "scope": "OFFLINE_VALIDATED_NOT_NATIVE"
+  },
+  "specialist_index": {
+    "jobs": 22,
+    "required_markers": 102,
+    "scope": "INDEX_ONLY_NOT_EXECUTED"
+  },
+  "prior_native_timing": {
+    "P3_batch_wall_seconds": 284.753,
+    "P4_batch_wall_seconds": 174.482,
+    "not_controlled_performance_comparison": true
+  },
+  "ci": {
+    "workflow": ".github/workflows/v1-n2-installed-lifecycle.yml",
+    "lane": "scoped-pr211-automatic",
+    "default_profile": "smoke",
+    "optional_profiles": [
+      "affected",
+      "full"
+    ],
+    "advisory": true,
+    "existing_gates_preserved": true,
+    "first_hosted_execution": "NOT_OBSERVED"
+  },
+  "limitations": [
+    "No fresh full portable batch on a hosted runner or live controller in this increment.",
+    "No new credential or controller provisioning outside the existing CI path.",
+    "No original Go, independent native, fault, kernel quota, or SDK assertions removed.",
+    "No third-party JSON Schema validation in the development Box."
+  ]
+}

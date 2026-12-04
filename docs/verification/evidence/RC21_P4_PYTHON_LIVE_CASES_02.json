@@ -1,0 +1,1496 @@
+{
+  "source_commit": "a9e0dd6d3fc81375f089d602342d9cb60969a666",
+  "run_id": "pr215-p4-py-live-1202",
+  "reports": {
+    "filesystem-staged-transfer": {
+      "file_sha256": "f20c115e7808d6cd902dde6b747808b8bf56e863bb09cbfa03570b0ba8f85ca5",
+      "report": {
+        "candidate": {
+          "binary_sha256": "b4e25d3f3ace60a35e26b9731bf69afa81ca9e30b766b70cc030df743044ca20",
+          "commit": "32bb92b5460313d53e1288cf03b59c53355af745",
+          "schema_version": 8,
+          "version": "1.0.0-rc.21"
+        },
+        "catalog_sha256": "ece469dcf8b6f1102a65b199250ab96426850f998517086087837fb48e8fa622",
+        "catalog_tools": [
+          "artifact_apply",
+          "artifact_read",
+          "box_activity_get",
+          "box_backup_apply",
+          "box_clone",
+          "box_create",
+          "box_delete",
+          "box_exec",
+          "box_file_apply",
+          "box_file_list",
+          "box_file_read",
+          "box_file_search",
+          "box_file_transfer",
+          "box_get",
+          "box_import",
+          "box_list",
+          "box_log_read",
+          "box_peer_set",
+          "box_rebuild",
+          "box_snapshot_apply",
+          "box_start",
+          "box_stop",
+          "box_update",
+          "box_wait_ready",
+          "host_status",
+          "image_apply",
+          "image_list",
+          "operation_cancel",
+          "operation_get",
+          "operation_list",
+          "operation_output_get",
+          "operation_recover",
+          "port_forward_create",
+          "port_forward_delete",
+          "port_forward_list",
+          "volume_apply",
+          "volume_list"
+        ],
+        "coverage": [
+          "p4-transfer-abort",
+          "p4-transfer-abort-absence",
+          "p4-transfer-abort-begin",
+          "p4-transfer-abort-chunk",
+          "p4-transfer-aborted-state",
+          "p4-transfer-begin",
+          "p4-transfer-chunk1",
+          "p4-transfer-chunk2",
+          "p4-transfer-commit",
+          "p4-transfer-committed",
+          "p4-transfer-copy",
+          "p4-transfer-copy-read",
+          "p4-transfer-initial",
+          "p4-transfer-prefix3",
+          "p4-transfer-prefix6",
+          "p4-transfer-read"
+        ],
+        "elapsed_seconds": 5.831,
+        "evidence_kind": "LOOPBACK_MCP",
+        "finished_at": "2026-12-03T04:26:56.591980+00:00",
+        "inputs_sha256": "f6b4c113a9fcd9037959f36f736bf7b0ec52da10d13a95f19c921ee42e3c9b4b",
+        "passed_tools": [
+          "box_exec",
+          "box_file_read",
+          "box_file_transfer",
+          "operation_get"
+        ],
+        "records": [
+          {
+            "args_sha256": "f7eda2b3a42aa80955c6bffb25b32933576a27caedf05336fe1bac3572e1431f",
+            "checks": [
+              {
+                "actual_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "expected_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "passed": true,
+                "path": "/operation/state",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-transfer-begin"
+            ],
+            "receipt": {
+              "box_uuid": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+              "created_at_ns": "1796272011090670649",
+              "operation_id": "7cb1d764e23bf27d89c91cc6f83dc02a",
+              "state": "SUCCEEDED",
+              "tracking_id": "5aecff037f4ff30d74d539b515dfaece",
+              "updated_at_ns": "1796272011119336711"
+            },
+            "step": "begin",
+            "tool": "box_file_transfer",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "9fcce17d168b99aa40455ac3495459efcd2026161c3962cf5a8bd2b03f2adac0",
+            "checks": [
+              {
+                "actual_sha256": "be0a10fd97364a8fcdbc5bee5360b8ef41f3693ffcef3804485a3b96c2b2ab65",
+                "expected_sha256": "be0a10fd97364a8fcdbc5bee5360b8ef41f3693ffcef3804485a3b96c2b2ab65",
+                "passed": true,
+                "path": "/transfer_progress/state",
+                "present": true
+              },
+              {
+                "actual_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+                "expected_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+                "passed": true,
+                "path": "/transfer_progress/verified_prefix_bytes",
+                "present": true
+              },
+              {
+                "actual_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+                "expected_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+                "passed": true,
+                "path": "/transfer_progress/stage_released",
+                "present": true
+              },
+              {
+                "actual_sha256": "26f0bcb385bb5ea315aa828405b9cf0715afc661d809eab290987af1fb09b40e",
+                "expected_sha256": "26f0bcb385bb5ea315aa828405b9cf0715afc661d809eab290987af1fb09b40e",
+                "passed": true,
+                "path": "/transfer_progress/transfer_id",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-transfer-initial"
+            ],
+            "receipt": {
+              "box_uuid": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+              "created_at_ns": "1796272011090670649",
+              "operation_id": "7cb1d764e23bf27d89c91cc6f83dc02a",
+              "state": "SUCCEEDED",
+              "tracking_id": "5aecff037f4ff30d74d539b515dfaece",
+              "updated_at_ns": "1796272011119336711"
+            },
+            "step": "initial",
+            "tool": "operation_get",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "fd48c55c2d098fe379e272dd1fd590cb953be4527600556dd188f3636ff684ff",
+            "checks": [
+              {
+                "actual_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "expected_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "passed": true,
+                "path": "/operation/state",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-transfer-chunk1"
+            ],
+            "receipt": {
+              "box_uuid": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+              "created_at_ns": "1796272011588158047",
+              "operation_id": "6a37955a6689b65d606fcc8538f0c9e8",
+              "state": "SUCCEEDED",
+              "tracking_id": "8d45919be9012c227cbaa48991fd97e2",
+              "updated_at_ns": "1796272011609804906"
+            },
+            "step": "chunk1",
+            "tool": "box_file_transfer",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "9fcce17d168b99aa40455ac3495459efcd2026161c3962cf5a8bd2b03f2adac0",
+            "checks": [
+              {
+                "actual_sha256": "be0a10fd97364a8fcdbc5bee5360b8ef41f3693ffcef3804485a3b96c2b2ab65",
+                "expected_sha256": "be0a10fd97364a8fcdbc5bee5360b8ef41f3693ffcef3804485a3b96c2b2ab65",
+                "passed": true,
+                "path": "/transfer_progress/state",
+                "present": true
+              },
+              {
+                "actual_sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+                "expected_sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+                "passed": true,
+                "path": "/transfer_progress/verified_prefix_bytes",
+                "present": true
+              },
+              {
+                "actual_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+                "expected_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+                "passed": true,
+                "path": "/transfer_progress/stage_released",
+                "present": true
+              },
+              {
+                "actual_sha256": "26f0bcb385bb5ea315aa828405b9cf0715afc661d809eab290987af1fb09b40e",
+                "expected_sha256": "26f0bcb385bb5ea315aa828405b9cf0715afc661d809eab290987af1fb09b40e",
+                "passed": true,
+                "path": "/transfer_progress/transfer_id",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-transfer-prefix3"
+            ],
+            "receipt": {
+              "box_uuid": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+              "created_at_ns": "1796272011090670649",
+              "operation_id": "7cb1d764e23bf27d89c91cc6f83dc02a",
+              "state": "SUCCEEDED",
+              "tracking_id": "5aecff037f4ff30d74d539b515dfaece",
+              "updated_at_ns": "1796272011119336711"
+            },
+            "step": "prefix3",
+            "tool": "operation_get",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "6a5d133db9d65bcce7caa5a64c685426e42d2442c355e2e6c65480de90a33943",
+            "checks": [
+              {
+                "actual_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "expected_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "passed": true,
+                "path": "/operation/state",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-transfer-chunk2"
+            ],
+            "receipt": {
+              "box_uuid": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+              "created_at_ns": "1796272012073062715",
+              "operation_id": "3bba7eada4f6f76063667695d16a24f7",
+              "state": "SUCCEEDED",
+              "tracking_id": "180008dd5c2a3d7d9febe5361a250cbe",
+              "updated_at_ns": "1796272012091175042"
+            },
+            "step": "chunk2",
+            "tool": "box_file_transfer",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "9fcce17d168b99aa40455ac3495459efcd2026161c3962cf5a8bd2b03f2adac0",
+            "checks": [
+              {
+                "actual_sha256": "be0a10fd97364a8fcdbc5bee5360b8ef41f3693ffcef3804485a3b96c2b2ab65",
+                "expected_sha256": "be0a10fd97364a8fcdbc5bee5360b8ef41f3693ffcef3804485a3b96c2b2ab65",
+                "passed": true,
+                "path": "/transfer_progress/state",
+                "present": true
+              },
+              {
+                "actual_sha256": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+                "expected_sha256": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+                "passed": true,
+                "path": "/transfer_progress/verified_prefix_bytes",
+                "present": true
+              },
+              {
+                "actual_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+                "expected_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+                "passed": true,
+                "path": "/transfer_progress/stage_released",
+                "present": true
+              },
+              {
+                "actual_sha256": "26f0bcb385bb5ea315aa828405b9cf0715afc661d809eab290987af1fb09b40e",
+                "expected_sha256": "26f0bcb385bb5ea315aa828405b9cf0715afc661d809eab290987af1fb09b40e",
+                "passed": true,
+                "path": "/transfer_progress/transfer_id",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-transfer-prefix6"
+            ],
+            "receipt": {
+              "box_uuid": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+              "created_at_ns": "1796272011090670649",
+              "operation_id": "7cb1d764e23bf27d89c91cc6f83dc02a",
+              "state": "SUCCEEDED",
+              "tracking_id": "5aecff037f4ff30d74d539b515dfaece",
+              "updated_at_ns": "1796272011119336711"
+            },
+            "step": "prefix6",
+            "tool": "operation_get",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "3e08078897b2e1cd198d2147fc6b2b2820fa15aef58c6ef0ba22e2478606647e",
+            "checks": [
+              {
+                "actual_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "expected_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "passed": true,
+                "path": "/operation/state",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-transfer-commit"
+            ],
+            "receipt": {
+              "box_uuid": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+              "created_at_ns": "1796272012553123763",
+              "operation_id": "9380480b9cd81093a52d41951d6281dc",
+              "state": "SUCCEEDED",
+              "tracking_id": "8609e96f5538c66665b8e6b60e1d701c",
+              "updated_at_ns": "1796272012836180231"
+            },
+            "step": "commit",
+            "tool": "box_file_transfer",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "9fcce17d168b99aa40455ac3495459efcd2026161c3962cf5a8bd2b03f2adac0",
+            "checks": [
+              {
+                "actual_sha256": "ed5603b9588d38fb4b85a44fa5f66bfd67ae5d4dbe9b09a6c5422ce7b3ed8091",
+                "expected_sha256": "ed5603b9588d38fb4b85a44fa5f66bfd67ae5d4dbe9b09a6c5422ce7b3ed8091",
+                "passed": true,
+                "path": "/transfer_progress/state",
+                "present": true
+              },
+              {
+                "actual_sha256": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+                "expected_sha256": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+                "passed": true,
+                "path": "/transfer_progress/verified_prefix_bytes",
+                "present": true
+              },
+              {
+                "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+                "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+                "passed": true,
+                "path": "/transfer_progress/stage_released",
+                "present": true
+              },
+              {
+                "actual_sha256": "26f0bcb385bb5ea315aa828405b9cf0715afc661d809eab290987af1fb09b40e",
+                "expected_sha256": "26f0bcb385bb5ea315aa828405b9cf0715afc661d809eab290987af1fb09b40e",
+                "passed": true,
+                "path": "/transfer_progress/transfer_id",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-transfer-committed"
+            ],
+            "receipt": {
+              "box_uuid": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+              "created_at_ns": "1796272011090670649",
+              "operation_id": "7cb1d764e23bf27d89c91cc6f83dc02a",
+              "state": "SUCCEEDED",
+              "tracking_id": "5aecff037f4ff30d74d539b515dfaece",
+              "updated_at_ns": "1796272011119336711"
+            },
+            "step": "committed",
+            "tool": "operation_get",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "9b573989c7ff9bab1c6aa8e2169466b6a7e4dd78453d437c743afe0b49d04340",
+            "checks": [
+              {
+                "actual_sha256": "b24daeeb6fab51e617ee863f24584d5ef8c26f1d829b7647b6e3a3cbe28aac1e",
+                "expected_sha256": "b24daeeb6fab51e617ee863f24584d5ef8c26f1d829b7647b6e3a3cbe28aac1e",
+                "passed": true,
+                "path": "/text",
+                "present": true
+              },
+              {
+                "actual_sha256": "bd606047f24bfca8a473c98cf8fa808ddbb64b695f1f55cef141632faf08824b",
+                "expected_sha256": "bd606047f24bfca8a473c98cf8fa808ddbb64b695f1f55cef141632faf08824b",
+                "passed": true,
+                "path": "/page_sha256",
+                "present": true
+              },
+              {
+                "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+                "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+                "passed": true,
+                "path": "/whole_file",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-transfer-read"
+            ],
+            "receipt": {
+              "box_id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+              "tracking_id": "dbd6bf51ea2e03a075e2e93203152577"
+            },
+            "step": "read",
+            "tool": "box_file_read",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "42db9330a4e5714263dc436ee87d3404b3eeae9a84717dbf1210d68048c2076d",
+            "checks": [
+              {
+                "actual_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "expected_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "passed": true,
+                "path": "/operation/state",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-transfer-abort-begin"
+            ],
+            "receipt": {
+              "box_uuid": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+              "created_at_ns": "1796272013627820617",
+              "operation_id": "50f62d152ddb9f5cffedd16f0f18f74b",
+              "state": "SUCCEEDED",
+              "tracking_id": "4145cecd152b2539ef6b4bdc99463098",
+              "updated_at_ns": "1796272013659312652"
+            },
+            "step": "abort-begin",
+            "tool": "box_file_transfer",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "ba0b1fbc91527cf1a68dbea2a88392932747f2e3231dbf67c10381aef8ebc9de",
+            "checks": [
+              {
+                "actual_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "expected_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "passed": true,
+                "path": "/operation/state",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-transfer-abort-chunk"
+            ],
+            "receipt": {
+              "box_uuid": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+              "created_at_ns": "1796272014079685422",
+              "operation_id": "b1aa2ad5efbc8c1576ba76fb51252268",
+              "state": "SUCCEEDED",
+              "tracking_id": "baaf41c78af6607aebee3116e22e3d53",
+              "updated_at_ns": "1796272014100992130"
+            },
+            "step": "abort-chunk",
+            "tool": "box_file_transfer",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "860b75b0cb6bf319b94cf51045f575bc77da06af60ced6c7b5e4813a1e8b83e2",
+            "checks": [
+              {
+                "actual_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "expected_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "passed": true,
+                "path": "/operation/state",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-transfer-abort"
+            ],
+            "receipt": {
+              "box_uuid": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+              "created_at_ns": "1796272014553767050",
+              "operation_id": "52759c02368ae67070be6ebefbeef677",
+              "state": "SUCCEEDED",
+              "tracking_id": "851fe7f9c1bce8352583f03c615a7af5",
+              "updated_at_ns": "1796272014567815292"
+            },
+            "step": "abort",
+            "tool": "box_file_transfer",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "41e7bda39e5a40dc96e9d60fa9584ed428443a40509ec19891be38e15ba06b54",
+            "checks": [
+              {
+                "actual_sha256": "40a81beb615880eb33717ec643a3a233090be01e4916a13bc30484ea3bf16a2b",
+                "expected_sha256": "40a81beb615880eb33717ec643a3a233090be01e4916a13bc30484ea3bf16a2b",
+                "passed": true,
+                "path": "/transfer_progress/state",
+                "present": true
+              },
+              {
+                "actual_sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+                "expected_sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+                "passed": true,
+                "path": "/transfer_progress/verified_prefix_bytes",
+                "present": true
+              },
+              {
+                "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+                "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+                "passed": true,
+                "path": "/transfer_progress/stage_released",
+                "present": true
+              },
+              {
+                "actual_sha256": "238a5a714de7cdb94baecafe87153cd2e708f8fc6633f680f95af3cc87391339",
+                "expected_sha256": "238a5a714de7cdb94baecafe87153cd2e708f8fc6633f680f95af3cc87391339",
+                "passed": true,
+                "path": "/transfer_progress/transfer_id",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-transfer-aborted-state"
+            ],
+            "receipt": {
+              "box_uuid": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+              "created_at_ns": "1796272013627820617",
+              "operation_id": "50f62d152ddb9f5cffedd16f0f18f74b",
+              "state": "SUCCEEDED",
+              "tracking_id": "4145cecd152b2539ef6b4bdc99463098",
+              "updated_at_ns": "1796272013659312652"
+            },
+            "step": "aborted-state",
+            "tool": "operation_get",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "78661fc4208ad76d26f1a3a4e6469317d80b4f199880b2b346227ef720ced92e",
+            "checks": [
+              {
+                "actual_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "expected_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "passed": true,
+                "path": "/operation/state",
+                "present": true
+              },
+              {
+                "actual_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+                "expected_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+                "passed": true,
+                "path": "/diagnostic/guest_exit_code",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-transfer-abort-absence"
+            ],
+            "receipt": {
+              "box_uuid": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+              "created_at_ns": "1796272014688199962",
+              "guest_exit_code": 0,
+              "native_operation_id": "94bff4b6-de8c-48b1-8f56-2060b126c3fa",
+              "operation_id": "c799f9f9227d3983440d6721e0dc568c",
+              "state": "SUCCEEDED",
+              "tracking_id": "a2d9eaf523ddcb43aa0f261c144876d5",
+              "updated_at_ns": "1796272015094058067"
+            },
+            "step": "abort-absence",
+            "tool": "box_exec",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "2242e07bf9427edfb43707705954e9145ec4d5fcdf212b90ce7118e4761e7350",
+            "checks": [
+              {
+                "actual_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "expected_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "passed": true,
+                "path": "/operation/state",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-transfer-copy"
+            ],
+            "receipt": {
+              "box_uuid": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+              "created_at_ns": "1796272015471380401",
+              "operation_id": "2e2ca70f286b67e968106e21e313e1cf",
+              "state": "SUCCEEDED",
+              "tracking_id": "0bc491658692212f89cd8dc0ab28c390",
+              "updated_at_ns": "1796272015921979785"
+            },
+            "step": "copy",
+            "tool": "box_file_transfer",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "28ed2490f2f8404bcaaae69afbb515957c0b6c40f4815a4997e70698b223d45a",
+            "checks": [
+              {
+                "actual_sha256": "b24daeeb6fab51e617ee863f24584d5ef8c26f1d829b7647b6e3a3cbe28aac1e",
+                "expected_sha256": "b24daeeb6fab51e617ee863f24584d5ef8c26f1d829b7647b6e3a3cbe28aac1e",
+                "passed": true,
+                "path": "/text",
+                "present": true
+              },
+              {
+                "actual_sha256": "bd606047f24bfca8a473c98cf8fa808ddbb64b695f1f55cef141632faf08824b",
+                "expected_sha256": "bd606047f24bfca8a473c98cf8fa808ddbb64b695f1f55cef141632faf08824b",
+                "passed": true,
+                "path": "/page_sha256",
+                "present": true
+              },
+              {
+                "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+                "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+                "passed": true,
+                "path": "/whole_file",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-transfer-copy-read"
+            ],
+            "receipt": {
+              "box_id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+              "tracking_id": "2fff892b3f2266bf013cd1f550d61fb9"
+            },
+            "step": "copy-read",
+            "tool": "box_file_read",
+            "verdict": "PASS"
+          }
+        ],
+        "remaining_created_artifacts": [],
+        "run_id": "pr215-p4-py-live-1202-849ffeffb6d4",
+        "schema_version": 1,
+        "started_at": "2026-12-03T04:26:51.025792+00:00",
+        "suite": "filesystem-staged-transfer",
+        "suite_sha256": "4075b80633a435a809b85c58f8af772539560d64734db037dfe0214d73ce411e",
+        "tool_calls": 37,
+        "tool_count": 37,
+        "verdict": "PASS"
+      }
+    },
+    "peer-ipv6-packet": {
+      "file_sha256": "c780c0a7a2dd5019db33f374157fab196175faf16bcf0ef640d8b500d319eca0",
+      "report": {
+        "candidate": {
+          "binary_sha256": "b4e25d3f3ace60a35e26b9731bf69afa81ca9e30b766b70cc030df743044ca20",
+          "commit": "32bb92b5460313d53e1288cf03b59c53355af745",
+          "schema_version": 8,
+          "version": "1.0.0-rc.21"
+        },
+        "catalog_sha256": "ece469dcf8b6f1102a65b199250ab96426850f998517086087837fb48e8fa622",
+        "catalog_tools": [
+          "artifact_apply",
+          "artifact_read",
+          "box_activity_get",
+          "box_backup_apply",
+          "box_clone",
+          "box_create",
+          "box_delete",
+          "box_exec",
+          "box_file_apply",
+          "box_file_list",
+          "box_file_read",
+          "box_file_search",
+          "box_file_transfer",
+          "box_get",
+          "box_import",
+          "box_list",
+          "box_log_read",
+          "box_peer_set",
+          "box_rebuild",
+          "box_snapshot_apply",
+          "box_start",
+          "box_stop",
+          "box_update",
+          "box_wait_ready",
+          "host_status",
+          "image_apply",
+          "image_list",
+          "operation_cancel",
+          "operation_get",
+          "operation_list",
+          "operation_output_get",
+          "operation_recover",
+          "port_forward_create",
+          "port_forward_delete",
+          "port_forward_list",
+          "volume_apply",
+          "volume_list"
+        ],
+        "coverage": [
+          "p4-ipv6-address",
+          "p4-ipv6-address-output",
+          "p4-ipv6-deny",
+          "p4-ipv6-deny-after",
+          "p4-ipv6-grant",
+          "p4-ipv6-listener",
+          "p4-ipv6-listener-output",
+          "p4-ipv6-request",
+          "p4-ipv6-request-output",
+          "p4-ipv6-revoke"
+        ],
+        "elapsed_seconds": 15.25,
+        "evidence_kind": "LOOPBACK_MCP",
+        "finished_at": "2026-12-03T04:27:11.906518+00:00",
+        "inputs_sha256": "bc7318076255e389cdf30744f0acc8fd8c74ca6a643ba289bd4ff75ba9f9c8d5",
+        "passed_tools": [
+          "box_exec",
+          "box_peer_set",
+          "operation_get",
+          "operation_output_get"
+        ],
+        "records": [
+          {
+            "args_sha256": "29f7edc628c248235faa2c16df48e6bdc6d485d2aecfdd2829dbe9243ea3bc31",
+            "checks": [
+              {
+                "actual_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "expected_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "passed": true,
+                "path": "/operation/state",
+                "present": true
+              },
+              {
+                "actual_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+                "expected_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+                "passed": true,
+                "path": "/diagnostic/guest_exit_code",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-ipv6-address"
+            ],
+            "receipt": {
+              "box_uuid": "b5013fa2-36bf-44c5-aad3-357662a4d177",
+              "created_at_ns": "1796272016983577101",
+              "guest_exit_code": 0,
+              "native_operation_id": "d37fb2fe-a7ab-46fb-bfe2-d07a57d264bd",
+              "operation_id": "7bb57b6ca281eca43764d3596095b53c",
+              "state": "SUCCEEDED",
+              "tracking_id": "bf1695e34d416cb8e18bc5d7bd6d8660",
+              "updated_at_ns": "1796272017375808409"
+            },
+            "step": "address",
+            "tool": "box_exec",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "f56b6cbbe44c5b51673c3d63f3ddcfc6c098e4153b76c86771e8eef15a4c4727",
+            "checks": [
+              {
+                "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+                "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+                "passed": true,
+                "path": "/command_success",
+                "present": true
+              },
+              {
+                "actual_sha256": "a85ab0c2b3c59cfd3299b0c32d9d4250783b7c755eeed5acdba0efdd3bf1406e",
+                "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+                "passed": true,
+                "path": "/text",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-ipv6-address-output"
+            ],
+            "receipt": {
+              "operation_id": "7bb57b6ca281eca43764d3596095b53c",
+              "tracking_id": "68fa7a0122ac6930fe840c1ff1ba235d"
+            },
+            "step": "address-output",
+            "tool": "operation_output_get",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "e4af54ea930681acf78877c46bdf2f7d249dc47455d43dd2af2b3db12233c549",
+            "checks": [
+              {
+                "actual_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "expected_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "passed": true,
+                "path": "/operation/state",
+                "present": true
+              },
+              {
+                "actual_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+                "expected_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+                "passed": true,
+                "path": "/diagnostic/guest_exit_code",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-ipv6-listener"
+            ],
+            "receipt": {
+              "box_uuid": "b5013fa2-36bf-44c5-aad3-357662a4d177",
+              "created_at_ns": "1796272017856247529",
+              "guest_exit_code": 0,
+              "native_operation_id": "a3d2bfdb-1747-462a-ba58-0b07e20bef76",
+              "operation_id": "95d5840d9f43a712bbe6355d0ce5fdb7",
+              "state": "SUCCEEDED",
+              "tracking_id": "04f9b099f693cc61ccfbd271fc156e9e",
+              "updated_at_ns": "1796272019575156733"
+            },
+            "step": "listener",
+            "tool": "box_exec",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "a1287e2a4dc707eb2cbd504e01eb1f15c30a995cc9b572455bd40637ece447ba",
+            "checks": [
+              {
+                "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+                "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+                "passed": true,
+                "path": "/command_success",
+                "present": true
+              },
+              {
+                "actual_sha256": "1e928f07ba64f9dfb6e3105a63685e711321922839e6d16e8d8b2e2f32ab54a7",
+                "expected_sha256": "1e928f07ba64f9dfb6e3105a63685e711321922839e6d16e8d8b2e2f32ab54a7",
+                "passed": true,
+                "path": "/text",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-ipv6-listener-output"
+            ],
+            "receipt": {
+              "operation_id": "95d5840d9f43a712bbe6355d0ce5fdb7",
+              "tracking_id": "68f010c764d854a4bddb9cc086c2eb25"
+            },
+            "step": "listener-output",
+            "tool": "operation_output_get",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "c0b6647993f0b935ee81c170d963de1631632c968f15a459d08a528f5990bdf9",
+            "checks": [
+              {
+                "actual_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "expected_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "passed": true,
+                "path": "/operation/state",
+                "present": true
+              },
+              {
+                "actual_sha256": "59e19706d51d39f66711c2653cd7eb1291c94d9b55eb14bda74ce4dc636d015a",
+                "expected_sha256": "59e19706d51d39f66711c2653cd7eb1291c94d9b55eb14bda74ce4dc636d015a",
+                "passed": true,
+                "path": "/diagnostic/guest_exit_code",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-ipv6-deny"
+            ],
+            "receipt": {
+              "box_uuid": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+              "created_at_ns": "1796272019973568120",
+              "guest_exit_code": 28,
+              "native_operation_id": "183e8e41-dcd6-445d-a4ad-9353d8b65b1b",
+              "operation_id": "79d4f99c73fd25cc072f182acb1e587c",
+              "state": "SUCCEEDED",
+              "tracking_id": "c83988ea9351d2fad87fd827cb38e95e",
+              "updated_at_ns": "1796272022555629063"
+            },
+            "step": "deny",
+            "tool": "box_exec",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "b5aaee7f2662b303428ee2132f3cebcfb3d0bdd87ad2d0a2d97d2f0edad87dc2",
+            "checks": [
+              {
+                "actual_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "expected_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "passed": true,
+                "path": "/operation/state",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-ipv6-grant"
+            ],
+            "receipt": {
+              "box_uuid": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+              "created_at_ns": "1796272022876112133",
+              "operation_id": "6a1b9e6d65e869a5880162d0fb65760f",
+              "state": "SUCCEEDED",
+              "tracking_id": "2c586eac0ee1e859f4bacdef1cbe531f",
+              "updated_at_ns": "1796272024822510572"
+            },
+            "step": "grant",
+            "tool": "box_peer_set",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "165838e9c17fcc72fcc3e1a2d924c0cfa544c744a3c863e4e31c541a91312b14",
+            "checks": [
+              {
+                "actual_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "expected_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "passed": true,
+                "path": "/operation/state",
+                "present": true
+              },
+              {
+                "actual_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+                "expected_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+                "passed": true,
+                "path": "/diagnostic/guest_exit_code",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-ipv6-request"
+            ],
+            "receipt": {
+              "box_uuid": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+              "created_at_ns": "1796272025148592179",
+              "guest_exit_code": 0,
+              "native_operation_id": "0c26c6b8-a45e-4b2a-b67f-4c6472b41451",
+              "operation_id": "473044559f5eb3fa7dad2edaabffe082",
+              "state": "SUCCEEDED",
+              "tracking_id": "49257754bfc6402f6c5ef5b131c06887",
+              "updated_at_ns": "1796272025589311690"
+            },
+            "step": "request",
+            "tool": "box_exec",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "4e3f4c626442a1b494ab874eb1e01c75f0fb0a04b078893e20fdb56975471c54",
+            "checks": [
+              {
+                "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+                "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+                "passed": true,
+                "path": "/command_success",
+                "present": true
+              },
+              {
+                "actual_sha256": "1e928f07ba64f9dfb6e3105a63685e711321922839e6d16e8d8b2e2f32ab54a7",
+                "expected_sha256": "1e928f07ba64f9dfb6e3105a63685e711321922839e6d16e8d8b2e2f32ab54a7",
+                "passed": true,
+                "path": "/text",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-ipv6-request-output"
+            ],
+            "receipt": {
+              "operation_id": "473044559f5eb3fa7dad2edaabffe082",
+              "tracking_id": "bae5bf53e1d995fa6ce91e0618cbfb6b"
+            },
+            "step": "request-output",
+            "tool": "operation_output_get",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "32f93dd661ff43ec0572142065bf575990e16db286206491b4e143304b879608",
+            "checks": [
+              {
+                "actual_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "expected_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "passed": true,
+                "path": "/operation/state",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-ipv6-revoke"
+            ],
+            "receipt": {
+              "box_uuid": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+              "created_at_ns": "1796272026179678734",
+              "operation_id": "7082834e937ae788e388611a36687413",
+              "state": "SUCCEEDED",
+              "tracking_id": "77119b73d28e73033b7ce34aa08fca62",
+              "updated_at_ns": "1796272028340603084"
+            },
+            "step": "revoke",
+            "tool": "box_peer_set",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "feaab62bf8183b7145e8743329a1a1e4f512c175df9ed447262eb4e1ab58bd56",
+            "checks": [
+              {
+                "actual_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "expected_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "passed": true,
+                "path": "/operation/state",
+                "present": true
+              },
+              {
+                "actual_sha256": "59e19706d51d39f66711c2653cd7eb1291c94d9b55eb14bda74ce4dc636d015a",
+                "expected_sha256": "59e19706d51d39f66711c2653cd7eb1291c94d9b55eb14bda74ce4dc636d015a",
+                "passed": true,
+                "path": "/diagnostic/guest_exit_code",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-ipv6-deny-after"
+            ],
+            "receipt": {
+              "box_uuid": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+              "created_at_ns": "1796272028657979935",
+              "guest_exit_code": 28,
+              "native_operation_id": "ad82e1cd-efcd-4124-9b76-5c755acffeb3",
+              "operation_id": "7f512409502ff345567957938436a4cd",
+              "state": "SUCCEEDED",
+              "tracking_id": "a2d054b40716a92a60241464afa8c79e",
+              "updated_at_ns": "1796272031884306825"
+            },
+            "step": "deny-after",
+            "tool": "box_exec",
+            "verdict": "PASS"
+          }
+        ],
+        "remaining_created_artifacts": [],
+        "run_id": "pr215-p4-py-live-1202-0374f024d46d",
+        "schema_version": 1,
+        "started_at": "2026-12-03T04:26:56.919428+00:00",
+        "suite": "peer-ipv6-packet",
+        "suite_sha256": "19fd5c7a29bc0f6f82961dfba012ce3e21035d0789476d827dac28dd38778976",
+        "tool_calls": 68,
+        "tool_count": 37,
+        "verdict": "PASS"
+      }
+    },
+    "operation-restart-streams": {
+      "file_sha256": "f7c90c288901284e253c9b76ebfda8cf08f55d230cb0fd08d3ee2b6024ba7814",
+      "report": {
+        "candidate": {
+          "binary_sha256": "b4e25d3f3ace60a35e26b9731bf69afa81ca9e30b766b70cc030df743044ca20",
+          "commit": "32bb92b5460313d53e1288cf03b59c53355af745",
+          "schema_version": 8,
+          "version": "1.0.0-rc.21"
+        },
+        "catalog_sha256": "ece469dcf8b6f1102a65b199250ab96426850f998517086087837fb48e8fa622",
+        "catalog_tools": [
+          "artifact_apply",
+          "artifact_read",
+          "box_activity_get",
+          "box_backup_apply",
+          "box_clone",
+          "box_create",
+          "box_delete",
+          "box_exec",
+          "box_file_apply",
+          "box_file_list",
+          "box_file_read",
+          "box_file_search",
+          "box_file_transfer",
+          "box_get",
+          "box_import",
+          "box_list",
+          "box_log_read",
+          "box_peer_set",
+          "box_rebuild",
+          "box_snapshot_apply",
+          "box_start",
+          "box_stop",
+          "box_update",
+          "box_wait_ready",
+          "host_status",
+          "image_apply",
+          "image_list",
+          "operation_cancel",
+          "operation_get",
+          "operation_list",
+          "operation_output_get",
+          "operation_recover",
+          "port_forward_create",
+          "port_forward_delete",
+          "port_forward_list",
+          "volume_apply",
+          "volume_list"
+        ],
+        "coverage": [
+          "p4-operation-binary-fallback",
+          "p4-operation-binary-stream",
+          "p4-operation-both-offsets",
+          "p4-operation-marker",
+          "p4-operation-persist",
+          "p4-operation-ready",
+          "p4-operation-restart",
+          "p4-operation-stderr-tail",
+          "p4-operation-stdout-page",
+          "p4-operation-streams"
+        ],
+        "elapsed_seconds": 8.159,
+        "evidence_kind": "LOOPBACK_MCP",
+        "finished_at": "2026-12-03T04:27:20.105737+00:00",
+        "inputs_sha256": "f6b4c113a9fcd9037959f36f736bf7b0ec52da10d13a95f19c921ee42e3c9b4b",
+        "passed_tools": [
+          "box_exec",
+          "box_file_apply",
+          "box_file_read",
+          "box_start",
+          "box_wait_ready",
+          "operation_get",
+          "operation_output_get"
+        ],
+        "records": [
+          {
+            "args_sha256": "e86c36c09c16d72ed0e742c95cc874d2b627ecdcd23d78e3851a224e193e847c",
+            "checks": [
+              {
+                "actual_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "expected_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "passed": true,
+                "path": "/operation/state",
+                "present": true
+              },
+              {
+                "actual_sha256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451",
+                "expected_sha256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451",
+                "passed": true,
+                "path": "/diagnostic/guest_exit_code",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-operation-streams"
+            ],
+            "receipt": {
+              "box_uuid": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+              "created_at_ns": "1796272032276328795",
+              "guest_exit_code": 7,
+              "native_operation_id": "03d03756-6fee-49e7-9b2b-4fe5fbfa06f2",
+              "operation_id": "1b522c1478be0ecab4e64fcb32fee25b",
+              "state": "SUCCEEDED",
+              "tracking_id": "197844cfe5032a4e599ddf91dfaf2d7f",
+              "updated_at_ns": "1796272032572463196"
+            },
+            "step": "streams",
+            "tool": "box_exec",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "8fd2be2e253b16e2e60ac5b547447b0c70f4e1cabe5b27b4929778fed4af131a",
+            "checks": [
+              {
+                "actual_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+                "expected_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+                "passed": true,
+                "path": "/command_success",
+                "present": true
+              },
+              {
+                "actual_sha256": "d4096994dab18200f76f5e5d890fdb091c9b0c859f5dd37fafa07318447abcda",
+                "expected_sha256": "d4096994dab18200f76f5e5d890fdb091c9b0c859f5dd37fafa07318447abcda",
+                "passed": true,
+                "path": "/streams/0/text",
+                "present": true
+              },
+              {
+                "actual_sha256": "2a7269b1de86300eefc64e338b77d3a31c4294ec14f68ed5a68a1537ddf1cde7",
+                "expected_sha256": "2a7269b1de86300eefc64e338b77d3a31c4294ec14f68ed5a68a1537ddf1cde7",
+                "passed": true,
+                "path": "/streams/1/text",
+                "present": true
+              },
+              {
+                "actual_sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+                "expected_sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+                "passed": true,
+                "path": "/streams/0/next_offset",
+                "present": true
+              },
+              {
+                "actual_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+                "expected_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+                "passed": true,
+                "path": "/streams/1/next_offset",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-operation-both-offsets"
+            ],
+            "receipt": {
+              "operation_id": "1b522c1478be0ecab4e64fcb32fee25b",
+              "tracking_id": "b28b443de68d92751d6b45ac5d7b95bb"
+            },
+            "step": "both-offsets",
+            "tool": "operation_output_get",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "5cde93559df9cd6b97534f21180634ae52fedd5a85c17c1b939b1dcd3dace967",
+            "checks": [
+              {
+                "actual_sha256": "985a01eec0943fafc28304a03691270e2dd44f36726594de39ef1d9d1d81ccef",
+                "expected_sha256": "985a01eec0943fafc28304a03691270e2dd44f36726594de39ef1d9d1d81ccef",
+                "passed": true,
+                "path": "/text",
+                "present": true
+              },
+              {
+                "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+                "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+                "passed": true,
+                "path": "/ended",
+                "present": true
+              },
+              {
+                "actual_sha256": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+                "expected_sha256": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+                "passed": true,
+                "path": "/next_offset",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-operation-stdout-page"
+            ],
+            "receipt": {
+              "operation_id": "1b522c1478be0ecab4e64fcb32fee25b",
+              "tracking_id": "28d6cdd18452035ef01d9eca55f053f9"
+            },
+            "step": "stdout-page",
+            "tool": "operation_output_get",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "6de5d3584fbda440d1abed7430962fdb452558b5beda326d23adcc9642519e74",
+            "checks": [
+              {
+                "actual_sha256": "cba13fbb3b44103734993573e6ad8eacc9730d24a0b76eeb5ee3a1853e4e3cb8",
+                "expected_sha256": "cba13fbb3b44103734993573e6ad8eacc9730d24a0b76eeb5ee3a1853e4e3cb8",
+                "passed": true,
+                "path": "/text",
+                "present": true
+              },
+              {
+                "actual_sha256": "deaf3b5682fe07148dcb7722986d884a9b3d6167babd06cc4562d9af0c60cc98",
+                "expected_sha256": "deaf3b5682fe07148dcb7722986d884a9b3d6167babd06cc4562d9af0c60cc98",
+                "passed": true,
+                "path": "/tail_scope",
+                "present": true
+              },
+              {
+                "actual_sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+                "expected_sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+                "passed": true,
+                "path": "/offset",
+                "present": true
+              },
+              {
+                "actual_sha256": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+                "expected_sha256": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+                "passed": true,
+                "path": "/next_offset",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-operation-stderr-tail"
+            ],
+            "receipt": {
+              "operation_id": "1b522c1478be0ecab4e64fcb32fee25b",
+              "tracking_id": "2826cd7ccd4989d3914932e9f51fcadb"
+            },
+            "step": "stderr-tail",
+            "tool": "operation_output_get",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "61c8089474fe7b97984fcf92c859d182d6ac0afcc29e00604501992d3e4e03cd",
+            "checks": [
+              {
+                "actual_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "expected_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "passed": true,
+                "path": "/operation/state",
+                "present": true
+              },
+              {
+                "actual_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+                "expected_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+                "passed": true,
+                "path": "/diagnostic/guest_exit_code",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-operation-binary-stream"
+            ],
+            "receipt": {
+              "box_uuid": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+              "created_at_ns": "1796272033269482326",
+              "guest_exit_code": 0,
+              "native_operation_id": "eb62fac5-eda2-408d-8399-b0f1d4231f80",
+              "operation_id": "187a16a284bb2a17eae9cef057f772b9",
+              "state": "SUCCEEDED",
+              "tracking_id": "f4d831cac39a0f8f8caa3fa3022edde9",
+              "updated_at_ns": "1796272033596479809"
+            },
+            "step": "binary-stream",
+            "tool": "box_exec",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "1a8d485af8aa06b12cf41721a7105066604cb44fb4fdcc21dcd78e150ba76a73",
+            "checks": [
+              {
+                "actual_sha256": "cb65d001ead1184d17391b55d1e96be555a573d9254cac717104f5d9d97e817c",
+                "expected_sha256": "cb65d001ead1184d17391b55d1e96be555a573d9254cac717104f5d9d97e817c",
+                "passed": true,
+                "path": "/format",
+                "present": true
+              },
+              {
+                "actual_sha256": "21c0740f65ceb72b43afc8678da2c9ed1b4b7b3102d0dd02e68acae785c69e65",
+                "expected_sha256": "21c0740f65ceb72b43afc8678da2c9ed1b4b7b3102d0dd02e68acae785c69e65",
+                "passed": true,
+                "path": "/content_base64",
+                "present": true
+              },
+              {
+                "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+                "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+                "passed": true,
+                "path": "/command_success",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-operation-binary-fallback"
+            ],
+            "receipt": {
+              "operation_id": "187a16a284bb2a17eae9cef057f772b9",
+              "tracking_id": "6dd372fedd674c529e17d8c6fe650f3b"
+            },
+            "step": "binary-fallback",
+            "tool": "operation_output_get",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "015458c542a40da2ad2512af1b6c248d868e1bd2443a5955184b01d0e15d12e3",
+            "checks": [
+              {
+                "actual_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "expected_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "passed": true,
+                "path": "/operation/state",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-operation-marker"
+            ],
+            "receipt": {
+              "box_uuid": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+              "created_at_ns": "1796272034011603869",
+              "operation_id": "293090faedd9aa390f99f73cc1522e3c",
+              "state": "SUCCEEDED",
+              "tracking_id": "f3b184dba55f034fac2ba3154517d812",
+              "updated_at_ns": "1796272034401251318"
+            },
+            "step": "marker",
+            "tool": "box_file_apply",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "387d5420c37ee0445ca5d383389c0bc74d46ba5e538298b28c4fc32d28250314",
+            "checks": [
+              {
+                "actual_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "expected_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "passed": true,
+                "path": "/operation/state",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-operation-restart"
+            ],
+            "receipt": {
+              "box_uuid": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+              "created_at_ns": "1796272034764947221",
+              "native_operation_id": "05e18d38-1f7d-41f0-bda5-f1aae58d4d39",
+              "operation_id": "bdeb023b29434e66f4a4de8472bed879",
+              "state": "SUCCEEDED",
+              "tracking_id": "c1a96a38860aa13111069fa46fe65124",
+              "updated_at_ns": "1796272036662690605"
+            },
+            "step": "restart",
+            "tool": "box_start",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "896806d09883edc94ecb4b8f1f4308d3fd7fcd3be2d65b055f8f1420d13d1606",
+            "checks": [
+              {
+                "actual_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "expected_sha256": "d21fd331fa691446c636e769427ab645d20288789ba928bb9ccb95c30a87bd46",
+                "passed": true,
+                "path": "/operation/state",
+                "present": true
+              },
+              {
+                "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+                "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+                "passed": true,
+                "path": "/readiness/ready",
+                "present": true
+              },
+              {
+                "actual_sha256": "40ec7f71ea684c8b976e79e8e425f87779e6de57f4821dcfc8066dbcad2defe0",
+                "expected_sha256": "40ec7f71ea684c8b976e79e8e425f87779e6de57f4821dcfc8066dbcad2defe0",
+                "passed": true,
+                "path": "/readiness/ipv4_assigned",
+                "present": true
+              },
+              {
+                "actual_sha256": "40ec7f71ea684c8b976e79e8e425f87779e6de57f4821dcfc8066dbcad2defe0",
+                "expected_sha256": "40ec7f71ea684c8b976e79e8e425f87779e6de57f4821dcfc8066dbcad2defe0",
+                "passed": true,
+                "path": "/readiness/ipv6_assigned",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-operation-ready"
+            ],
+            "receipt": {
+              "box_uuid": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+              "created_at_ns": "1796272036957410609",
+              "native_operation_id": "c17931da-247b-4457-8c11-18282bd64978",
+              "operation_id": "284d298b14b1bc9d79515948222bf8ab",
+              "state": "SUCCEEDED",
+              "tracking_id": "8cb4b81d0da4bac4272853d9f4909412",
+              "updated_at_ns": "1796272039569747226"
+            },
+            "step": "ready",
+            "tool": "box_wait_ready",
+            "verdict": "PASS"
+          },
+          {
+            "args_sha256": "fb1ab591e81e7b7f679847fdcb451fc80eca5041fe3f7bbd63158d890a0cce9d",
+            "checks": [
+              {
+                "actual_sha256": "636def76473add77f7a854901444d7adf76a5e386450fdfe4708b2426b1f1cb6",
+                "expected_sha256": "636def76473add77f7a854901444d7adf76a5e386450fdfe4708b2426b1f1cb6",
+                "passed": true,
+                "path": "/text",
+                "present": true
+              },
+              {
+                "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+                "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+                "passed": true,
+                "path": "/whole_file",
+                "present": true
+              }
+            ],
+            "coverage": [
+              "p4-operation-persist"
+            ],
+            "receipt": {
+              "box_id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+              "tracking_id": "6dc20dc279bc186a6228293235bcf2b0"
+            },
+            "step": "persist",
+            "tool": "box_file_read",
+            "verdict": "PASS"
+          }
+        ],
+        "remaining_created_artifacts": [],
+        "run_id": "pr215-p4-py-live-1202-36e6ad8e6dc5",
+        "schema_version": 1,
+        "started_at": "2026-12-03T04:27:12.208085+00:00",
+        "suite": "operation-restart-streams",
+        "suite_sha256": "8a3cfa46139c8a7fe478e4c14f19734c9df97679952df34ab3abd1fdd5e32b6b",
+        "tool_calls": 40,
+        "tool_count": 37,
+        "verdict": "PASS"
+      }
+    }
+  }
+}

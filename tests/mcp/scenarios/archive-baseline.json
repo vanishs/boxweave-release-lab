@@ -1,0 +1,1090 @@
+{
+  "schema_version": 1,
+  "id": "archive-baseline",
+  "tags": [
+    "native",
+    "archive",
+    "image"
+  ],
+  "steps": [
+    {
+      "id": "create",
+      "tool": "box_create",
+      "args": {
+        "name": "${run_id}-source",
+        "cpu": 1,
+        "memory_mib": 512,
+        "disk_gib": 4,
+        "internet": false,
+        "start": true,
+        "idempotency_key": "${run_id}-create",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_create-create"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 180
+      },
+      "capture": {
+        "box": "/operation/box_id"
+      }
+    },
+    {
+      "id": "marker",
+      "tool": "box_file_apply",
+      "args": {
+        "box_id": "${box}",
+        "mode": "create",
+        "path": "/root/pr215-archive-marker.txt",
+        "content_text": "p3-archive-marker\n",
+        "idempotency_key": "${run_id}-marker",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_file_apply-marker"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 180
+      }
+    },
+    {
+      "id": "stop",
+      "tool": "box_stop",
+      "args": {
+        "box_id": "${box}",
+        "idempotency_key": "${run_id}-stop",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_stop-stop"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 180
+      }
+    },
+    {
+      "id": "snapshot",
+      "tool": "box_snapshot_apply",
+      "args": {
+        "action": "create",
+        "box_id": "${box}",
+        "name": "p35-marker",
+        "idempotency_key": "${run_id}-snapshot",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_snapshot_apply-snapshot"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 180
+      },
+      "capture": {
+        "snapshot": "/operation/snapshot_id"
+      }
+    },
+    {
+      "id": "snapshot-list",
+      "tool": "box_get",
+      "args": {
+        "box_id": "${box}",
+        "view": "snapshots"
+      },
+      "assert": [
+        {
+          "path": "/archive_children/0/id",
+          "equals": "${snapshot}"
+        },
+        {
+          "path": "/archive_children/0/available",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "box_get-snapshot-list"
+      ]
+    },
+    {
+      "id": "clone",
+      "tool": "box_clone",
+      "args": {
+        "source_box_id": "${box}",
+        "snapshot_id": "${snapshot}",
+        "name": "${run_id}-clone",
+        "cpu": 1,
+        "memory_mib": 512,
+        "disk_gib": 4,
+        "internet": false,
+        "start": false,
+        "idempotency_key": "${run_id}-clone",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_clone-clone"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 600
+      },
+      "capture": {
+        "clone": "/operation/box_id",
+        "clone_image": "/operation/operation_id"
+      }
+    },
+    {
+      "id": "clone-marker",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "${clone}",
+        "path": "/root/pr215-archive-marker.txt",
+        "mode": "text"
+      },
+      "assert": [
+        {
+          "path": "/text",
+          "equals": "p3-archive-marker\n"
+        },
+        {
+          "path": "/whole_file",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "box_file_read-clone-marker"
+      ]
+    },
+    {
+      "id": "clone-start",
+      "tool": "box_start",
+      "args": {
+        "box_id": "${clone}",
+        "idempotency_key": "${run_id}-clone-start",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_start-clone-start"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 180
+      }
+    },
+    {
+      "id": "clone-change",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "${clone}",
+        "argv": [
+          "sh",
+          "-c",
+          "printf 'changed\\n' > /root/pr215-archive-marker.txt"
+        ],
+        "idempotency_key": "${run_id}-clone-change",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "equals": 0
+        }
+      ],
+      "coverage": [
+        "box_exec-clone-change"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 180
+      }
+    },
+    {
+      "id": "clone-change-verify",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "${clone}",
+        "path": "/root/pr215-archive-marker.txt",
+        "mode": "text"
+      },
+      "assert": [
+        {
+          "path": "/text",
+          "equals": "changed\n"
+        },
+        {
+          "path": "/whole_file",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "box_file_read-clone-change-verify"
+      ]
+    },
+    {
+      "id": "clone-stop",
+      "tool": "box_stop",
+      "args": {
+        "box_id": "${clone}",
+        "idempotency_key": "${run_id}-clone-stop",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_stop-clone-stop"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 180
+      }
+    },
+    {
+      "id": "image-detail",
+      "tool": "image_list",
+      "args": {
+        "mode": "detail",
+        "image_id": "${clone_image}"
+      },
+      "assert": [
+        {
+          "path": "/images/0/image_id",
+          "equals": "${clone_image}"
+        },
+        {
+          "path": "/images/0/available",
+          "equals": true
+        },
+        {
+          "path": "/images/0/public",
+          "equals": false
+        }
+      ],
+      "coverage": [
+        "image_list-image-detail"
+      ]
+    },
+    {
+      "id": "rebuild",
+      "tool": "box_rebuild",
+      "args": {
+        "box_id": "${clone}",
+        "image_id": "${clone_image}",
+        "idempotency_key": "${run_id}-rebuild",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_rebuild-rebuild"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 600
+      }
+    },
+    {
+      "id": "rebuild-marker",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "${clone}",
+        "path": "/root/pr215-archive-marker.txt",
+        "mode": "text"
+      },
+      "assert": [
+        {
+          "path": "/text",
+          "equals": "p3-archive-marker\n"
+        },
+        {
+          "path": "/whole_file",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "box_file_read-rebuild-marker"
+      ]
+    },
+    {
+      "id": "rebuild-identity",
+      "tool": "box_get",
+      "args": {
+        "box_id": "${clone}"
+      },
+      "assert": [
+        {
+          "path": "/box/box_id",
+          "equals": "${clone}"
+        },
+        {
+          "path": "/box/native_state",
+          "equals": "Stopped"
+        }
+      ],
+      "coverage": [
+        "box_get-rebuild-identity"
+      ]
+    },
+    {
+      "id": "backup",
+      "tool": "box_backup_apply",
+      "args": {
+        "action": "create",
+        "box_id": "${box}",
+        "name": "p35-backup",
+        "idempotency_key": "${run_id}-backup",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_backup_apply-backup"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 600
+      },
+      "capture": {
+        "backup": "/operation/backup_id"
+      }
+    },
+    {
+      "id": "backup-list",
+      "tool": "box_get",
+      "args": {
+        "box_id": "${box}",
+        "view": "backups"
+      },
+      "assert": [
+        {
+          "path": "/archive_children/0/id",
+          "equals": "${backup}"
+        },
+        {
+          "path": "/archive_children/0/available",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "box_get-backup-list"
+      ]
+    },
+    {
+      "id": "backup-export",
+      "tool": "box_backup_apply",
+      "args": {
+        "action": "export",
+        "box_id": "${box}",
+        "backup_id": "${backup}",
+        "idempotency_key": "${run_id}-backup-export",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_backup_apply-backup-export"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 600
+      },
+      "capture": {
+        "backup_artifact": "/operation/artifact_id"
+      }
+    },
+    {
+      "id": "backup-artifact",
+      "tool": "artifact_read",
+      "args": {
+        "mode": "detail",
+        "artifact_id": "${backup_artifact}"
+      },
+      "assert": [
+        {
+          "path": "/artifacts/0/state",
+          "equals": "SEALED"
+        },
+        {
+          "path": "/artifacts/0/sha256",
+          "exists": true
+        },
+        {
+          "path": "/artifacts/0/artifact_id",
+          "equals": "${backup_artifact}"
+        },
+        {
+          "path": "/artifacts/0/kind",
+          "equals": "instance_backup"
+        },
+        {
+          "path": "/artifacts/0/source_backup_id",
+          "equals": "${backup}"
+        }
+      ],
+      "coverage": [
+        "artifact_read-backup-artifact"
+      ]
+    },
+    {
+      "id": "import",
+      "tool": "box_import",
+      "args": {
+        "artifact_id": "${backup_artifact}",
+        "name": "${run_id}-import",
+        "cpu": 1,
+        "memory_mib": 512,
+        "disk_gib": 4,
+        "internet": false,
+        "start": false,
+        "idempotency_key": "${run_id}-import",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_import-import"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 600
+      },
+      "capture": {
+        "imported": "/operation/box_id",
+        "import_image": "/operation/operation_id"
+      }
+    },
+    {
+      "id": "import-marker",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "${imported}",
+        "path": "/root/pr215-archive-marker.txt",
+        "mode": "text"
+      },
+      "assert": [
+        {
+          "path": "/text",
+          "equals": "p3-archive-marker\n"
+        },
+        {
+          "path": "/whole_file",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "box_file_read-import-marker"
+      ]
+    },
+    {
+      "id": "import-start",
+      "tool": "box_start",
+      "args": {
+        "box_id": "${imported}",
+        "idempotency_key": "${run_id}-import-start",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_start-import-start"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 180
+      }
+    },
+    {
+      "id": "import-verify",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "${imported}",
+        "argv": [
+          "sh",
+          "-c",
+          "test \"$(cat /root/pr215-archive-marker.txt)\" = p3-archive-marker"
+        ],
+        "idempotency_key": "${run_id}-import-verify",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "equals": 0
+        }
+      ],
+      "coverage": [
+        "box_exec-import-verify"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 180
+      }
+    },
+    {
+      "id": "import-stop",
+      "tool": "box_stop",
+      "args": {
+        "box_id": "${imported}",
+        "idempotency_key": "${run_id}-import-stop",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_stop-import-stop"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 180
+      }
+    },
+    {
+      "id": "source-start",
+      "tool": "box_start",
+      "args": {
+        "box_id": "${box}",
+        "idempotency_key": "${run_id}-source-start",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_start-source-start"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 180
+      }
+    },
+    {
+      "id": "source-change",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "${box}",
+        "argv": [
+          "sh",
+          "-c",
+          "printf 'changed\\n' > /root/pr215-archive-marker.txt"
+        ],
+        "idempotency_key": "${run_id}-source-change",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "equals": 0
+        }
+      ],
+      "coverage": [
+        "box_exec-source-change"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 180
+      }
+    },
+    {
+      "id": "source-change-verify",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "${box}",
+        "path": "/root/pr215-archive-marker.txt",
+        "mode": "text"
+      },
+      "assert": [
+        {
+          "path": "/text",
+          "equals": "changed\n"
+        },
+        {
+          "path": "/whole_file",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "box_file_read-source-change-verify"
+      ]
+    },
+    {
+      "id": "source-stop",
+      "tool": "box_stop",
+      "args": {
+        "box_id": "${box}",
+        "idempotency_key": "${run_id}-source-stop",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_stop-source-stop"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 180
+      }
+    },
+    {
+      "id": "restore",
+      "tool": "box_snapshot_apply",
+      "args": {
+        "action": "restore",
+        "box_id": "${box}",
+        "snapshot_id": "${snapshot}",
+        "idempotency_key": "${run_id}-restore",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_snapshot_apply-restore"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 600
+      }
+    },
+    {
+      "id": "restore-marker",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "${box}",
+        "path": "/root/pr215-archive-marker.txt",
+        "mode": "text"
+      },
+      "assert": [
+        {
+          "path": "/text",
+          "equals": "p3-archive-marker\n"
+        },
+        {
+          "path": "/whole_file",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "box_file_read-restore-marker"
+      ]
+    },
+    {
+      "id": "delete-snapshot",
+      "tool": "box_snapshot_apply",
+      "args": {
+        "action": "delete",
+        "box_id": "${box}",
+        "snapshot_id": "${snapshot}",
+        "idempotency_key": "${run_id}-delete-snapshot",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_snapshot_apply-delete-snapshot"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 180
+      }
+    },
+    {
+      "id": "delete-backup",
+      "tool": "box_backup_apply",
+      "args": {
+        "action": "delete",
+        "box_id": "${box}",
+        "backup_id": "${backup}",
+        "idempotency_key": "${run_id}-delete-backup",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_backup_apply-delete-backup"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 180
+      }
+    },
+    {
+      "id": "publish",
+      "tool": "image_apply",
+      "args": {
+        "action": "publish",
+        "source_box_id": "${box}",
+        "description": "P3 archive proof",
+        "compression_algorithm": "gzip",
+        "idempotency_key": "${run_id}-publish",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "image_apply-publish"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 600
+      },
+      "capture": {
+        "published": "/operation/image_id"
+      }
+    },
+    {
+      "id": "alias",
+      "tool": "image_apply",
+      "args": {
+        "action": "alias",
+        "image_id": "${published}",
+        "alias": "${run_id}-image",
+        "idempotency_key": "${run_id}-alias",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "image_apply-alias"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 180
+      }
+    },
+    {
+      "id": "published-detail",
+      "tool": "image_list",
+      "args": {
+        "mode": "detail",
+        "alias": "${run_id}-image"
+      },
+      "assert": [
+        {
+          "path": "/images/0/image_id",
+          "equals": "${published}"
+        },
+        {
+          "path": "/images/0/available",
+          "equals": true
+        },
+        {
+          "path": "/images/0/public",
+          "equals": false
+        }
+      ],
+      "coverage": [
+        "image_list-published-detail"
+      ]
+    },
+    {
+      "id": "delete-clone",
+      "tool": "box_delete",
+      "args": {
+        "box_id": "${clone}",
+        "idempotency_key": "${run_id}-delete-clone",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_delete-delete-clone"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 180
+      }
+    },
+    {
+      "id": "delete-import",
+      "tool": "box_delete",
+      "args": {
+        "box_id": "${imported}",
+        "idempotency_key": "${run_id}-delete-import",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_delete-delete-import"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 180
+      }
+    },
+    {
+      "id": "delete-source",
+      "tool": "box_delete",
+      "args": {
+        "box_id": "${box}",
+        "idempotency_key": "${run_id}-delete-source",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_delete-delete-source"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 180
+      }
+    },
+    {
+      "id": "delete-clone-image",
+      "tool": "image_apply",
+      "args": {
+        "action": "delete",
+        "image_id": "${clone_image}",
+        "idempotency_key": "${run_id}-delete-clone-image",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "image_apply-delete-clone-image"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 180
+      }
+    },
+    {
+      "id": "delete-import-image",
+      "tool": "image_apply",
+      "args": {
+        "action": "delete",
+        "image_id": "${import_image}",
+        "idempotency_key": "${run_id}-delete-import-image",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "image_apply-delete-import-image"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 180
+      }
+    },
+    {
+      "id": "delete-published",
+      "tool": "image_apply",
+      "args": {
+        "action": "delete",
+        "image_id": "${published}",
+        "idempotency_key": "${run_id}-delete-published",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "image_apply-delete-published"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 180
+      }
+    },
+    {
+      "id": "verify-source-deleted",
+      "tool": "box_list",
+      "args": {
+        "name": "${run_id}-source"
+      },
+      "assert": [
+        {
+          "path": "/boxes",
+          "equals": []
+        }
+      ],
+      "coverage": [
+        "box_list-verify-source-deleted"
+      ]
+    },
+    {
+      "id": "verify-clone-deleted",
+      "tool": "box_list",
+      "args": {
+        "name": "${run_id}-clone"
+      },
+      "assert": [
+        {
+          "path": "/boxes",
+          "equals": []
+        }
+      ],
+      "coverage": [
+        "box_list-verify-clone-deleted"
+      ]
+    },
+    {
+      "id": "verify-import-deleted",
+      "tool": "box_list",
+      "args": {
+        "name": "${run_id}-import"
+      },
+      "assert": [
+        {
+          "path": "/boxes",
+          "equals": []
+        }
+      ],
+      "coverage": [
+        "box_list-verify-import-deleted"
+      ]
+    },
+    {
+      "id": "delete-backup-artifact",
+      "tool": "artifact_apply",
+      "args": {
+        "action": "delete",
+        "artifact_id": "${backup_artifact}",
+        "idempotency_key": "${run_id}-delete-backup-artifact",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "artifact_apply-delete-backup-artifact"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 180
+      },
+      "cleanup": true
+    }
+  ]
+}

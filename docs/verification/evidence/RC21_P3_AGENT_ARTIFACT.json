@@ -1,0 +1,183 @@
+{
+  "suite": "filesystem-artifact-roundtrip",
+  "environment": "L1 test2",
+  "run_id": "pr215-p3-artifact-1202",
+  "records": [
+    {
+      "step": "create",
+      "tool": "box_file_apply",
+      "args": {
+        "mode": "create",
+        "box_id": "a7060ea2-32c5-48e4-aca8-6d2be8cdcf54",
+        "path": "/root/pr215-p3-artifact-1202-proof.txt",
+        "content_text": "suite-research-marker\n",
+        "idempotency_key": "pr215-p3-artifact-1202-file-create",
+        "work_ref": "pr215-p3-artifact-1202"
+      },
+      "operation_id": "51947483c7ead5cb49d9ca457e26353a",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "read",
+      "tool": "box_file_read",
+      "args": {
+        "mode": "text",
+        "box_id": "a7060ea2-32c5-48e4-aca8-6d2be8cdcf54",
+        "path": "/root/pr215-p3-artifact-1202-proof.txt"
+      },
+      "checks": [
+        {
+          "path": "/text",
+          "expected": "suite-research-marker\n",
+          "actual": "suite-research-marker\n"
+        },
+        {
+          "path": "/whole_file",
+          "expected": true,
+          "actual": true
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "artifact",
+      "tool": "artifact_apply",
+      "args": {
+        "action": "from_file",
+        "source_box_id": "a7060ea2-32c5-48e4-aca8-6d2be8cdcf54",
+        "source_path": "/root/pr215-p3-artifact-1202-proof.txt",
+        "idempotency_key": "pr215-p3-artifact-1202-artifact",
+        "work_ref": "pr215-p3-artifact-1202"
+      },
+      "operation_id": "8973651e008f97c1bd674e473fc62b6a",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "artifact_detail",
+      "tool": "artifact_read",
+      "args": {
+        "mode": "detail",
+        "artifact_id": "8973651e008f97c1bd674e473fc62b6a"
+      },
+      "checks": [
+        {
+          "path": "/artifacts/0/sha256",
+          "expected": "d7b027c79107e60c11c98239ec4f21f0bb752f09fcfcf6086227d7b753a311c8",
+          "actual": "d7b027c79107e60c11c98239ec4f21f0bb752f09fcfcf6086227d7b753a311c8"
+        },
+        {
+          "path": "/artifacts/0/state",
+          "expected": "SEALED",
+          "actual": "SEALED"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "transfer",
+      "tool": "box_file_transfer",
+      "args": {
+        "mode": "from_artifact",
+        "artifact_id": "8973651e008f97c1bd674e473fc62b6a",
+        "destination": {
+          "box_id": "a7060ea2-32c5-48e4-aca8-6d2be8cdcf54",
+          "path": "/root/pr215-p3-artifact-1202-copy.txt"
+        },
+        "idempotency_key": "pr215-p3-artifact-1202-copy",
+        "work_ref": "pr215-p3-artifact-1202"
+      },
+      "operation_id": "e498dd83452e40ef3ea6de27b3988df0",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "verify",
+      "tool": "box_file_read",
+      "args": {
+        "mode": "text",
+        "box_id": "a7060ea2-32c5-48e4-aca8-6d2be8cdcf54",
+        "path": "/root/pr215-p3-artifact-1202-copy.txt"
+      },
+      "checks": [
+        {
+          "path": "/page_sha256",
+          "expected": "d7b027c79107e60c11c98239ec4f21f0bb752f09fcfcf6086227d7b753a311c8",
+          "actual": "d7b027c79107e60c11c98239ec4f21f0bb752f09fcfcf6086227d7b753a311c8"
+        },
+        {
+          "path": "/text",
+          "expected": "suite-research-marker\n",
+          "actual": "suite-research-marker\n"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "refuse_existing",
+      "tool": "box_file_transfer",
+      "args": {
+        "mode": "from_artifact",
+        "artifact_id": "8973651e008f97c1bd674e473fc62b6a",
+        "destination": {
+          "box_id": "a7060ea2-32c5-48e4-aca8-6d2be8cdcf54",
+          "path": "/root/pr215-p3-artifact-1202-copy.txt"
+        },
+        "idempotency_key": "pr215-p3-artifact-1202-copy-negative",
+        "work_ref": "pr215-p3-artifact-1202"
+      },
+      "operation_id": "c491748c0b94559af99a85bf057b30a6",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "FAILED",
+          "actual": "FAILED"
+        },
+        {
+          "path": "/operation/error_class",
+          "expected": "SFTP_EXCLUSIVE_TARGET_EXISTS",
+          "actual": "SFTP_EXCLUSIVE_TARGET_EXISTS"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "cleanup",
+      "tool": "artifact_apply",
+      "args": {
+        "action": "delete",
+        "artifact_id": "8973651e008f97c1bd674e473fc62b6a",
+        "idempotency_key": "pr215-p3-artifact-1202-artifact-delete",
+        "work_ref": "pr215-p3-artifact-1202"
+      },
+      "operation_id": "4ccdcfeb61b85cfe4ddee877ae586752",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        }
+      ],
+      "verdict": "PASS"
+    }
+  ]
+}

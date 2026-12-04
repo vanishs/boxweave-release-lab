@@ -1,0 +1,536 @@
+{
+  "run_id": "pr215-p4-closeout-1202",
+  "records": [
+    {
+      "label": "a",
+      "action": "stop",
+      "args": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "idempotency_key": "pr215-p4-closeout-1202-a-stop",
+        "work_ref": "pr215-p4-closeout-1202"
+      },
+      "receipt": {
+        "action": "box_stop",
+        "box_uuid": "9b351049-5980-4356-89de-3434f3368415",
+        "created_at": 1796271117490485800,
+        "created_at_ns": "1796271117490485779",
+        "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+        "next_action": {
+          "kind": "READ_OPERATION",
+          "operation_id": "ecce317f8429b52b49ab747bdb8e096c",
+          "tool": "operation_get"
+        },
+        "operation_id": "ecce317f8429b52b49ab747bdb8e096c",
+        "resources": [
+          {
+            "id": "9b351049-5980-4356-89de-3434f3368415",
+            "role": "affected",
+            "type": "box"
+          }
+        ],
+        "state": "ADMITTED",
+        "tracking_id": "252c020a8dc5fc3fd9a860fd046b08c4",
+        "updated_at": 1796271117490485800,
+        "updated_at_ns": "1796271117490485779",
+        "work_ref": "pr215-p4-closeout-1202"
+      },
+      "result": {
+        "commit": "32bb92b5460313d53e1288cf03b59c53355af745",
+        "diagnostic": {
+          "cause_domain": "NONE_RECORDED",
+          "evidence_source": "SQLITE_DURABLE",
+          "guest_outcome": "NOT_APPLICABLE",
+          "native_receipt": "RECORDED",
+          "next_action": {
+            "kind": "NONE"
+          },
+          "output_metadata": "NOT_APPLICABLE",
+          "status_class": "TERMINAL",
+          "stderr_recorded": false,
+          "stdout_recorded": false,
+          "wait_outcome": "TERMINAL"
+        },
+        "operation": {
+          "action": "box_stop",
+          "box_uuid": "9b351049-5980-4356-89de-3434f3368415",
+          "created_at": 1796271117490485800,
+          "created_at_ns": "1796271117490485779",
+          "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+          "native_operation_id": "f366add1-d442-41aa-884d-373898392e94",
+          "next_action": {
+            "kind": "NONE"
+          },
+          "operation_id": "ecce317f8429b52b49ab747bdb8e096c",
+          "resources": [
+            {
+              "id": "9b351049-5980-4356-89de-3434f3368415",
+              "role": "affected",
+              "type": "box"
+            }
+          ],
+          "state": "SUCCEEDED",
+          "tracking_id": "252c020a8dc5fc3fd9a860fd046b08c4",
+          "updated_at": 1796271119383480600,
+          "updated_at_ns": "1796271119383480495",
+          "work_ref": "pr215-p4-closeout-1202"
+        },
+        "recovery_navigation": {
+          "approval_capability": "TRUSTED_CLIENT_APPROVAL_UNAVAILABLE",
+          "as_of_ns": 1796271119445127000,
+          "claim_protection": "NOT_UNKNOWN",
+          "disposition": "NO_RECOVERY_REQUIRED",
+          "legacy_window_bounded": false,
+          "links_truncated": false,
+          "native_live_verified": false,
+          "next_action": {
+            "kind": "NONE"
+          },
+          "operation_state": "SUCCEEDED",
+          "operation_updated_at_ns": 1796271119383480600,
+          "output_availability": "NOT_APPLICABLE",
+          "recent_recoveries": [],
+          "source": "SQLITE_SNAPSHOT"
+        },
+        "recovery_snapshot_matches_operation": true,
+        "tracking_id": "bf70a8437964cb7ff7fa17737c265cf0",
+        "version": "1.0.0-rc.21"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "label": "a",
+      "action": "delete",
+      "args": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "idempotency_key": "pr215-p4-closeout-1202-a-delete",
+        "work_ref": "pr215-p4-closeout-1202"
+      },
+      "receipt": {
+        "action": "box_delete",
+        "box_uuid": "9b351049-5980-4356-89de-3434f3368415",
+        "created_at": 1796271120434630100,
+        "created_at_ns": "1796271120434630179",
+        "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+        "next_action": {
+          "kind": "READ_OPERATION",
+          "operation_id": "3138568b1c16f287a32f83b55c558ca7",
+          "tool": "operation_get"
+        },
+        "operation_id": "3138568b1c16f287a32f83b55c558ca7",
+        "resources": [
+          {
+            "id": "9b351049-5980-4356-89de-3434f3368415",
+            "role": "affected",
+            "type": "box"
+          }
+        ],
+        "state": "ADMITTED",
+        "tracking_id": "8ee7ca70923c6f20236b6d7f45f293b7",
+        "updated_at": 1796271120434630100,
+        "updated_at_ns": "1796271120434630179",
+        "work_ref": "pr215-p4-closeout-1202"
+      },
+      "result": {
+        "commit": "32bb92b5460313d53e1288cf03b59c53355af745",
+        "diagnostic": {
+          "cause_domain": "NONE_RECORDED",
+          "evidence_source": "SQLITE_DURABLE",
+          "guest_outcome": "NOT_APPLICABLE",
+          "native_receipt": "RECORDED",
+          "next_action": {
+            "kind": "NONE"
+          },
+          "output_metadata": "NOT_APPLICABLE",
+          "status_class": "TERMINAL",
+          "stderr_recorded": false,
+          "stdout_recorded": false,
+          "wait_outcome": "TERMINAL"
+        },
+        "operation": {
+          "action": "box_delete",
+          "box_uuid": "9b351049-5980-4356-89de-3434f3368415",
+          "created_at": 1796271120434630100,
+          "created_at_ns": "1796271120434630179",
+          "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+          "native_operation_id": "acc0e914-4d76-40e5-84a9-694b42ccf043",
+          "next_action": {
+            "kind": "NONE"
+          },
+          "operation_id": "3138568b1c16f287a32f83b55c558ca7",
+          "resources": [
+            {
+              "id": "9b351049-5980-4356-89de-3434f3368415",
+              "role": "affected",
+              "type": "box"
+            }
+          ],
+          "state": "SUCCEEDED",
+          "tracking_id": "8ee7ca70923c6f20236b6d7f45f293b7",
+          "updated_at": 1796271123323004000,
+          "updated_at_ns": "1796271123323004004",
+          "work_ref": "pr215-p4-closeout-1202"
+        },
+        "recovery_navigation": {
+          "approval_capability": "TRUSTED_CLIENT_APPROVAL_UNAVAILABLE",
+          "as_of_ns": 1796271123413800000,
+          "claim_protection": "NOT_UNKNOWN",
+          "disposition": "NO_RECOVERY_REQUIRED",
+          "legacy_window_bounded": false,
+          "links_truncated": false,
+          "native_live_verified": false,
+          "next_action": {
+            "kind": "NONE"
+          },
+          "operation_state": "SUCCEEDED",
+          "operation_updated_at_ns": 1796271123323004000,
+          "output_availability": "NOT_APPLICABLE",
+          "recent_recoveries": [],
+          "source": "SQLITE_SNAPSHOT"
+        },
+        "recovery_snapshot_matches_operation": true,
+        "tracking_id": "14cc63fb7914971f0b303a285b8af00e",
+        "version": "1.0.0-rc.21"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "label": "b",
+      "action": "stop",
+      "args": {
+        "box_id": "e191586f-9648-410d-9eff-3919453cf47c",
+        "idempotency_key": "pr215-p4-closeout-1202-b-stop",
+        "work_ref": "pr215-p4-closeout-1202"
+      },
+      "receipt": {
+        "action": "box_stop",
+        "box_uuid": "e191586f-9648-410d-9eff-3919453cf47c",
+        "created_at": 1796271124408704800,
+        "created_at_ns": "1796271124408704784",
+        "incarnation": "e191586f-9648-410d-9eff-3919453cf47c",
+        "next_action": {
+          "kind": "READ_OPERATION",
+          "operation_id": "587a0b88618d9a1e439a444c944b954a",
+          "tool": "operation_get"
+        },
+        "operation_id": "587a0b88618d9a1e439a444c944b954a",
+        "resources": [
+          {
+            "id": "e191586f-9648-410d-9eff-3919453cf47c",
+            "role": "affected",
+            "type": "box"
+          }
+        ],
+        "state": "ADMITTED",
+        "tracking_id": "10b8c8dce9ccb74cbf2f43f3790e0a27",
+        "updated_at": 1796271124408704800,
+        "updated_at_ns": "1796271124408704784",
+        "work_ref": "pr215-p4-closeout-1202"
+      },
+      "result": {
+        "commit": "32bb92b5460313d53e1288cf03b59c53355af745",
+        "diagnostic": {
+          "cause_domain": "NONE_RECORDED",
+          "evidence_source": "SQLITE_DURABLE",
+          "guest_outcome": "NOT_APPLICABLE",
+          "native_receipt": "RECORDED",
+          "next_action": {
+            "kind": "NONE"
+          },
+          "output_metadata": "NOT_APPLICABLE",
+          "status_class": "TERMINAL",
+          "stderr_recorded": false,
+          "stdout_recorded": false,
+          "wait_outcome": "TERMINAL"
+        },
+        "operation": {
+          "action": "box_stop",
+          "box_uuid": "e191586f-9648-410d-9eff-3919453cf47c",
+          "created_at": 1796271124408704800,
+          "created_at_ns": "1796271124408704784",
+          "incarnation": "e191586f-9648-410d-9eff-3919453cf47c",
+          "native_operation_id": "72889b1b-ee88-4039-ac1c-087ea066c9f2",
+          "next_action": {
+            "kind": "NONE"
+          },
+          "operation_id": "587a0b88618d9a1e439a444c944b954a",
+          "resources": [
+            {
+              "id": "e191586f-9648-410d-9eff-3919453cf47c",
+              "role": "affected",
+              "type": "box"
+            }
+          ],
+          "state": "SUCCEEDED",
+          "tracking_id": "10b8c8dce9ccb74cbf2f43f3790e0a27",
+          "updated_at": 1796271126416786000,
+          "updated_at_ns": "1796271126416785992",
+          "work_ref": "pr215-p4-closeout-1202"
+        },
+        "recovery_navigation": {
+          "approval_capability": "TRUSTED_CLIENT_APPROVAL_UNAVAILABLE",
+          "as_of_ns": 1796271126528201700,
+          "claim_protection": "NOT_UNKNOWN",
+          "disposition": "NO_RECOVERY_REQUIRED",
+          "legacy_window_bounded": false,
+          "links_truncated": false,
+          "native_live_verified": false,
+          "next_action": {
+            "kind": "NONE"
+          },
+          "operation_state": "SUCCEEDED",
+          "operation_updated_at_ns": 1796271126416786000,
+          "output_availability": "NOT_APPLICABLE",
+          "recent_recoveries": [],
+          "source": "SQLITE_SNAPSHOT"
+        },
+        "recovery_snapshot_matches_operation": true,
+        "tracking_id": "74558d5c7cd309d0782343ba29aece87",
+        "version": "1.0.0-rc.21"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "label": "b",
+      "action": "delete",
+      "args": {
+        "box_id": "e191586f-9648-410d-9eff-3919453cf47c",
+        "idempotency_key": "pr215-p4-closeout-1202-b-delete",
+        "work_ref": "pr215-p4-closeout-1202"
+      },
+      "receipt": {
+        "action": "box_delete",
+        "box_uuid": "e191586f-9648-410d-9eff-3919453cf47c",
+        "created_at": 1796271127596805400,
+        "created_at_ns": "1796271127596805408",
+        "incarnation": "e191586f-9648-410d-9eff-3919453cf47c",
+        "next_action": {
+          "kind": "READ_OPERATION",
+          "operation_id": "8c9854b9a602856d7ceb3e5b8632b525",
+          "tool": "operation_get"
+        },
+        "operation_id": "8c9854b9a602856d7ceb3e5b8632b525",
+        "resources": [
+          {
+            "id": "e191586f-9648-410d-9eff-3919453cf47c",
+            "role": "affected",
+            "type": "box"
+          }
+        ],
+        "state": "ADMITTED",
+        "tracking_id": "073707497c329dcd7fe3c5190a0208ba",
+        "updated_at": 1796271127596805400,
+        "updated_at_ns": "1796271127596805408",
+        "work_ref": "pr215-p4-closeout-1202"
+      },
+      "result": {
+        "commit": "32bb92b5460313d53e1288cf03b59c53355af745",
+        "diagnostic": {
+          "cause_domain": "NONE_RECORDED",
+          "evidence_source": "SQLITE_DURABLE",
+          "guest_outcome": "NOT_APPLICABLE",
+          "native_receipt": "RECORDED",
+          "next_action": {
+            "kind": "NONE"
+          },
+          "output_metadata": "NOT_APPLICABLE",
+          "status_class": "TERMINAL",
+          "stderr_recorded": false,
+          "stdout_recorded": false,
+          "wait_outcome": "TERMINAL"
+        },
+        "operation": {
+          "action": "box_delete",
+          "box_uuid": "e191586f-9648-410d-9eff-3919453cf47c",
+          "created_at": 1796271127596805400,
+          "created_at_ns": "1796271127596805408",
+          "incarnation": "e191586f-9648-410d-9eff-3919453cf47c",
+          "native_operation_id": "3a791e7f-04a1-4638-80fc-7332cc29a74e",
+          "next_action": {
+            "kind": "NONE"
+          },
+          "operation_id": "8c9854b9a602856d7ceb3e5b8632b525",
+          "resources": [
+            {
+              "id": "e191586f-9648-410d-9eff-3919453cf47c",
+              "role": "affected",
+              "type": "box"
+            }
+          ],
+          "state": "SUCCEEDED",
+          "tracking_id": "073707497c329dcd7fe3c5190a0208ba",
+          "updated_at": 1796271130420063700,
+          "updated_at_ns": "1796271130420063704",
+          "work_ref": "pr215-p4-closeout-1202"
+        },
+        "recovery_navigation": {
+          "approval_capability": "TRUSTED_CLIENT_APPROVAL_UNAVAILABLE",
+          "as_of_ns": 1796271130507007200,
+          "claim_protection": "NOT_UNKNOWN",
+          "disposition": "NO_RECOVERY_REQUIRED",
+          "legacy_window_bounded": false,
+          "links_truncated": false,
+          "native_live_verified": false,
+          "next_action": {
+            "kind": "NONE"
+          },
+          "operation_state": "SUCCEEDED",
+          "operation_updated_at_ns": 1796271130420063700,
+          "output_availability": "NOT_APPLICABLE",
+          "recent_recoveries": [],
+          "source": "SQLITE_SNAPSHOT"
+        },
+        "recovery_snapshot_matches_operation": true,
+        "tracking_id": "301b6e19409ba6940bc6f74846bfdff5",
+        "version": "1.0.0-rc.21"
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "inventory": {
+    "boxes": {
+      "boxes": [],
+      "tracking_id": "7ecd5f3a0f0c3ae6168d9668055452da"
+    },
+    "volumes": {
+      "tracking_id": "38a234bfa04bc311fe9830968453beb6",
+      "volumes": []
+    },
+    "images": {
+      "tracking_id": "c015f76eb67ff3874dc2cdb9b04bdd4d"
+    },
+    "artifacts": {
+      "max_artifact_bytes": 2147483648,
+      "max_ranges": 8192,
+      "max_read_chunk_bytes": 131072,
+      "max_upload_chunk_bytes": 1048576,
+      "tracking_id": "e6fd5987873184214d12b18883826c34"
+    },
+    "forwards": {
+      "forwards": [],
+      "tracking_id": "4a6b1ed4c33bd4d2b11097dbd8f8ee7d"
+    },
+    "host": {
+      "address_capacity": {
+        "blocked_ipv4": 14,
+        "durable_held_ipv4": 14,
+        "ipv4_prefix": "10.49.186.1/21",
+        "level": "AVAILABLE",
+        "native_only_blocked_ipv4": 0,
+        "nominal_ipv4": 2045,
+        "remaining_ipv4_upper_bound": 2031
+      },
+      "address_capacity_status": "OBSERVED",
+      "address_retirement_policy": "SCOPED_RETAIN_IDENTITIES",
+      "attention": {
+        "approval_capability": "TRUSTED_CLIENT_APPROVAL_UNAVAILABLE",
+        "as_of_ns": 1796271131850595000,
+        "attention_complete": false,
+        "coverage": "BOUNDED_BLOCKER_SAMPLE",
+        "items": [],
+        "more": false,
+        "native_live_verified": false,
+        "next_action": {
+          "kind": "READ_ISSUES",
+          "tool": "box_activity_get",
+          "view": "issues"
+        },
+        "next_tool": "box_activity_get",
+        "next_view": "issues",
+        "scope": "user-1001",
+        "source": "SQLITE_SNAPSHOT"
+      },
+      "binary_sha256": "b4e25d3f3ace60a35e26b9731bf69afa81ca9e30b766b70cc030df743044ca20",
+      "commit": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "go_version": "go1.26.10",
+      "mcp_ready": true,
+      "native": {
+        "default_image_local_ready": false,
+        "default_nic_configured": true,
+        "default_profile_ready": true,
+        "external_forward_policy": "all",
+        "incus_version": "7.7",
+        "optional_extensions": {
+          "container_backup": true,
+          "image_compression_algorithm": true,
+          "instance_get_full": true,
+          "instances_state_os_info": true,
+          "snapshot_disk_usage": true,
+          "snapshot_expiry_creation": true,
+          "storage_volume_full": true,
+          "storage_volume_state": true,
+          "storage_volume_state_total": true
+        },
+        "project": "user-1001",
+        "project_permissions": {
+          "restricted.backups": "allow",
+          "restricted.containers.interception": "unset",
+          "restricted.containers.lowlevel": "unset",
+          "restricted.containers.nesting": "allow",
+          "restricted.containers.privilege": "unset",
+          "restricted.devices.disk": "managed",
+          "restricted.devices.gpu": "block",
+          "restricted.devices.nic": "unset",
+          "restricted.devices.proxy": "allow",
+          "restricted.snapshots": "allow"
+        },
+        "ready": true,
+        "required_extensions": {
+          "container_exec_recording": true,
+          "projects": true,
+          "projects_restrictions": true
+        },
+        "selected_storage_driver": "dir",
+        "selected_storage_pool_ready": true,
+        "selected_storage_quota_verified": false,
+        "selected_storage_separate_mount": false,
+        "selected_storage_space_checked": false,
+        "service_ready": true,
+        "warnings": [
+          "STORAGE_QUOTA_UNVERIFIED: no current host-root native qgroup enforcement witness; run the restricted read-only host quota attestation after an actual disposable Box reaches its quota.",
+          "DEFAULT_IMAGE_ON_DEMAND: Incus will obtain the recommended Ubuntu image on first Box Create unless a local default alias is configured."
+        ]
+      },
+      "next_action": {
+        "kind": "NONE"
+      },
+      "peer_mode": "SCOPED_V2",
+      "project_capacity": {
+        "level": "AVAILABLE",
+        "limit": 1024,
+        "owned": 0,
+        "pending_creates": 0,
+        "remaining": 1024
+      },
+      "readiness_class": "READY_OBSERVED",
+      "ready": true,
+      "schema_version": 8,
+      "scoped_identity_capacity": {
+        "level": "AVAILABLE",
+        "limit": 8192,
+        "owned": 0,
+        "pending_creates": 0,
+        "remaining_new_identities": 8178,
+        "retired": 14
+      },
+      "scoped_peer_capacity": {
+        "active_directions": 0,
+        "completed_ledger_events": 4,
+        "direction_level": "AVAILABLE",
+        "direction_limit": 32,
+        "grant_history_level": "AVAILABLE",
+        "history_limit": 8192,
+        "ledger_coverage": "SQLITE_ONLY_NOT_ROOT_PROOF",
+        "new_direction_available": true,
+        "new_grant_history_available": true,
+        "pending_or_unknown": 0,
+        "remaining_directions": 30,
+        "remaining_grant_events_upper_bound": 4094,
+        "reserved_revoke_events": 0,
+        "retained_directions": 2,
+        "revoked_directions": 2
+      },
+      "tracking_id": "e7bcdbd6a78bb1dd2e3f826cb38f5b49",
+      "version": "1.0.0-rc.21"
+    }
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "source": "GitHub Actions decoded job logs; selected exact timestamped outcome lines only",
+  "lanes": [
+    {
+      "id": "create-wal-before",
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "run_id": 47006086030,
+      "job_id": 143911477223,
+      "checks": [
+        {
+          "marker": "P1B_SCOPED_WAL_EXACT_CONTROLLER_CUT=PASS create-before",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:51:59.1803760Z",
+              "line": "P1B_SCOPED_WAL_EXACT_CONTROLLER_CUT=PASS create-before 804b5f944f6c1638bf77713026f36262 11880"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_WAL_SQLITE_NATIVE_CROSSCHECK=PASS create-before SUCCEEDED",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:52:03.5366233Z",
+              "line": "P1B_SCOPED_WAL_SQLITE_NATIVE_CROSSCHECK=PASS create-before SUCCEEDED 804b5f944f6c1638bf77713026f36262 f2098dde-aadc-4256-8aa2-4ef15f828c1d e0e3f68b-23c7-401a-a485-7069bae205fb"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_INSTALLED_WAL_CUT=PASS create-before",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:52:04.4718751Z",
+              "line": "P1B_SCOPED_INSTALLED_WAL_CUT=PASS create-before"
+            }
+          ]
+        }
+      ],
+      "verdict": "VERIFIED_HISTORICAL_MARKERS"
+    },
+    {
+      "id": "create-wal-after",
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "run_id": 47006086030,
+      "job_id": 143911476811,
+      "checks": [
+        {
+          "marker": "P1B_SCOPED_WAL_EXACT_CONTROLLER_CUT=PASS create-after",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:21.1233526Z",
+              "line": "P1B_SCOPED_WAL_EXACT_CONTROLLER_CUT=PASS create-after 767d301214cd4e599b9e390f53bce69e 11550"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_WAL_SQLITE_NATIVE_CROSSCHECK=PASS create-after SUCCEEDED",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:26.1469330Z",
+              "line": "P1B_SCOPED_WAL_SQLITE_NATIVE_CROSSCHECK=PASS create-after SUCCEEDED 767d301214cd4e599b9e390f53bce69e 06a87667-0ec6-4b41-83c3-11495b5db402 cf4fb845-d9c4-4796-9279-44297ef44a97"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_INSTALLED_WAL_CUT=PASS create-after",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:27.2900971Z",
+              "line": "P1B_SCOPED_INSTALLED_WAL_CUT=PASS create-after"
+            }
+          ]
+        }
+      ],
+      "verdict": "VERIFIED_HISTORICAL_MARKERS"
+    },
+    {
+      "id": "delete-wal-before",
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "run_id": 47006086030,
+      "job_id": 143911477115,
+      "checks": [
+        {
+          "marker": "P1B_SCOPED_WAL_EXACT_CONTROLLER_CUT=PASS delete-before",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:50:25.9155704Z",
+              "line": "P1B_SCOPED_WAL_EXACT_CONTROLLER_CUT=PASS delete-before 84dd51281908a434f5b00e5a6afd44fb 12135"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_WAL_SQLITE_NATIVE_CROSSCHECK=PASS delete-before SUCCEEDED",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:50:30.1144914Z",
+              "line": "P1B_SCOPED_WAL_SQLITE_NATIVE_CROSSCHECK=PASS delete-before SUCCEEDED 84dd51281908a434f5b00e5a6afd44fb 7c30ad72-1369-4696-94cd-eff48bfd5087 334f0e1b-c2ae-465b-8dfe-dac73c3376a3"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_INSTALLED_WAL_CUT=PASS delete-before",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:50:30.7587484Z",
+              "line": "P1B_SCOPED_INSTALLED_WAL_CUT=PASS delete-before"
+            }
+          ]
+        }
+      ],
+      "verdict": "VERIFIED_HISTORICAL_MARKERS"
+    },
+    {
+      "id": "delete-wal-after",
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "run_id": 47006086030,
+      "job_id": 143911476826,
+      "checks": [
+        {
+          "marker": "P1B_SCOPED_WAL_EXACT_CONTROLLER_CUT=PASS delete-after",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:09.0852516Z",
+              "line": "P1B_SCOPED_WAL_EXACT_CONTROLLER_CUT=PASS delete-after 1e7cf280f9ed289b64d1f93cb210fd0f 12044"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_WAL_SQLITE_NATIVE_CROSSCHECK=PASS delete-after SUCCEEDED",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:13.3262694Z",
+              "line": "P1B_SCOPED_WAL_SQLITE_NATIVE_CROSSCHECK=PASS delete-after SUCCEEDED 1e7cf280f9ed289b64d1f93cb210fd0f 8708511d-04d1-4781-8b24-75a4c1dd9f6e e0c9db23-956e-4d2b-ba9b-40bad350f4dc"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_INSTALLED_WAL_CUT=PASS delete-after",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:14.0522251Z",
+              "line": "P1B_SCOPED_INSTALLED_WAL_CUT=PASS delete-after"
+            }
+          ]
+        }
+      ],
+      "verdict": "VERIFIED_HISTORICAL_MARKERS"
+    },
+    {
+      "id": "exec-wal-before",
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "run_id": 47006086030,
+      "job_id": 143911477001,
+      "checks": [
+        {
+          "marker": "P1B_SCOPED_WAL_EXACT_CONTROLLER_CUT=PASS exec-before",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:22.3284676Z",
+              "line": "P1B_SCOPED_WAL_EXACT_CONTROLLER_CUT=PASS exec-before ac1f35b1e855e78f40c444a1f66f61cc 12529"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_WAL_SQLITE_NATIVE_CROSSCHECK=PASS exec-before SUCCEEDED",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:32.8304692Z",
+              "line": "P1B_SCOPED_WAL_SQLITE_NATIVE_CROSSCHECK=PASS exec-before SUCCEEDED ac1f35b1e855e78f40c444a1f66f61cc 32c327f9-a245-4e8b-a33d-6703f2f9a33c bc1ef946-cdf0-424e-a459-a681b5d2da92"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_INSTALLED_WAL_CUT=PASS exec-before",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:39.6796727Z",
+              "line": "P1B_SCOPED_INSTALLED_WAL_CUT=PASS exec-before"
+            }
+          ]
+        }
+      ],
+      "verdict": "VERIFIED_HISTORICAL_MARKERS"
+    },
+    {
+      "id": "exec-wal-after",
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "run_id": 47006086030,
+      "job_id": 143911476778,
+      "checks": [
+        {
+          "marker": "P1B_SCOPED_WAL_EXACT_CONTROLLER_CUT=PASS exec-after",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:52:57.2205929Z",
+              "line": "P1B_SCOPED_WAL_EXACT_CONTROLLER_CUT=PASS exec-after 49e3ea3cdabe24add15cf935b4522156 11972"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_WAL_SQLITE_NATIVE_CROSSCHECK=PASS exec-after SUCCEEDED",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:53:07.4072434Z",
+              "line": "P1B_SCOPED_WAL_SQLITE_NATIVE_CROSSCHECK=PASS exec-after SUCCEEDED 49e3ea3cdabe24add15cf935b4522156 208285dc-bb36-4fd1-9db6-a54ec8b4ff8c 7f7c6067-66bc-4a7e-8767-8d694b44a6f1"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_INSTALLED_WAL_CUT=PASS exec-after",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:53:14.1030055Z",
+              "line": "P1B_SCOPED_INSTALLED_WAL_CUT=PASS exec-after"
+            }
+          ]
+        }
+      ],
+      "verdict": "VERIFIED_HISTORICAL_MARKERS"
+    }
+  ]
+}

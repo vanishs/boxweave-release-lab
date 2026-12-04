@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "scenarios": [
+    {
+      "id": "project-review-clean",
+      "path": "scenarios/project-review-clean.json",
+      "tags": [
+        "native",
+        "recovery",
+        "readonly",
+        "p5"
+      ]
+    }
+  ]
+}

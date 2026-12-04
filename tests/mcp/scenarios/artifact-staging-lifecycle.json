@@ -1,0 +1,386 @@
+{
+  "schema_version": 1,
+  "id": "artifact-staging-lifecycle",
+  "inputs": [],
+  "tags": [
+    "native",
+    "artifact",
+    "p7"
+  ],
+  "steps": [
+    {
+      "id": "stage-begin",
+      "tool": "artifact_apply",
+      "args": {
+        "action": "begin",
+        "kind": "image",
+        "size": 3,
+        "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "idempotency_key": "${run_id}-stage-begin",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "capture": {
+        "artifact": "/operation/artifact_id"
+      },
+      "coverage": [
+        "p7-stage-begin"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 60
+      }
+    },
+    {
+      "id": "stage-open",
+      "tool": "artifact_read",
+      "args": {
+        "mode": "detail",
+        "artifact_id": "${artifact}"
+      },
+      "assert": [
+        {
+          "path": "/artifacts/0/artifact_id",
+          "equals": "${artifact}"
+        },
+        {
+          "path": "/artifacts/0/state",
+          "equals": "OPEN"
+        },
+        {
+          "path": "/artifacts/0/verified_bytes",
+          "equals": 0
+        },
+        {
+          "path": "/artifacts/0/size",
+          "equals": 3
+        }
+      ],
+      "coverage": [
+        "p7-stage-open"
+      ]
+    },
+    {
+      "id": "stage-chunk",
+      "tool": "artifact_apply",
+      "args": {
+        "action": "chunk",
+        "artifact_id": "${artifact}",
+        "offset": 0,
+        "size": 3,
+        "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "content_base64": "YWJj",
+        "idempotency_key": "${run_id}-stage-chunk",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/operation/resources/0/id",
+          "equals": "${artifact}"
+        }
+      ],
+      "coverage": [
+        "p7-stage-chunk"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 60
+      },
+      "capture": {
+        "chunk_original": "/operation/operation_id"
+      }
+    },
+    {
+      "id": "stage-prefix",
+      "tool": "artifact_read",
+      "args": {
+        "mode": "detail",
+        "artifact_id": "${artifact}"
+      },
+      "assert": [
+        {
+          "path": "/artifacts/0/artifact_id",
+          "equals": "${artifact}"
+        },
+        {
+          "path": "/artifacts/0/state",
+          "equals": "OPEN"
+        },
+        {
+          "path": "/artifacts/0/verified_bytes",
+          "equals": 3
+        },
+        {
+          "path": "/artifacts/0/verified_ranges",
+          "equals": 1
+        }
+      ],
+      "coverage": [
+        "p7-stage-prefix"
+      ]
+    },
+    {
+      "id": "stage-commit",
+      "tool": "artifact_apply",
+      "args": {
+        "action": "commit",
+        "artifact_id": "${artifact}",
+        "idempotency_key": "${run_id}-stage-commit",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/operation/resources/0/id",
+          "equals": "${artifact}"
+        }
+      ],
+      "coverage": [
+        "p7-stage-commit"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 60
+      }
+    },
+    {
+      "id": "stage-bytes",
+      "tool": "artifact_read",
+      "args": {
+        "mode": "read",
+        "artifact_id": "${artifact}",
+        "offset": 0,
+        "length": 3
+      },
+      "assert": [
+        {
+          "path": "/range/artifact_id",
+          "equals": "${artifact}"
+        },
+        {
+          "path": "/range/content_base64",
+          "equals": "YWJj"
+        },
+        {
+          "path": "/range/sha256",
+          "equals": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        },
+        {
+          "path": "/range/next_offset",
+          "equals": 3
+        },
+        {
+          "path": "/range/eof",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "p7-stage-bytes"
+      ]
+    },
+    {
+      "id": "stage-operation-batch",
+      "tool": "operation_get",
+      "args": {
+        "operation_ids": [
+          "${artifact}",
+          "${chunk_original}",
+          "00000000000000000000000000000000"
+        ]
+      },
+      "assert": [
+        {
+          "path": "/items/0/operation_id",
+          "equals": "${artifact}"
+        },
+        {
+          "path": "/items/0/status",
+          "equals": "FOUND"
+        },
+        {
+          "path": "/items/0/result/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/items/1/operation_id",
+          "equals": "${chunk_original}"
+        },
+        {
+          "path": "/items/1/status",
+          "equals": "FOUND"
+        },
+        {
+          "path": "/items/1/result/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/items/2/operation_id",
+          "equals": "00000000000000000000000000000000"
+        },
+        {
+          "path": "/items/2/status",
+          "equals": "NOT_FOUND_OR_NOT_AUTHORIZED"
+        },
+        {
+          "path": "/items/2/result",
+          "exists": false
+        }
+      ],
+      "coverage": [
+        "p7-stage-operation-batch"
+      ]
+    },
+    {
+      "id": "stage-operation-evidence",
+      "tool": "box_activity_get",
+      "args": {
+        "view": "evidence",
+        "operation_id": "${artifact}"
+      },
+      "assert": [
+        {
+          "path": "/activity/evidence/original/operation_id",
+          "equals": "${artifact}"
+        },
+        {
+          "path": "/activity/evidence/original/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/activity/source",
+          "equals": "SQLITE_SNAPSHOT"
+        },
+        {
+          "path": "/activity/coverage_details/native_live_verified",
+          "equals": false
+        },
+        {
+          "path": "/activity/coverage_details/authorized_project_only",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "p7-stage-operation-evidence"
+      ]
+    },
+    {
+      "id": "stage-delete",
+      "tool": "artifact_apply",
+      "args": {
+        "action": "delete",
+        "artifact_id": "${artifact}",
+        "idempotency_key": "${run_id}-stage-delete",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/operation/resources/0/id",
+          "equals": "${artifact}"
+        }
+      ],
+      "coverage": [
+        "p7-stage-delete"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 60
+      }
+    },
+    {
+      "id": "abort-begin",
+      "tool": "artifact_apply",
+      "args": {
+        "action": "begin",
+        "kind": "image",
+        "size": 3,
+        "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "idempotency_key": "${run_id}-abort-begin",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "capture": {
+        "aborted": "/operation/artifact_id"
+      },
+      "coverage": [
+        "p7-abort-begin"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 60
+      }
+    },
+    {
+      "id": "abort-open",
+      "tool": "artifact_read",
+      "args": {
+        "mode": "detail",
+        "artifact_id": "${aborted}"
+      },
+      "assert": [
+        {
+          "path": "/artifacts/0/artifact_id",
+          "equals": "${aborted}"
+        },
+        {
+          "path": "/artifacts/0/state",
+          "equals": "OPEN"
+        },
+        {
+          "path": "/artifacts/0/verified_bytes",
+          "equals": 0
+        }
+      ],
+      "coverage": [
+        "p7-abort-open"
+      ]
+    },
+    {
+      "id": "stage-abort",
+      "tool": "artifact_apply",
+      "args": {
+        "action": "abort",
+        "artifact_id": "${aborted}",
+        "idempotency_key": "${run_id}-stage-abort",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/operation/resources/0/id",
+          "equals": "${aborted}"
+        }
+      ],
+      "coverage": [
+        "p7-stage-abort"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 60
+      }
+    }
+  ]
+}

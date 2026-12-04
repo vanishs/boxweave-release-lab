@@ -1,0 +1,421 @@
+{
+  "schema_version": 1,
+  "scope": "P7_INSTALLED_FULL_AND_SCOPED_PROMOTION_NATIVE_EVIDENCE",
+  "source": "d1349786a482569e2e85c4bbb87c1061a66839c2",
+  "full": {
+    "run_id": 47051481435,
+    "job_id": 144064226986,
+    "artifact_id": 15693168163,
+    "artifact_sha256": "5818ab950f7d447917bc569baf94fb182076ad5f75d6aed0cb3e86526d28aee5",
+    "verdict": "PASS",
+    "exit": 0,
+    "source_commit": "d1349786a482569e2e85c4bbb87c1061a66839c2",
+    "candidate": {
+      "version": "1.0.0-dev.n2-a",
+      "schema_version": 8,
+      "binary_sha256": "a3271d92b826e0405a12967d233a725020420a1479107d153670a30741902678",
+      "project": "user-1002"
+    },
+    "credential": "SUPPLIED_NOT_REVOKED",
+    "original_ci_workflows": {
+      "passed": 6,
+      "total": 6
+    },
+    "original_n2_jobs": {
+      "passed": 32,
+      "total": 32
+    },
+    "fixtures": [
+      "4f5db493-e882-4934-8476-13a4f9261f2d",
+      "36eef5ec-b595-4e90-8cf4-f54404771d5f"
+    ],
+    "elapsed_seconds": 335.888,
+    "stages": [
+      {
+        "id": "setup",
+        "steps": 6,
+        "assertions": 8,
+        "seconds": 18.102,
+        "calls": 19,
+        "verdict": "PASS"
+      },
+      {
+        "id": "cases",
+        "steps": 273,
+        "assertions": 579,
+        "seconds": 307.14,
+        "calls": 519,
+        "verdict": "PASS"
+      },
+      {
+        "id": "teardown",
+        "steps": 6,
+        "assertions": 6,
+        "seconds": 10.036,
+        "calls": 13,
+        "verdict": "PASS"
+      }
+    ],
+    "cases": [
+      {
+        "id": "archive-baseline",
+        "steps": 45,
+        "assertions": 65,
+        "calls": 119,
+        "seconds": 128.161,
+        "verdict": "PASS",
+        "remaining_created_artifacts": []
+      },
+      {
+        "id": "artifact-staging-lifecycle",
+        "steps": 12,
+        "assertions": 40,
+        "calls": 19,
+        "seconds": 0.823,
+        "verdict": "PASS",
+        "remaining_created_artifacts": []
+      },
+      {
+        "id": "exec-idempotency",
+        "steps": 5,
+        "assertions": 20,
+        "calls": 7,
+        "seconds": 0.792,
+        "verdict": "PASS",
+        "remaining_created_artifacts": []
+      },
+      {
+        "id": "filesystem-artifact-roundtrip",
+        "steps": 8,
+        "assertions": 12,
+        "calls": 14,
+        "seconds": 2.714,
+        "verdict": "PASS",
+        "remaining_created_artifacts": []
+      },
+      {
+        "id": "filesystem-browse",
+        "steps": 10,
+        "assertions": 22,
+        "calls": 13,
+        "seconds": 3.526,
+        "verdict": "PASS",
+        "remaining_created_artifacts": []
+      },
+      {
+        "id": "filesystem-cross-box-copy",
+        "steps": 7,
+        "assertions": 16,
+        "calls": 11,
+        "seconds": 2.636,
+        "verdict": "PASS",
+        "remaining_created_artifacts": []
+      },
+      {
+        "id": "filesystem-deep",
+        "steps": 10,
+        "assertions": 23,
+        "calls": 12,
+        "seconds": 3.575,
+        "verdict": "PASS",
+        "remaining_created_artifacts": []
+      },
+      {
+        "id": "filesystem-staged-transfer",
+        "steps": 16,
+        "assertions": 36,
+        "calls": 26,
+        "seconds": 3.082,
+        "verdict": "PASS",
+        "remaining_created_artifacts": []
+      },
+      {
+        "id": "fixture-observations",
+        "steps": 8,
+        "assertions": 26,
+        "calls": 11,
+        "seconds": 1.296,
+        "verdict": "PASS",
+        "remaining_created_artifacts": []
+      },
+      {
+        "id": "image-portable-boot",
+        "steps": 22,
+        "assertions": 51,
+        "calls": 64,
+        "seconds": 76.46,
+        "verdict": "PASS",
+        "remaining_created_artifacts": []
+      },
+      {
+        "id": "inventory-readonly",
+        "steps": 10,
+        "assertions": 28,
+        "calls": 11,
+        "seconds": 0.789,
+        "verdict": "PASS",
+        "remaining_created_artifacts": []
+      },
+      {
+        "id": "lifecycle-observation",
+        "steps": 23,
+        "assertions": 53,
+        "calls": 37,
+        "seconds": 18.947,
+        "verdict": "PASS",
+        "remaining_created_artifacts": []
+      },
+      {
+        "id": "operation-restart-streams",
+        "steps": 10,
+        "assertions": 27,
+        "calls": 17,
+        "seconds": 6.544,
+        "verdict": "PASS",
+        "remaining_created_artifacts": []
+      },
+      {
+        "id": "peer-forward-baseline",
+        "steps": 15,
+        "assertions": 29,
+        "calls": 28,
+        "seconds": 15.123,
+        "verdict": "PASS",
+        "remaining_created_artifacts": []
+      },
+      {
+        "id": "peer-ipv6-packet",
+        "steps": 10,
+        "assertions": 18,
+        "calls": 20,
+        "seconds": 12.218,
+        "verdict": "PASS",
+        "remaining_created_artifacts": []
+      },
+      {
+        "id": "project-review-clean",
+        "steps": 4,
+        "assertions": 21,
+        "calls": 5,
+        "seconds": 0.974,
+        "verdict": "PASS",
+        "remaining_created_artifacts": []
+      },
+      {
+        "id": "snapshot-expiry",
+        "steps": 8,
+        "assertions": 14,
+        "calls": 16,
+        "seconds": 8.989,
+        "verdict": "PASS",
+        "remaining_created_artifacts": []
+      },
+      {
+        "id": "volume-baseline",
+        "steps": 15,
+        "assertions": 25,
+        "calls": 27,
+        "seconds": 5.626,
+        "verdict": "PASS",
+        "remaining_created_artifacts": []
+      },
+      {
+        "id": "volume-deep",
+        "steps": 35,
+        "assertions": 53,
+        "calls": 62,
+        "seconds": 14.389,
+        "verdict": "PASS",
+        "remaining_created_artifacts": []
+      }
+    ],
+    "coverage": {
+      "tools": [
+        37,
+        37
+      ],
+      "selectors_exercised": [
+        107,
+        117
+      ],
+      "selectors_expected_outcome": [
+        106,
+        117
+      ],
+      "boundaries": [
+        35,
+        47
+      ],
+      "labels": [
+        271,
+        271
+      ],
+      "typed_errors": [
+        2,
+        2
+      ],
+      "unmapped": [],
+      "candidate_identity_count": 1
+    },
+    "registry_sha256": "26156fec8ca0357365e638af87f0bb760adf668262be560151b307b259454606"
+  },
+  "promotion": {
+    "installed_source": "32bb92b5460313d53e1288cf03b59c53355af745",
+    "connector": "L1 test2",
+    "controller_box": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+    "project": "user-1001",
+    "catalog_alias": "pr215-p79-promote-1202",
+    "source_fingerprint": "45d8c4aa7269db7deaf1cdd9e177d6519420459071aa93bf0cb0915eecd53e1e",
+    "owned_fingerprint": "86362d82c1760d3a14831f898475dd2ac53c779ad8b6490847d255b3a5c34281",
+    "image_id": "b0ca84ec43f47ea3fc72ca433d9e6449",
+    "boot_box_id": "06a4ca04-0bb5-4bd1-a343-bccb077f8f4b",
+    "outer_operations": [
+      {
+        "action": "cache_observe",
+        "id": "56200fc4a61365dac4ad7cfe77629e19",
+        "state": "SUCCEEDED",
+        "guest_exit_code": 0
+      },
+      {
+        "action": "alias_create",
+        "id": "5174d7ccd98ffb1f8f5cc97e1407fecf",
+        "state": "SUCCEEDED",
+        "guest_exit_code": 0
+      },
+      {
+        "action": "alias_delete_and_source_preserved",
+        "id": "15265e82f7b70fe9db32dc5a760ea063",
+        "state": "SUCCEEDED",
+        "guest_exit_code": 0
+      }
+    ],
+    "inner_operations": [
+      {
+        "action": "promote",
+        "id": "b0ca84ec43f47ea3fc72ca433d9e6449",
+        "state": "SUCCEEDED"
+      },
+      {
+        "action": "create",
+        "id": "693491267ad77d57c4e5bba4b8bb689e",
+        "state": "SUCCEEDED"
+      },
+      {
+        "action": "ready",
+        "id": "ce1bd669803745f4067176ea8e7a0f91",
+        "state": "SUCCEEDED"
+      },
+      {
+        "action": "stop",
+        "id": "23a34cdbaee7932f5d2e2e5c038c7753",
+        "state": "SUCCEEDED"
+      },
+      {
+        "action": "delete",
+        "id": "003b8263564439ce3cb192b981001455",
+        "state": "SUCCEEDED"
+      },
+      {
+        "action": "image_delete",
+        "id": "a4e3cb260978dc1fd1b7b9da05aa77ee",
+        "state": "SUCCEEDED"
+      }
+    ],
+    "tracking": {
+      "catalog": "59df90c8d42903fb8304333e75b94c8f",
+      "image_detail": "c6481e240b162fb0895f53fa31433690",
+      "native_box_detail": "f665787fbef0de8ec51cf5c1cfadff51",
+      "owned_absent": "4179a5edfa7cebdcab73be4236beb242",
+      "source_before_alias_cleanup": "ac2b0a8739aff7fe3b2b32ed38244086",
+      "catalog_absent": "772404931d204a85abaf459cd3051db6"
+    },
+    "ready_guest_exit_code": 0,
+    "native_base_image_verified": true,
+    "owned_after": 0,
+    "pending_after": 0,
+    "original_cache_preserved": true
+  },
+  "extra_selector_witnesses": [
+    {
+      "selectors": [
+        "box_file_apply:delete",
+        "box_file_apply:replace",
+        "operation_cancel:default"
+      ],
+      "source": "d1349786a482569e2e85c4bbb87c1061a66839c2",
+      "job": 144064226672,
+      "markers": [
+        "S3_INSTALLED_PEER_FILE_CREATE_AND_UNSUPPORTED_CAS_DENIAL=PASS",
+        "P1B_SCOPED_FILE_FIXED_LEDGER_AND_NATIVE_ABSENCE=PASS",
+        "S2_NATIVE_QUEUED_UNDISPATCHED_CANCEL_NO_NATIVE_EFFECT=PASS"
+      ]
+    },
+    {
+      "selectors": [
+        "operation_recover:reconcile",
+        "port_forward_create:udp"
+      ],
+      "source": "d1349786a482569e2e85c4bbb87c1061a66839c2",
+      "job": 144064226827,
+      "markers": [
+        "P1B_SCOPED_COMPLETED_PIN_REPAIR_NO_NATIVE_REPLAY=PASS",
+        "P1B_SCOPED_FINAL_COMMIT_NATIVE_RECOVERY=PASS",
+        "PR178_N4_UDP_FORWARD_CONTINUITY=PASS 314"
+      ]
+    },
+    {
+      "selectors": [
+        "operation_recover:project_repair_apply",
+        "operation_recover:discard_create_plan",
+        "operation_recover:discard_create_apply"
+      ],
+      "source": "d1349786a482569e2e85c4bbb87c1061a66839c2",
+      "job": 144064227006,
+      "markers": [
+        "PR211_MCP_PROJECT_REPAIR_APPLY=PASS",
+        "PR211_MCP_DISCARD_REVIEW_MCP-PRESENT=PASS",
+        "PR211_MCP_DISCARD_APPLY_MCP-PRESENT=PASS",
+        "PR211_MCP_DISCARD_REVIEW_MCP-ABSENT=PASS",
+        "PR211_MCP_DISCARD_APPLY_MCP-ABSENT=PASS"
+      ]
+    },
+    {
+      "selectors": [
+        "image_apply:promote"
+      ],
+      "source": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "original": "b0ca84ec43f47ea3fc72ca433d9e6449"
+    }
+  ],
+  "cross_scope_expected_outcome": {
+    "witnessed": 115,
+    "registered": 117,
+    "not_witnessed_fresh": [
+      "operation_recover:gc_release_plan",
+      "operation_recover:gc_release_apply"
+    ],
+    "not_single_run": true
+  },
+  "gc_new_test": {
+    "implementation_commit": "198460d6841e6272f98f72dd6b1c9f5a1f5f32a5",
+    "dev_box": "08e95578-f550-4f7a-be7e-4d0041eb720b",
+    "exec": "2d62f02e004625bb5adbb2cc25f6d3f8",
+    "guest_exit_code": 0,
+    "build_base": "f0f9bc91a7c97ceb25180fe009653877bfa7170a",
+    "two_probes_compiled": true,
+    "sh_syntax": true,
+    "gofmt": true,
+    "original_witness_tests": [
+      15,
+      15
+    ],
+    "installed": "PENDING"
+  },
+  "limits": [
+    "HOSTED_FULL_USED_SUPPLIED_CREDENTIAL",
+    "AUTOMATIC_LOCAL_LEASE_LIVE_NOT_RUN",
+    "GC_NEW_NATIVE_WITNESS_PENDING",
+    "FORMAL_STABLE_TARGET_AND_OWNER_DISPOSITIONS_OPEN",
+    "NO_RELEASE_OR_MERGE"
+  ]
+}

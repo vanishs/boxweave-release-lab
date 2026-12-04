@@ -1,0 +1,224 @@
+{
+  "run_id": "pr215-p4-volume-1202",
+  "environment": "L1 test2",
+  "records": [
+    {
+      "step": "volume-attach-for-change",
+      "tool": "volume_apply",
+      "args": {
+        "action": "attach",
+        "volume_id": "37a6fb6870df6ac7d05756da46782711",
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "path": "/mnt/pr215-p4-volume-1202",
+        "readonly": false,
+        "idempotency_key": "pr215-p4-volume-1202-volume-attach-for-change",
+        "work_ref": "pr215-p4-volume-1202"
+      },
+      "operation_id": "c9da82f9cd1ad549d069d5502057fd03",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-change-data",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "argv": [
+          "sh",
+          "-c",
+          "mountpoint -q \"$1\" && printf 'changed\\n' > \"$1/marker\" && rm \"$1/keep\" && printf 'new\\n' > \"$1/extra\"",
+          "sh",
+          "/mnt/pr215-p4-volume-1202"
+        ],
+        "idempotency_key": "pr215-p4-volume-1202-volume-change-data",
+        "work_ref": "pr215-p4-volume-1202"
+      },
+      "operation_id": "7ee101b02750c62f7767d645aca2cb47",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "expected": 0,
+          "actual": 0
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-read-changed",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "path": "/mnt/pr215-p4-volume-1202/marker",
+        "mode": "text"
+      },
+      "checks": [
+        {
+          "path": "/text",
+          "expected": "changed\n",
+          "actual": "changed\n"
+        },
+        {
+          "path": "/whole_file",
+          "expected": true,
+          "actual": true
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-check-changed-set",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "argv": [
+          "sh",
+          "-c",
+          "mountpoint -q \"$1\" && test ! -e \"$1/keep\" && test \"$(cat \"$1/extra\")\" = new",
+          "sh",
+          "/mnt/pr215-p4-volume-1202"
+        ],
+        "idempotency_key": "pr215-p4-volume-1202-volume-check-changed-set",
+        "work_ref": "pr215-p4-volume-1202"
+      },
+      "operation_id": "09fe60fce2bc68f7b101210887ffb805",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "expected": 0,
+          "actual": 0
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-detach-changed",
+      "tool": "volume_apply",
+      "args": {
+        "action": "detach",
+        "volume_id": "37a6fb6870df6ac7d05756da46782711",
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "idempotency_key": "pr215-p4-volume-1202-volume-detach-changed",
+        "work_ref": "pr215-p4-volume-1202"
+      },
+      "operation_id": "35cafb1f2304648ace09592e47eddced",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-snapshot-restore",
+      "tool": "volume_apply",
+      "args": {
+        "action": "snapshot_restore",
+        "volume_id": "37a6fb6870df6ac7d05756da46782711",
+        "snapshot_id": "cfb91c3bf608ea2e0b659c2feb8d2770",
+        "idempotency_key": "pr215-p4-volume-1202-volume-snapshot-restore",
+        "work_ref": "pr215-p4-volume-1202"
+      },
+      "operation_id": "7290383c76b9a6ce5e01bcc0752da664",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-attach-restored-ro",
+      "tool": "volume_apply",
+      "args": {
+        "action": "attach",
+        "volume_id": "37a6fb6870df6ac7d05756da46782711",
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "path": "/mnt/pr215-p4-volume-1202",
+        "readonly": true,
+        "idempotency_key": "pr215-p4-volume-1202-volume-attach-restored-ro",
+        "work_ref": "pr215-p4-volume-1202"
+      },
+      "operation_id": "6544d909cc2f48613068f2b15bc88757",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-read-restored",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "path": "/mnt/pr215-p4-volume-1202/marker",
+        "mode": "text"
+      },
+      "checks": [
+        {
+          "path": "/text",
+          "expected": "original\n",
+          "actual": "original\n"
+        },
+        {
+          "path": "/whole_file",
+          "expected": true,
+          "actual": true
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-verify-restored-set-ro",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "argv": [
+          "sh",
+          "-c",
+          "mountpoint -q \"$1\" && test \"$(cat \"$1/keep\")\" = keep && test ! -e \"$1/extra\" && ! touch \"$1/forbidden\"",
+          "sh",
+          "/mnt/pr215-p4-volume-1202"
+        ],
+        "idempotency_key": "pr215-p4-volume-1202-volume-verify-restored-set-ro",
+        "work_ref": "pr215-p4-volume-1202"
+      },
+      "operation_id": "37f1c802417d1f652738cbd0e8a63d7a",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "expected": 0,
+          "actual": 0
+        }
+      ],
+      "verdict": "PASS"
+    }
+  ]
+}
