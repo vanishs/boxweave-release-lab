@@ -13,13 +13,13 @@ import release_candidate as candidate
 import release_intent as intents
 import release_notes
 import release_version_plan as policy
-from release_repository import PRODUCTION, require_plan
+from release_repository import PRODUCTION, Repository, require_plan
 
 STAGES=("TAG_PENDING","DRAFT_PENDING","UPLOAD_PENDING","VISIBILITY_PENDING","PUBLISHED")
 
 
-def checked_report(row, report):
-    require_plan(row["plan"],PRODUCTION)
+def checked_report(row, report, *, repository=PRODUCTION):
+    require_plan(row["plan"],repository)
     claim=row.get("candidate_build")
     policy.require(claim is not None and report.get("claim")==claim,"wrong accepted candidate")
     rebuilt=acceptance.report(claim,report["candidate"],report["native"],report["quality"])
@@ -31,8 +31,8 @@ def checked_report(row, report):
     return report["candidate"]
 
 
-def capsule(row, report, pull_requests, approval, latest):
-    seal=checked_report(row,report)
+def capsule(row, report, pull_requests, approval, latest, *, repository=PRODUCTION):
+    seal=checked_report(row,report,repository=repository)
     # Approval is supplied only by a separately trusted authorization adapter,
     # not by a dispatch input or the candidate report. It binds all extra gates.
     policy.require(approval.get("intent_id")==row["intent_id"]
@@ -45,9 +45,16 @@ def capsule(row, report, pull_requests, approval, latest):
                    "separate publication approval required")
     tag=seal["assets"]["tag"]
     _,rc=policy.parse_tag(tag)
-    policy.require(type(latest) is int and latest>0 and latest==row["plan"]["stable_baseline"]["id"],
-                   "stable Latest differs from planned baseline; reconcile")
-    notes=release_notes.render(row,seal,pull_requests)
+    if repository.isolated:
+        from release_isolated_publication import validate_approval, notes_for
+        validate_approval(row,approval,repository)
+        policy.require(type(latest) is int and latest==0 and not rc,
+                       "isolated first stable release requires empty published inventory")
+        notes=notes_for(row,seal,repository)
+    else:
+        policy.require(type(latest) is int and latest>0 and latest==row["plan"]["stable_baseline"]["id"],
+                       "stable Latest differs from planned baseline; reconcile")
+        notes=release_notes.render(row,seal,pull_requests)
     return {"format":1,"intent_id":row["intent_id"],"source":seal["assets"]["source"],
             "tag":tag,"prerelease":bool(rc),"previous_latest_id":latest,
             "plan_sha256":row["plan_sha256"],"acceptance_sha256":policy.fingerprint(report),
@@ -59,8 +66,8 @@ def capsule(row, report, pull_requests, approval, latest):
             "approval_sha256":policy.fingerprint(approval),"approval":copy.deepcopy(approval)}
 
 
-def validate_capsule(row):
-    require_plan(row["plan"],PRODUCTION)
+def validate_capsule(row, *, repository=PRODUCTION):
+    require_plan(row["plan"],repository)
     value=row["publication"]
     policy.require(value.get("format")==1 and value["intent_id"]==row["intent_id"]
                    and value["source"]==row["merged_source"] and value["tag"]==row["plan"]["tag"]
@@ -68,6 +75,10 @@ def validate_capsule(row):
                    and candidate.sha(value["notes"].encode())==value["notes_sha256"]
                    and policy.fingerprint(value)==row["publication_sha256"]
                    and policy.fingerprint(value["approval"])==value["approval_sha256"],"publication intent changed")
+    if repository.isolated:
+        from release_isolated_publication import validate_approval
+        validate_approval(row,value["approval"],repository)
+        policy.require(value["previous_latest_id"]==0,"isolated baseline changed")
     _,rc=policy.parse_tag(value["tag"])
     policy.require(value["prerelease"] is bool(rc)
                    and set(value["files"])==set(candidate.candidate_files(value["tag"]))
@@ -89,7 +100,10 @@ def begin(store, api, row, report, pull_requests, approval, directory, root):
     policy.require(store.get(row["intent_id"])==row,"stale publication record")
     policy.require(row["state"]=="SOURCE_READY" and "publication" not in row,"publication already reserved")
     api.require_authorized(approval)
-    seal=checked_report(row,report)
+    repository=getattr(api,"repository",PRODUCTION)
+    if not isinstance(repository,Repository):
+        repository=PRODUCTION
+    seal=checked_report(row,report,repository=repository)
     # The trusted adapter must reacquire the original archive and provenance;
     # self-consistent JSON alone is not evidence of actual CI acceptance.
     api.verify_accepted_candidate(report,directory,root)
@@ -101,21 +115,26 @@ def begin(store, api, row, report, pull_requests, approval, directory, root):
     policy.require(api.protected_head()==a["source"],"protected v1 advanced")
     policy.require(api.find_release(a["tag"]) is None and api.read_tag(a["tag"]) is None,
                    "foreign pre-existing tag or release; do not adopt")
-    value=capsule(row,report,pull_requests,approval,api.latest_id())
+    value=capsule(row,report,pull_requests,approval,api.latest_id(),repository=repository)
     return intents.transition(store,row,"PUBLISHING",publication=value,
                               publication_sha256=policy.fingerprint(value),
                               publication_stage="TAG_PENDING")
 
 
-def inventory(release, value, *, draft, known_id=None):
-    policy.require(isinstance(release,dict) and candidate.positive(release.get("id"))
-                   and (known_id is None or release["id"]==known_id)
-                   and release.get("tag_name")==value["tag"]
-                   and release.get("target_commitish")==value["source"]
-                   and release.get("name")=="BoxWeave "+value["tag"]
-                   and release.get("draft") is draft
-                   and release.get("prerelease") is value["prerelease"]
-                   and release.get("body")==value["notes"],"foreign or changed release")
+def inventory(release, value, *, draft, tag_source, known_id=None):
+    # GitHub ignores target_commitish when the tag already exists. Source
+    # authority is the independently resolved, direct tag, never that field.
+    policy.require(tag_source==value["source"],"tag/source mismatch")
+    policy.require(isinstance(release,dict) and candidate.positive(release.get("id")),
+                   "missing release identity")
+    for name,expected in (("tag_name",value["tag"]),("name","BoxWeave "+value["tag"]),
+                          ("body",value["notes"])):
+        policy.require(release.get(name)==expected,"foreign or changed release: "+name)
+    policy.require(known_id is None or release["id"]==known_id,"foreign or changed release: id")
+    policy.require(release.get("draft") is draft,"foreign or changed release: draft")
+    policy.require(release.get("prerelease") is value["prerelease"],"foreign or changed release: prerelease")
+    if release.get("target_commitish")!=value["source"]:
+        print("RELEASE_TARGET_COMMITISH_INFORMATIONAL: exact direct tag independently verified")
     result={}
     ids=set()
     for asset in release["assets"]:
@@ -149,11 +168,11 @@ def readback(api, row, value, release):
     rid=row.get("release_id")
     policy.require(candidate.positive(rid) and release["id"]==rid,"unbound public release")
     policy.require(api.read_tag(value["tag"])==value["source"],"tag/source mismatch")
-    auth=inventory(release,value,draft=False,known_id=rid)
+    auth=inventory(release,value,draft=False,known_id=rid,tag_source=api.read_tag(value["tag"]))
     policy.require(set(auth)==set(value["files"]),"incomplete published inventory")
     verify_assets(api,auth,value)
     public=api.public_release(value["tag"])
-    pub=inventory(public,value,draft=False,known_id=rid)
+    pub=inventory(public,value,draft=False,known_id=rid,tag_source=api.public_tag(value["tag"]))
     policy.require(set(pub)==set(auth) and all(pub[k]["id"]==auth[k]["id"] for k in auth),
                    "independent public inventory differs")
     policy.require(api.public_tag(value["tag"])==value["source"],"public tag/source mismatch")
@@ -170,7 +189,7 @@ def readback(api, row, value, release):
 
 def reconcile(store, api, row):
     """Read-only remote reconciliation (journal receipt only); never publish."""
-    value=validate_capsule(row)
+    value=validate_capsule(row,repository=getattr(api,"repository",PRODUCTION) if isinstance(getattr(api,"repository",PRODUCTION),Repository) else PRODUCTION)
     policy.require(store.get(row["intent_id"])==row,"stale publication record")
     release=api.find_release(value["tag"])
     policy.require(release is not None and release.get("draft") is False,"public result not established")
@@ -189,7 +208,7 @@ def advance(store, api, row, directory, root, approval):
     The adapter must serialize writers and establish authoritative absence.
     Writes are never retried by the transport. Re-read after uncertain results.
     """
-    value=validate_capsule(row)
+    value=validate_capsule(row,repository=getattr(api,"repository",PRODUCTION) if isinstance(getattr(api,"repository",PRODUCTION),Repository) else PRODUCTION)
     policy.require(store.get(row["intent_id"])==row,"stale publication record")
     stage=row["publication_stage"]
     tag,source=value["tag"],value["source"]
@@ -218,24 +237,24 @@ def advance(store, api, row, directory, root, approval):
         if release is None:
             api.create_draft(tag,source,value["notes"],value["prerelease"])
             release=api.find_release(tag)
-        inv=inventory(release,value,draft=True)
+        inv=inventory(release,value,draft=True,tag_source=api.read_tag(tag))
         policy.require(not inv,"unexpected assets before upload intent")
         return intents.transition(store,row,"PUBLISHING",publication_stage="UPLOAD_PENDING",
                                   release_id=release["id"])
-    inv=inventory(release,value,draft=True,known_id=row["release_id"])
+    inv=inventory(release,value,draft=True,known_id=row["release_id"],tag_source=ref)
     starters=verify_assets(api,inv,value,allow_starter=stage=="UPLOAD_PENDING")
     if stage=="UPLOAD_PENDING":
         if starters:
             name=sorted(starters)[0]
             api.delete_starter(row["release_id"],inv[name]["id"])
-            observed=inventory(api.find_release(tag),value,draft=True,known_id=row["release_id"])
+            observed=inventory(api.find_release(tag),value,draft=True,known_id=row["release_id"],tag_source=api.read_tag(tag))
             policy.require(name not in observed,"starter deletion not verified")
             return row
         missing=sorted(set(value["files"])-set(inv))
         if missing:
             name=missing[0]
             api.upload(row["release_id"],directory/name)
-            observed=inventory(api.find_release(tag),value,draft=True,known_id=row["release_id"])
+            observed=inventory(api.find_release(tag),value,draft=True,known_id=row["release_id"],tag_source=api.read_tag(tag))
             policy.require(name in observed,"upload not verified")
             verify_assets(api,{name:observed[name]},value)
             return row

@@ -14,6 +14,7 @@ import release_build_claim as claims
 import release_candidate as candidate
 import release_version_plan as policy
 from release_plan import Github, load_json
+from release_repository import PRODUCTION, Repository
 from pr191_s2_ci_gate import UNMAPPED_N2
 from pr191_s2_witness_map import evaluate, load_map, requirements
 from pr191_n2_evidence_identity import evaluate as n2_identity
@@ -88,13 +89,23 @@ def validate_receipt(receipt,claim,seal,lane,run,attempt):
                        "missing original crosswalk assertions")
 
 
-def collect(api,claim,seal,run_id,attempt,dispatch_source,*,cached=None):
+def collect(api,claim,seal,run_id,attempt,dispatch_source,*,cached=None,repository=PRODUCTION,workflow=WORKFLOW,head_branch="v1",lanes=None):
+    selected=required_lanes() if lanes is None else sorted(lanes)
+    policy.require(bool(selected) and len(set(selected))==len(selected) and set(selected)<=set(required_lanes()),"invalid native lane subset")
+    policy.require(lanes is None or (repository.isolated and cached is None),"partial collection restricted to isolated recovery")
+    policy.require(isinstance(repository,Repository),"invalid native repository")
+    if repository.isolated:
+        policy.require(api.repository==repository,"native Actions repository mismatch")
+    else:
+        policy.require(workflow==WORKFLOW and head_branch=="v1","production native workflow mismatch")
     prefix=f"actions/runs/{run_id}/attempts/{attempt}"
     run=api.get(prefix)
     policy.require(run.get("id")==run_id and run.get("run_attempt")==attempt
                    and run.get("head_sha")==dispatch_source
-                   and run.get("path","").split("@",1)[0]==WORKFLOW
-                   and run.get("event")=="workflow_dispatch" and run.get("head_branch")=="v1",
+                   and run.get("path","").split("@",1)[0]==workflow
+                   and run.get("event")=="workflow_dispatch" and run.get("head_branch")==head_branch
+                   and run.get("repository",{}).get("id")==repository.id
+                   and run.get("head_repository",{}).get("id")==repository.id,
                    "wrong original native run")
     jobs=fetch.rows(api.get(prefix+"/jobs?per_page=100"),"jobs")
     arts=fetch.rows(api.get(f"actions/runs/{run_id}/artifacts?per_page=100"),"artifacts")
@@ -103,7 +114,7 @@ def collect(api,claim,seal,run_id,attempt,dispatch_source,*,cached=None):
         policy.require(isinstance(cached,dict) and sorted(p["lane"] for p in cached["lanes"])==required_lanes(),
                        "cached original lane set incomplete")
         retained={p["lane"]:p for p in cached["lanes"]}
-    for lane in required_lanes():
+    for lane in selected:
         name="prepared-native-s25" if lane=="s25" else f"prepared-native-n2-{lane}"
         matching=[j for j in jobs if j.get("name")==name]
         policy.require(len(matching)==1,"missing or ambiguous original native job: "+lane)
@@ -122,7 +133,7 @@ def collect(api,claim,seal,run_id,attempt,dispatch_source,*,cached=None):
                            ("id","name","digest","size_in_bytes","created_at","expires_at","expired","workflow_run")),
                        "native receipt metadata drift")
         original=candidate.archive_identity(meta,run,attempt,job,claim["source"],datetime.now(timezone.utc),
-                                             dispatch_source=dispatch_source,max_archive=MAX_RECEIPT)
+                                             dispatch_source=dispatch_source,max_archive=MAX_RECEIPT,repository=repository)
         if cached is None:
             with tempfile.TemporaryDirectory(prefix="boxweave-native-receipt-") as tmp:
                 archive=Path(tmp)/"receipt.zip"
@@ -136,6 +147,14 @@ def collect(api,claim,seal,run_id,attempt,dispatch_source,*,cached=None):
             receipt=entry["receipt"]
         validate_receipt(receipt,claim,seal,lane,run,attempt)
         proofs.append({"lane":lane,"original":original,"receipt":receipt})
+    if lanes is not None:
+        return proofs
+    return complete_crosswalk(claim,seal,proofs,cached=cached)
+
+
+def complete_crosswalk(claim,seal,proofs,*,cached=None):
+    proofs=sorted(proofs,key=lambda p:p["lane"])
+    policy.require([p["lane"] for p in proofs]==required_lanes(),"mandatory native lane set incomplete")
     for key in ("artifact_id","job_id"):
         policy.require(len({p["original"][key] for p in proofs})==30,"reused native "+key)
     policy.require(len({p["receipt"]["report"]["transcript_sha256"] for p in proofs})==30,

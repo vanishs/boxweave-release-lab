@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import re
 import subprocess
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -16,6 +17,7 @@ import release_candidate as candidate
 import release_publication as publication
 import release_version_plan as policy
 from release_plan import API, REPO, MAX_RESPONSE, NoRedirect, load_json
+from release_repository import PRODUCTION, Repository
 
 NUMBER = r"[1-9][0-9]*"
 TAG = r"v1\.[0-9]+\.[0-9]+(?:-rc\.[1-9][0-9]*)?"
@@ -33,7 +35,11 @@ class HttpFailure(RuntimeError):
 
 
 class HTTP:
-    def __init__(self, token=None):
+    def __init__(self, token=None, *, repository=PRODUCTION):
+        policy.require(isinstance(repository,Repository),"invalid publication repository")
+        self.repository=repository
+        self.api=repository.api
+        self.upload_base="https://uploads.github.com/repos/"+repository.name+"/releases/"
         policy.require(token is None or (isinstance(token,str) and token and not any(c.isspace() for c in token)),
                        "invalid publication credential")
         self.token=token
@@ -48,7 +54,12 @@ class HTTP:
             headers["Content-Type"]=content_type
         req=urllib.request.Request(url,data=payload,headers=headers,method=method)
         try:
-            for hop in range(4):
+            # Only GET requests may wait and retry a confirmed rate limit.
+            # A generic 403 is never retried or interpreted as absence.
+            hops=0
+            retries=0
+            deadline=time.monotonic()+180
+            while hops<4:
                 try:
                     with self.opener.open(req,timeout=120) as response:
                         raw=response.read(limit+1)
@@ -56,10 +67,37 @@ class HTTP:
                     return raw
                 except urllib.error.HTTPError as error:
                     status=error.code
-                    target=error.headers.get("Location","") if error.headers else ""
+                    response_headers=error.headers or {}
+                    target=response_headers.get("Location","")
+                    remaining=response_headers.get("X-RateLimit-Remaining","")
+                    reset=response_headers.get("X-RateLimit-Reset","")
+                    retry_after=response_headers.get("Retry-After","")
                     error.close()
+                    if status in (403,429):
+                        # Numeric response headers only; never log tokens, body or signed URLs.
+                        safe=lambda x: x if isinstance(x,str) and x.isascii() and x.isdecimal() and len(x)<=12 else "unknown"
+                        print("RELEASE_API_LIMIT", "status="+str(status),
+                              "authenticated="+str(auth), "remaining="+safe(remaining),
+                              "reset="+safe(reset), "retry_after="+safe(retry_after),flush=True)
+                        delay=None
+                        if safe(retry_after)!="unknown":
+                            delay=max(1,int(retry_after))
+                        if remaining=="0" and safe(reset)!="unknown":
+                            until_reset=max(1,int(reset)-int(time.time())+2)
+                            delay=max(delay or 0,until_reset)
+                        if status==429 and delay is None:
+                            delay=60
+                        if (method=="GET" and req.get_method()=="GET" and
+                                urllib.parse.urlsplit(req.full_url).hostname=="api.github.com"
+                                and retries<2 and delay is not None
+                                and delay<=deadline-time.monotonic()):
+                            retries+=1
+                            print("RELEASE_READ_RATE_LIMIT_WAIT",delay,flush=True)
+                            time.sleep(delay)
+                            continue
                     if not (redirect and method=="GET" and status in (301,302,303,307,308)):
                         raise HttpFailure(method,status) from None
+                    hops+=1
                     parsed=urllib.parse.urlsplit(target)
                     policy.require(parsed.scheme=="https" and parsed.hostname in REDIRECT_HOSTS
                                    and parsed.port in (None,443) and not parsed.username and not parsed.password,
@@ -76,7 +114,7 @@ class HTTP:
                  method=="PATCH" and re.fullmatch(r"releases/"+NUMBER,path) or
                  method=="DELETE" and re.fullmatch(r"releases/assets/"+NUMBER,path))
         policy.require(allowed and (not public or method=="GET"),"unsupported release endpoint")
-        url=API+path if path else API.rstrip("/")
+        url=self.api+path if path else self.api.rstrip("/")
         if query:
             url+="?"+urllib.parse.urlencode(query)
         payload=None if data is None else policy.json_bytes(data)
@@ -100,14 +138,14 @@ class HTTP:
     def asset(self,aid,limit):
         policy.require(candidate.positive(aid) and candidate.positive(limit) and limit<=candidate.MAX_BINARY,
                        "invalid asset read")
-        return self._read(API+f"releases/assets/{aid}","GET",None,True,limit,
+        return self._read(self.api+f"releases/assets/{aid}","GET",None,True,limit,
                           "application/octet-stream",True,"application/octet-stream")
 
     def public_asset(self,tag,name):
         policy.parse_tag(tag)
         limit=candidate.candidate_files(tag).get(name)
         policy.require(limit is not None,"unexpected public asset")
-        url=f"https://github.com/{REPO}/releases/download/{tag}/{name}"
+        url=f"https://github.com/{self.repository.name}/releases/download/{tag}/{name}"
         return self._read(url,"GET",None,False,limit,"application/octet-stream",True,"application/octet-stream")
 
     def upload(self,rid,path,limit):
@@ -115,7 +153,7 @@ class HTTP:
         candidate.file_hash(path,limit)
         raw=path.read_bytes()
         policy.require(0<len(raw)<=limit,"invalid upload bytes")
-        url=UPLOAD+str(rid)+"/assets?"+urllib.parse.urlencode({"name":path.name})
+        url=self.upload_base+str(rid)+"/assets?"+urllib.parse.urlencode({"name":path.name})
         reply=self._read(url,"POST",raw,True,MAX_RESPONSE,"application/vnd.github+json",False,"application/octet-stream")
         return load_json(reply)
 
@@ -146,7 +184,11 @@ def verified_pr_delta(http,root,base,source):
 
 
 class Publisher:
-    def __init__(self,http,approval,verify_candidate,*,installation_proof=None):
+    def __init__(self,http,approval,verify_candidate,*,installation_proof=None,repository=PRODUCTION):
+        policy.require(isinstance(repository,Repository),"invalid publisher repository")
+        policy.require(not isinstance(getattr(http,"repository",None),Repository) or http.repository==repository,
+                       "publisher transport repository mismatch")
+        self.repository=repository
         self.http=http
         self.approval=approval
         self.verify_candidate=verify_candidate
@@ -156,12 +198,12 @@ class Publisher:
         policy.require(self.approval is not None and approval==self.approval,"publication authorization missing or changed")
         if self.installation_proof is not None:
             from release_intent_http import Transport
-            from release_repository import PRODUCTION
             proof=self.installation_proof
-            policy.require(isinstance(proof,Transport) and proof.repository==PRODUCTION
+            policy.require(isinstance(proof,Transport) and proof.repository==self.repository
                            and proof._token==self.http.token,"publication credential mismatch")
             proof.require_installation_proof()
             return
+        policy.require(not self.repository.isolated,"isolated publication requires scoped installation proof")
         repo=self.http.json("")
         policy.require(repo.get("id")==candidate.REPO_ID and repo.get("full_name")==REPO
                        and repo.get("permissions",{}).get("push") is True,"publication repo write access unverified")
@@ -198,6 +240,15 @@ class Publisher:
     def public_tag(self,tag): return self._tag(tag,True)
 
     def latest_id(self):
+        if self.repository.isolated:
+            # No invented historical release: establish absence through two complete inventories.
+            auth_rows=self.http.pages("releases")
+            public_rows=self.http.pages("releases",public=True)
+            auth_visible=[r for r in auth_rows if r.get("draft") is False]
+            if not auth_visible and not public_rows:
+                policy.require(all(r.get("draft") is True for r in auth_rows),
+                               "ambiguous isolated release inventory")
+                return 0
         auth=self.http.json("releases/latest")
         pub=self.http.json("releases/latest",public=True)
         policy.require(candidate.positive(pub.get("id")) and pub.get("id")==auth.get("id")
@@ -237,7 +288,8 @@ class Publisher:
         value=self.value
         policy.require(self.protected_head()==value["source"] and self.read_tag(value["tag"])==value["source"]
                        and self.latest_id()==value["previous_latest_id"],"draft mutation precondition changed")
-        return publication.inventory(self.http.json("releases/"+str(rid)),value,draft=True,known_id=rid)
+        return publication.inventory(self.http.json("releases/"+str(rid)),value,draft=True,known_id=rid,
+                                     tag_source=self.read_tag(value["tag"]))
 
     def delete_starter(self,rid,aid):
         inv=self._draft(rid)

@@ -67,6 +67,28 @@ class HttpTests(unittest.TestCase):
                 self.http.json(path,method)
             self.assertEqual(self.http.opener.open.call_count,1)
 
+    def test_confirmed_read_throttle_preserves_anonymous_context(self):
+        error=urllib.error.HTTPError("https://api.github.com",403,"limit",
+            {"Retry-After":"2","X-RateLimit-Remaining":"0"},None)
+        self.http.opener.open.side_effect=[error,response({"id":42})]
+        with patch.object(h.time,"sleep") as wait:
+            self.assertEqual(self.http.json("",public=True),{"id":42})
+        wait.assert_called_once_with(2)
+        self.assertEqual(self.http.opener.open.call_count,2)
+        for call in self.http.opener.open.call_args_list:
+            self.assertIsNone(call.args[0].get_header("Authorization"))
+
+    def test_long_limit_and_mutation_are_not_retried(self):
+        for method,delay in (("GET","3600"),("POST","1")):
+            self.http.opener.reset_mock()
+            self.http.opener.open.side_effect=urllib.error.HTTPError(
+                "https://api.github.com",403,"limit",{"Retry-After":delay},None)
+            with patch.object(h.time,"sleep") as wait:
+                with self.assertRaises(h.HttpFailure):
+                    self.http.json("releases",method)
+                wait.assert_not_called()
+            self.assertEqual(self.http.opener.open.call_count,1)
+
     def test_no_foreign_endpoint_or_public_mutation(self):
         for path,method,public in (("../other","GET",False),("git/refs/heads/v1","PATCH",False),
                                    ("releases","POST",True),("releases/42","DELETE",False)):

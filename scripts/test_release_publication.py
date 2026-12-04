@@ -197,6 +197,24 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(self.row["state"],"PUBLISHED")
         self.assertEqual(self.api.calls,["tag","draft",*["upload"]*6,"publish"])
 
+    def test_existing_tag_source_authority_not_target_commitish(self):
+        self.begin()
+        self.until("DRAFT_PENDING")
+        self.api.create_draft(self.tag,self.source,self.row["publication"]["notes"],True)
+        # GitHub may return its default branch when target_commitish is ignored.
+        self.api.release["target_commitish"]="v1"
+        self.step()
+        self.assertEqual(self.row["publication_stage"],"UPLOAD_PENDING")
+        self.until("VISIBILITY_PENDING")
+        self.api.tag="c"*40
+        with self.assertRaisesRegex(ValueError,"tag/source mismatch"):
+            self.step()
+        self.api.tag=self.source
+        self.step()
+        self.assertEqual(self.row["state"],"PUBLISHED")
+        self.assertEqual(self.api.calls.count("draft"),1)
+        self.assertEqual(self.api.calls.count("publish"),1)
+
     def test_unapproved_and_foreign_tag(self):
         self.approval["additional_gates_verified"]=False
         with self.assertRaises(ValueError):

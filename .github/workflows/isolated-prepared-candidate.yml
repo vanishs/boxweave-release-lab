@@ -1,28 +1,38 @@
-name: isolated prepared candidate acceptance
+name: isolated original publication and metadata closeout
+# Explicit lab topic dispatch only. Never merge this harness into product v1.
 on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
+  checks: read
 concurrency:
   group: isolated-release-preparation
   cancel-in-progress: false
 jobs:
-  prepare:
-    if: github.repository == 'vanishs/boxweave-release-lab' && github.repository_id == '1482746081' && github.ref == 'refs/heads/v1' && github.ref_protected
+  isolated-publish-closeout:
+    name: exact isolated publication and protected metadata closeout
+    if: github.repository == 'vanishs/boxweave-release-lab' && github.repository_id == '1482746081' && github.ref == 'refs/heads/test/pr220-native-original'
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    environment: isolated-release-preparation
-    outputs:
-      claim: ${{ steps.prepare.outputs.claim }}
-      source: ${{ steps.prepare.outputs.source }}
-      amd64_name: ${{ steps.prepare.outputs.amd64_name }}
-      arm64_name: ${{ steps.prepare.outputs.arm64_name }}
-      artifact_name: ${{ steps.prepare.outputs.artifact_name }}
+    timeout-minutes: 45
+    environment: isolated-release-publication
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
+          path: harness
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: f02aee73f4b6a19399fdaf22cffef53570b84d4e
+          path: product
+          persist-credentials: false
+      - name: Require separately authorized exact isolated acceptance
+        env:
+          BOXWEAVE_FIXTURE_PUBLICATION_APPROVAL: ${{ vars.BOXWEAVE_FIXTURE_PUBLICATION_APPROVAL }}
+        run: |
+          set -eu
+          test "$BOXWEAVE_FIXTURE_PUBLICATION_APPROVAL" = db3de4e4d70ca8be1a5e04d9ded208b58aee600f51b6ae70ffa997db92faf3a3
       - uses: actions/create-github-app-token@v2
         id: app
         with:
@@ -31,119 +41,19 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
           permission-checks: read
-      - name: Prepare normal protected version PR and reserve build
-        id: prepare
+      - name: Reacquire exact original acceptance, publish and reconcile metadata
+        working-directory: product
         env:
+          BOXWEAVE_FIXTURE_PUBLICATION_APPROVAL: ${{ vars.BOXWEAVE_FIXTURE_PUBLICATION_APPROVAL }}
+          BW_ACTIONS_READ_TOKEN: ${{ github.token }}
           GH_TOKEN: ${{ steps.app.outputs.token }}
-        run: python3 scripts/release_isolated_candidate.py prepare
-  candidate-build:
-    name: prepared-candidate-build-${{ matrix.arch }}
-    needs: prepare
-    permissions:
-      contents: read
-      actions: read
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - arch: amd64
-            runner: ubuntu-24.04
-          - arch: arm64
-            runner: ubuntu-24.04-arm
-    runs-on: ${{ matrix.runner }}
-    timeout-minutes: 55
-    steps:
-      - uses: actions/checkout@v4
+        run: |
+          set -eu
+          python3 "$GITHUB_WORKSPACE/harness/scripts/release_isolated_publication.py" --root . --harness "$GITHUB_WORKSPACE/harness" --output "$RUNNER_TEMP/isolated-publication-delivery.json"
+      - name: Retain exact isolated publication and metadata receipt
+        uses: actions/upload-artifact@v4
         with:
-          ref: ${{ needs.prepare.outputs.source }}
-          persist-credentials: false
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: go.mod
-          cache: true
-      - name: Build original prepared candidate
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BW_BUILD_CLAIM: ${{ needs.prepare.outputs.claim }}
-          ARCH: ${{ matrix.arch }}
-        run: python3 scripts/release_isolated_candidate.py build --arch "$ARCH" --directory release-assets
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ${{ matrix.arch == 'amd64' && needs.prepare.outputs.amd64_name || needs.prepare.outputs.arm64_name }}
-          path: release-assets/
+          name: isolated-publication-delivery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/isolated-publication-delivery.json
           if-no-files-found: error
           retention-days: 30
-  candidate-package:
-    name: prepared-candidate-package
-    needs: [prepare, candidate-build]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    permissions:
-      contents: read
-      actions: read
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ needs.prepare.outputs.source }}
-          persist-credentials: false
-      - name: Package exact prepared candidate
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BW_BUILD_CLAIM: ${{ needs.prepare.outputs.claim }}
-        run: python3 scripts/release_isolated_candidate.py package --directory release-assets
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ${{ needs.prepare.outputs.artifact_name }}
-          path: release-assets/
-          if-no-files-found: error
-          retention-days: 30
-  candidate-recover:
-    name: verify-original-isolated-prepared-candidate
-    needs: [prepare, candidate-package]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    permissions:
-      contents: read
-      actions: read
-    outputs:
-      seal_sha256: ${{ steps.seal.outputs.sha256 }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ needs.prepare.outputs.source }}
-          persist-credentials: false
-      - name: Independently verify three original archives
-        id: seal
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BW_BUILD_CLAIM: ${{ needs.prepare.outputs.claim }}
-        run: python3 scripts/release_isolated_candidate.py verify --directory release-assets --seal "$RUNNER_TEMP/isolated-seal.json"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: isolated-prepared-seal-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/isolated-seal.json
-          if-no-files-found: error
-          retention-days: 30
-  candidate-bind:
-    name: bind-original-isolated-seal
-    needs: [prepare, candidate-recover]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    environment: isolated-release-preparation
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ needs.prepare.outputs.source }}
-          persist-credentials: false
-      - uses: actions/create-github-app-token@v2
-        id: app
-        with:
-          app-id: ${{ vars.BOXWEAVE_FIXTURE_APP_ID }}
-          private-key: ${{ secrets.BOXWEAVE_FIXTURE_APP_PRIVATE_KEY }}
-          permission-contents: write
-      - name: Record exact candidate seal on original journal
-        env:
-          GH_TOKEN: ${{ steps.app.outputs.token }}
-          BW_BUILD_CLAIM: ${{ needs.prepare.outputs.claim }}
-          BW_CANDIDATE_SEAL_SHA256: ${{ needs.candidate-recover.outputs.seal_sha256 }}
-        run: python3 scripts/release_isolated_candidate.py bind

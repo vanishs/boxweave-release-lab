@@ -10,16 +10,19 @@ import release_publication_http as http
 import release_version_plan as policy
 from release_intent_github import GithubIntentAPI, branch_name, require_sha
 from release_plan import NoRedirect
+from release_repository import PRODUCTION, Repository
 
 
 class CloseoutAPI(GithubIntentAPI):
-    def __init__(self, transport, publisher):
-        super().__init__(transport)
+    def __init__(self, transport, publisher, *, repository=PRODUCTION):
+        super().__init__(transport,repository=repository)
+        actual=getattr(publisher,"repository",None)
+        policy.require(not isinstance(actual,Repository) or actual==repository,"closeout publisher repository mismatch")
         self.publisher = publisher
         self.verified_receipt = None
 
     def verify_publication(self,row):
-        value=publication.validate_capsule(row)
+        value=publication.validate_capsule(row,repository=self.repository)
         identity=policy.fingerprint(row["publication_receipt"])
         if self.verified_receipt==identity:
             return
@@ -62,7 +65,7 @@ class CloseoutAPI(GithubIntentAPI):
         result={}
         opener=urllib.request.build_opener(NoRedirect)
         for name in (closeout.SELECTOR,closeout.CURRENT):
-            request=urllib.request.Request("https://raw.githubusercontent.com/vanishs/boxweave/v1/"+name,
+            request=urllib.request.Request("https://raw.githubusercontent.com/"+self.repository.name+"/v1/"+name,
                                            headers={"Cache-Control":"no-cache","User-Agent":"boxweave-release-closeout"})
             with opener.open(request,timeout=30) as response:
                 raw=response.read(65537)

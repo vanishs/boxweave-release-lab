@@ -8,14 +8,20 @@ from __future__ import annotations
 import release_intent as intents
 import release_publication as publication
 import release_version_plan as policy
+from release_repository import PRODUCTION, Repository
 
 SELECTOR = "V1_PUBLISHED_RELEASE"
 CURRENT = "CURRENT_STABLE_RELEASE.md"
 STAGES = ("BRANCH_PENDING", "PR_PENDING", "MERGE_PENDING", "COMPLETE")
 
 
-def render(row):
-    value = publication.validate_capsule(row)
+def target(api):
+    repo=getattr(api,"repository",PRODUCTION)
+    return repo if isinstance(repo,Repository) else PRODUCTION
+
+
+def render(row, *, repository=PRODUCTION):
+    value = publication.validate_capsule(row,repository=repository)
     receipt = row["publication_receipt"]
     policy.require(row["state"] == "PUBLISHED"
                    and receipt["publication"] == "PUBLISHED_EXACT_READBACK"
@@ -28,7 +34,7 @@ def render(row):
     tag = value["tag"]
     _,rc = policy.parse_tag(tag)
     policy.require(not rc, "RC cannot change stable metadata")
-    url = "https://github.com/vanishs/boxweave"
+    url = "https://github.com/"+repository.name
     lines = ["# Current stable distribution", "",
              f"Verified public release: [{tag}]({url}/releases/tag/{tag}).",
              f"Release ID: {receipt['release_id']}.",
@@ -45,6 +51,9 @@ def render(row):
               f"Publication intent: `{row['intent_id']}`.",
               "", "For current installation eligibility and limitations, see [installation](docs/getting-started/MANUAL_INSTALL.md).",
               "For versioning and historical evidence, see [versioning](docs/process/VERSIONING.md) and [status](docs/STATUS.md).", ""]
+    if repository.isolated:
+        lines[0] = "# Isolated release acceptance fixture — not a production distribution"
+        lines.insert(2,"Test evidence only. Do not install this fixture as a production release.")
     return {SELECTOR: tag+"\n", CURRENT: "\n".join(lines)}
 
 
@@ -58,7 +67,7 @@ def selector_ok(old, tag):
 
 
 def metadata(row, api, base, generation):
-    files = render(row)
+    files = render(row,repository=target(api))
     tag = row["publication"]["tag"]
     policy.require(api.latest_id() == row["publication_receipt"]["release_id"],
                    "stable release is not current Latest; review closeout")
@@ -98,7 +107,7 @@ def advance(store, api, row):
     if stage == "COMPLETE":
         return row
     api.verify_publication(row)
-    policy.require(spec["files"] == render(row) and spec["key"] == policy.fingerprint(
+    policy.require(spec["files"] == render(row,repository=target(api)) and spec["key"] == policy.fingerprint(
         {"intent":row["intent_id"],"base":spec["base"],"generation":spec["generation"],"files":spec["files"]})
         and spec["branch"] == "release-intent/"+spec["key"],"metadata intent changed")
     policy.require(api.latest_id() == row["publication_receipt"]["release_id"],"stable Latest changed")
@@ -106,7 +115,7 @@ def advance(store, api, row):
     pr = api.read_pr(spec["branch"])
     if pr is not None:
         policy.require(pr["head_ref"]==spec["branch"] and pr["base_ref"]=="v1"
-                       and pr["intent_id"]==spec["key"] and pr["repository"]=="vanishs/boxweave",
+                       and pr["intent_id"]==spec["key"] and pr["repository"]==target(api).name,
                        "foreign metadata PR identity")
     # A completed merge can be reconciled even after the branch has advanced.
     if pr is not None and pr["merged"]:

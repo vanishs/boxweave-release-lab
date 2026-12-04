@@ -18,6 +18,15 @@ def prepared_tag(root,env):
     from release_build_claim import validate
     from release_plan import load_json
     claim=validate(load_json(env.get("BW_BUILD_CLAIM","")))
+    if env.get("GITHUB_REPOSITORY")=="vanishs/boxweave-release-lab":
+        # Lab-only read-only context adapter. Production checks below unchanged.
+        from release_isolated_native import context, CLAIM, SOURCE, SEAL
+        context(env,{"prepared-n2","prepared-s25"})
+        policy.require(env.get("RUNNER_ENVIRONMENT")=="github-hosted"
+                       and claim==CLAIM and env.get("BW_CANDIDATE_SEAL_SHA256")==SEAL
+                       and policy.git(root,"rev-parse","HEAD").decode().strip()==SOURCE,
+                       "wrong original isolated native input")
+        return claim["tag"]
     policy.require(env.get("GITHUB_ACTIONS")=="true"
                    and env.get("RUNNER_ENVIRONMENT")=="github-hosted"
                    and env.get("GITHUB_REPOSITORY")=="vanishs/boxweave"
