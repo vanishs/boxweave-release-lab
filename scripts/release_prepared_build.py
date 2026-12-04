@@ -14,13 +14,14 @@ import release_build_claim as claims
 import release_artifact_fetch as fetch
 import release_version_plan as policy
 from release_plan import Github, load_json
+from release_repository import PRODUCTION
 from ci_candidate_build import build
 from v1_release_manifest import assemble
 from v1_stable_gate import verify_candidate_assets
 
 
-def validate_checkout(claim,root,env):
-    claims.build_context(claim,env)
+def validate_checkout(claim,root,env,*,repository=PRODUCTION):
+    claims.build_context(claim,env,repository=repository)
     policy.require(policy.git(root,"rev-parse","HEAD").decode().strip()==claim["source"],
                    "prepared build checkout mismatch")
     core,_=policy.parse_tag(claim["tag"])

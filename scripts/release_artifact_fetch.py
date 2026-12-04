@@ -22,7 +22,8 @@ import zipfile
 
 import release_candidate as candidate
 import release_version_plan as policy
-from release_plan import API, NoRedirect, load_json
+from release_plan import NoRedirect, load_json
+from release_repository import PRODUCTION, Repository
 
 
 def positive_id(value):
@@ -31,7 +32,9 @@ def positive_id(value):
 
 
 class Actions:
-    def __init__(self, token):
+    def __init__(self, token, *, repository=PRODUCTION):
+        policy.require(isinstance(repository, Repository), "invalid Actions repository")
+        self.repository = repository
         policy.require(isinstance(token, str) and token and not any(c.isspace() for c in token),
                        "missing Actions read credential")
         self._token = token
@@ -42,7 +45,7 @@ class Actions:
             r"actions/(?:runs/[1-9][0-9]*(?:/attempts/[1-9][0-9]*(?:/jobs(?:\?per_page=100)?)?|/artifacts(?:\?per_page=100)?)?"
             r"|workflows/[1-9][0-9]*/runs\?event=push&head_sha=[a-f0-9]{40}&per_page=100"
             r"|artifacts/[1-9][0-9]*(?:/zip)?)|commits/[a-f0-9]{40}/check-runs\?filter=all&per_page=100", path), "unsupported Actions read endpoint")
-        return urllib.request.Request(API + path, headers={
+        return urllib.request.Request(self.repository.api + path, headers={
             "Authorization": "Bearer " + self._token,
             "Accept": "application/vnd.github+json",
             "X-GitHub-Api-Version": "2022-11-28",
@@ -175,7 +178,10 @@ def acquire_rc(api, source, tag, root, output, run_id=None, seconds=1500):
     return seal
 
 
-def prepared_metadata(api,claim,arch=None):
+def prepared_metadata(api,claim,arch=None,*,repository=PRODUCTION):
+    policy.require(isinstance(repository, Repository), "invalid prepared repository")
+    if repository.isolated or isinstance(getattr(api, "repository", None), Repository):
+        policy.require(api.repository == repository, "Actions repository mismatch")
     from release_build_claim import validate,artifact_name
     validate(claim)
     base = "actions/runs/"+positive_id(claim["run_id"])
@@ -192,12 +198,12 @@ def prepared_metadata(api,claim,arch=None):
     policy.require(all(meta.get(k)==matches[0].get(k) for k in
                        ("id","name","digest","size_in_bytes","created_at","expires_at","expired","workflow_run")),
                    "artifact metadata drift")
-    original=candidate.prepared_artifact_identity(meta,run,selected[0],claim,datetime.now(timezone.utc),arch)
+    original=candidate.prepared_artifact_identity(meta,run,selected[0],claim,datetime.now(timezone.utc),arch,repository=repository)
     return original
 
 
-def acquire_arch(api,claim,arch,output):
-    original=prepared_metadata(api,claim,arch)
+def acquire_arch(api,claim,arch,output,*,repository=PRODUCTION):
+    original=prepared_metadata(api,claim,arch,repository=repository)
     name=f"boxweave-{claim['tag']}-linux-{arch}"
     with tempfile.TemporaryDirectory(prefix="boxweave-original-arch-") as tmp:
         archive=Path(tmp)/"original.zip"
@@ -209,14 +215,14 @@ def acquire_arch(api,claim,arch,output):
     return {**original,"binary":{"sha256":candidate.sha(data),"size":len(data)}}
 
 
-def acquire_prepared(api,claim,root,output,*,bound_digest=None):
+def acquire_prepared(api,claim,root,output,*,bound_digest=None,repository=PRODUCTION):
     from release_build_claim import validate
     validate(claim)
     tag,source=claim["tag"],claim["source"]
     policy.require(bound_digest is None or (isinstance(bound_digest,str) and policy.DIGEST.fullmatch(bound_digest)),
                    "invalid bound candidate seal digest")
     policy.require(policy.git(root,"rev-parse","HEAD").decode().strip()==source,"prepared checkout mismatch")
-    original=prepared_metadata(api,claim)
+    original=prepared_metadata(api,claim,repository=repository)
     with tempfile.TemporaryDirectory(prefix="boxweave-prepared-artifact-") as tmp:
         d=Path(tmp)
         archive=d/"original.zip"
@@ -227,12 +233,12 @@ def acquire_prepared(api,claim,root,output,*,bound_digest=None):
         origins={}
         for arch in ("amd64","arm64"):
             if bound_digest is None:
-                proof=acquire_arch(api,claim,arch,d/arch)
+                proof=acquire_arch(api,claim,arch,d/arch,repository=repository)
             else:
                 # Only after a durable full seal: re-read original producer
                 # metadata and reconstruct the exact same digest from verified
                 # package bytes. No separate architecture ZIP download per lane.
-                proof={**prepared_metadata(api,claim,arch),
+                proof={**prepared_metadata(api,claim,arch,repository=repository),
                        "binary":assets["files"][f"boxweave-{tag}-linux-{arch}"]}
             policy.require(proof["binary"]==assets["files"][f"boxweave-{tag}-linux-{arch}"],
                            "packaged binary differs from original architecture producer")
