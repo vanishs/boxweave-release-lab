@@ -81,6 +81,34 @@ def adapter_identity(harness):
     print("ISOLATED_NATIVE_INPUT_ADAPTER_SHA256="+candidate.file_hash(harness/ADAPTER,candidate.MAX_METADATA))
 
 
+# Preserve the 29 unaffected original lane receipts; only retirement is rerun.
+ORIGINAL_RUN = 47261071544
+ORIGINAL_HARNESS = "875dc400e071b66ed2e601c4827630b43385172b"
+REPAIR_LANE = "scoped-retirement"
+
+
+def recover_crosswalk(api,seal,run_id,attempt,dispatch):
+    policy.require(run_id!=ORIGINAL_RUN and attempt==1,"new isolated repair invocation required")
+    prefix=f"actions/runs/{ORIGINAL_RUN}/attempts/1"
+    old=api.get(prefix)
+    policy.require(old.get("status")=="completed" and old.get("conclusion")=="failure",
+                   "original native run not settled with expected failure")
+    jobs=fetch.rows(api.get(prefix+"/jobs?per_page=100"),"jobs")
+    matches=[j for j in jobs if j.get("name")=="prepared-native-n2-"+REPAIR_LANE]
+    policy.require(len(matches)==1 and matches[0].get("id")==144801083904
+                   and matches[0].get("conclusion")=="failure"
+                   and [x["name"] for x in matches[0]["steps"] if x.get("conclusion")=="failure"]
+                       ==["Require original installed lane assertions"],
+                   "unexpected original retirement failure")
+    options={"repository":TARGET,"workflow":PATH,"head_branch":BRANCH}
+    retained=native.collect(api,CLAIM,seal,ORIGINAL_RUN,1,ORIGINAL_HARNESS,
+                           lanes=[x for x in native.required_lanes() if x!=REPAIR_LANE],**options)
+    fixed=native.collect(api,CLAIM,seal,run_id,attempt,dispatch,
+                        lanes=[REPAIR_LANE],**options)
+    policy.require(len(retained)==29 and len(fixed)==1,"incomplete recovered original lane inventory")
+    return native.complete_crosswalk(CLAIM,seal,retained+fixed)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("stage",choices=("capture","acquire","collect"))
@@ -115,14 +143,15 @@ def main():
     with tempfile.TemporaryDirectory(prefix="isolated-native-crosswalk-") as tmp:
         seal=fetch.acquire_prepared(api,CLAIM,root,Path(tmp)/"assets",repository=TARGET)
         seals.verify(seal,SEAL)
-        crosswalk=native.collect(api,CLAIM,seal,int(env["GITHUB_RUN_ID"]),
-                                 int(env["GITHUB_RUN_ATTEMPT"]),env["GITHUB_SHA"],
-                                 repository=TARGET,workflow=PATH,head_branch=BRANCH)
+        crosswalk=recover_crosswalk(api,seal,int(env["GITHUB_RUN_ID"]),
+                                    int(env["GITHUB_RUN_ATTEMPT"]),env["GITHUB_SHA"])
         checks=fetch.rows(api.get("commits/"+SOURCE+"/check-runs?filter=all&per_page=100"),"check_runs")
         report=acceptance.report(CLAIM,seal,crosswalk,acceptance.quality_check(checks,SOURCE))
     original(env["GH_TOKEN"])
     result={"scope":"ISOLATED_READ_ONLY_NATIVE_ACCEPTANCE","repository":TARGET.plan_identity(),
             "harness_sha":env["GITHUB_SHA"],"product_source":SOURCE,"report":report,
+            "reused_native_run":ORIGINAL_RUN,"reused_native_harness":ORIGINAL_HARNESS,
+            "repaired_lane":REPAIR_LANE,
             "publication_authorized":False}
     with a.output.open("x",encoding="utf-8") as out:
         json.dump(result,out,sort_keys=True)
