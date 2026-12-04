@@ -18,3 +18,6 @@ jobs:
         run: |
           python3 -c 'import json,os; x=json.load(open("isolated-repository.json")); assert x["repository"] == os.environ["GITHUB_REPOSITORY"] and str(x["repository_id"]) == os.environ["GITHUB_REPOSITORY_ID"]'
           python3 -m unittest discover -s scripts -p 'test_release_intent*.py' -q
+          for module in test_release_build_claim.py test_release_candidate.py test_release_prepared_artifacts.py test_release_artifact_fetch.py; do
+            python3 -m unittest discover -s scripts -p "$module" -q
+          done
