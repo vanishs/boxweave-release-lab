@@ -255,7 +255,8 @@ class Publisher:
         value=self.value
         policy.require(self.protected_head()==value["source"] and self.read_tag(value["tag"])==value["source"]
                        and self.latest_id()==value["previous_latest_id"],"draft mutation precondition changed")
-        return publication.inventory(self.http.json("releases/"+str(rid)),value,draft=True,known_id=rid)
+        return publication.inventory(self.http.json("releases/"+str(rid)),value,draft=True,known_id=rid,
+                                     tag_source=self.read_tag(value["tag"]))
 
     def delete_starter(self,rid,aid):
         inv=self._draft(rid)
