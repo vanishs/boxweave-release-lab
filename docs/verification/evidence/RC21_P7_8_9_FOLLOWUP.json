@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "scope": "P7_8_9_FOLLOWUP_NATIVE_AGENT_AND_HOSTED_SMOKE",
+  "tested_source": "bb8998cf629bd6db0da416d102cef9b42cfe5b41",
+  "previous_exact_head": "07b69b49b6dc1e6b21dd05002cc6c0d914dfa2da",
+  "hosted": {
+    "run": 47049762863,
+    "original_jobs": {
+      "success": 32,
+      "total": 32
+    },
+    "smoke": {
+      "job": 144058436644,
+      "artifact": 15691443427,
+      "verdict": "PASS",
+      "exit": 0,
+      "source": "07b69b49b6dc1e6b21dd05002cc6c0d914dfa2da",
+      "binary_sha256": "113dff7160c9399d57988cc5ea3ce4d8bb8905412f6733f45107985e33d9f313",
+      "credential": "SUPPLIED_NOT_REVOKED",
+      "project": "user-1002",
+      "steps": 4,
+      "assertions": 21,
+      "case_tool_calls": 5,
+      "case_seconds": 1.082,
+      "total_seconds": 1.672
+    },
+    "specialist": [
+      {
+        "job": 144058436690,
+        "markers": [
+          "S3_INSTALLED_PEER_FILE_CREATE_AND_UNSUPPORTED_CAS_DENIAL=PASS",
+          "S3_INSTALLED_REAL_HTTP_MCP_FILE_NEGATIVE_AND_IDEMPOTENCY=PASS",
+          "P1B_SCOPED_FILE_FIXED_LEDGER_AND_NATIVE_ABSENCE=PASS",
+          "S2_NATIVE_QUEUED_UNDISPATCHED_CANCEL_NO_NATIVE_EFFECT=PASS"
+        ]
+      },
+      {
+        "job": 144058436873,
+        "markers": [
+          "P1B_SCOPED_CREATE_FINAL_COMMIT_RECOVERY=PASS",
+          "P1B_SCOPED_COMPLETED_PIN_REPAIR_NO_NATIVE_REPLAY=PASS",
+          "P1B_SCOPED_DELETE_FINAL_COMMIT_RECOVERY=PASS",
+          "P1B_SCOPED_FINAL_COMMIT_NATIVE_RECOVERY=PASS",
+          "PR178_N4_UDP_FORWARD_CONTINUITY=PASS 314",
+          "PR178_N4_CONCURRENT_ORIGINAL_UDP=PASS",
+          "PR177_D4_INSTALLED_REVIEWED_RECOVERY_NO_REPLAY=PASS SCOPED_V2 248"
+        ]
+      },
+      {
+        "job": 144058436405,
+        "markers": [
+          "PR211_MCP_PROJECT_REPAIR_APPLY=PASS",
+          "PR211_MCP_DISCARD_REVIEW_MCP-PRESENT=PASS",
+          "PR211_MCP_DISCARD_APPLY_MCP-PRESENT=PASS",
+          "PR211_MCP_DISCARD_REVIEW_MCP-ABSENT=PASS",
+          "PR211_MCP_DISCARD_APPLY_MCP-ABSENT=PASS",
+          "PR211_MCP_DISCARD_REVIEW_MCP-INTERRUPTION=PASS",
+          "PR211_MCP_DISCARD_APPLY_MCP-INTERRUPTION=PASS",
+          "PR211_REVOKED_ACTOR_OFFLINE_PROJECT_POLICY_REPAIRED=PASS",
+          "PR211_REVOKED_ACTOR_OFFLINE_DISCARDED=PASS"
+        ]
+      },
+      {
+        "job": 144058436715,
+        "markers": [
+          "S2_MCP_REAL_GUEST_QUOTA_ORIGINAL_RECEIPT_OUTPUT_EXIT_ONE=PASS",
+          "S2_NATIVE_GUEST_QUOTA_SPACE_RECOVERED_AND_FIXTURE_REMOVED=PASS"
+        ]
+      },
+      {
+        "job": 144058436774,
+        "markers": [
+          "P2_FORWARD_TRAFFIC_CONTINUITY=PASS 18",
+          "P2_FORWARD_STATE_CONTINUITY=PASS"
+        ]
+      },
+      {
+        "job": 144058436697,
+        "markers": [
+          "S2_GC_INSTALLED_ROOT_CLI_REVIEWED_RELEASE_NEVER_RETRIED_DELETE=PASS",
+          "S2_GC_INSTALLED_ROOT_CLI_DURABLE_AUDIT_NO_REPLAY=PASS"
+        ]
+      }
+    ]
+  },
+  "agent": {
+    "connector": "L1 test1",
+    "source": "32bb92b5460313d53e1288cf03b59c53355af745",
+    "fixture": "f1cc8c5f-521d-449d-8e93-0bda40d71a2f",
+    "work_ref": "pr215-p79-fixture-1202",
+    "originals": [
+      {
+        "action": "create",
+        "id": "cae575089b9cf6dc8fa2bbee6a5e2d63",
+        "state": "SUCCEEDED"
+      },
+      {
+        "action": "ready",
+        "id": "afb587d71dbef7f99b03936e5c1e4cf2",
+        "state": "SUCCEEDED"
+      },
+      {
+        "action": "file_create",
+        "id": "ec095c1366907a26434652fe9b6b63b7",
+        "state": "SUCCEEDED"
+      },
+      {
+        "action": "stop",
+        "id": "c742cc05037e213e7c9e30f7635ad41b",
+        "state": "SUCCEEDED"
+      },
+      {
+        "action": "snapshot_create",
+        "id": "81ae2976ac66bda0cdabbc07b51afbd8",
+        "state": "SUCCEEDED"
+      },
+      {
+        "action": "snapshot_update",
+        "id": "5d5d88e713c229a5303bb13eb5075a20",
+        "state": "SUCCEEDED"
+      },
+      {
+        "action": "snapshot_delete",
+        "id": "1c33a485d1adee977d68226e53410054",
+        "state": "SUCCEEDED"
+      },
+      {
+        "action": "box_delete",
+        "id": "c93ea91fbb6860c10bfd0eff34c64d69",
+        "state": "SUCCEEDED"
+      }
+    ],
+    "file_negative": {
+      "scope": "CONNECTOR_SCHEMA_REJECTED_BEFORE_DISPATCH",
+      "modes": [
+        "replace",
+        "delete"
+      ],
+      "before_tracking": "0c354bf7125d08d9bc8b82d21dad29f1",
+      "after_tracking": "5f602d098955be6ffc0c4e8329a1c776",
+      "sha256": "37e355559c408346fde06bb749bfb3f845b9db8f05dd986b070c2fff9f59a11b",
+      "bytes": 13
+    },
+    "snapshot": {
+      "id": "81ae2976ac66bda0cdabbc07b51afbd8",
+      "native_update_id": "31bbb46e-1a55-41c6-8760-54199e4969ea",
+      "observed_expires_at": "2026-12-05T06:00:00Z",
+      "readback_tracking": "261549cfe00e9147597c876806fc7831",
+      "absence_tracking": "95b7ecf3074090d810ae9fc5058674a5"
+    },
+    "cleanup": {
+      "owned_before": 4,
+      "owned_after": 4,
+      "pending_creates": 0,
+      "exact_box_list": []
+    },
+    "catalogs_empty": {
+      "L0": "97343e1e38141ebafc555cfc574eece3",
+      "L1_test1": "99aab4f8a3da18b75453d386c3a98ddb",
+      "L1_test2": "fd454f014553c6ae8dfacc0e285073a3",
+      "L1_test3": "d7a32f6aadc2e4eded6687ad07c24d29"
+    }
+  },
+  "offline": {
+    "operation": "6f9efde3b46531537abfba6159b19c23",
+    "guest_exit_code": 0,
+    "mcp_tests": 51,
+    "witness_tests": 15,
+    "plan": {
+      "cases": 19,
+      "steps": 273,
+      "assertions": 579,
+      "labels": 271,
+      "typed_errors": 2,
+      "selectors_exercised": [
+        107,
+        117
+      ],
+      "selectors_expected": [
+        106,
+        117
+      ],
+      "boundaries": [
+        35,
+        47
+      ]
+    },
+    "yaml_parsed": true
+  },
+  "limits": [
+    "NEW_EXACT_HEAD_FULL_NOT_OBSERVED",
+    "REMOVE_TEMPORARY_PR215_SELECTOR_BEFORE_MERGE",
+    "AUTOMATIC_CREDENTIAL_LIFECYCLE_NOT_LIVE_TESTED",
+    "PROMOTE_CATALOG_EMPTY",
+    "FRESH_RC21_MCP_GC_APPLY_OPEN",
+    "STABLE_TARGET_AND_OWNER_DISPOSITIONS_OPEN"
+  ]
+}

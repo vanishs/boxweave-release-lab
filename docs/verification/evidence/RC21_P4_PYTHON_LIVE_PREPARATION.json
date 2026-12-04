@@ -1,0 +1,787 @@
+{
+  "status": "PREPARED_NOT_EXECUTED",
+  "source_commit": "a9e0dd6d3fc81375f089d602342d9cb60969a666",
+  "controller": "pr208-c114-native",
+  "working_directory": "/root/pr215-p4-py-live-1202",
+  "batch_id": "pr215-p4-py-live-1202",
+  "planned": {
+    "cases": 7,
+    "steps": 110,
+    "assertions": 224,
+    "typed_negative": 1
+  },
+  "inner": {
+    "commit": "32bb92b5460313d53e1288cf03b59c53355af745",
+    "items": [
+      {
+        "operation_id": "1724cea668fd06b2da34498af6f76e4c",
+        "result": {
+          "diagnostic": {
+            "cause_domain": "NONE_RECORDED",
+            "evidence_source": "SQLITE_DURABLE",
+            "guest_outcome": "NOT_APPLICABLE",
+            "native_receipt": "RECORDED",
+            "next_action": {
+              "kind": "NONE"
+            },
+            "output_metadata": "NOT_APPLICABLE",
+            "status_class": "TERMINAL",
+            "stderr_recorded": false,
+            "stdout_recorded": false,
+            "wait_outcome": "TERMINAL"
+          },
+          "operation": {
+            "action": "box_create",
+            "box_id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+            "box_uuid": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+            "created_at": 1796271424644437000,
+            "created_at_ns": "1796271424644436922",
+            "incarnation": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+            "native_operation_id": "4a30f843-d598-4879-a07b-02fc9597ce06",
+            "next_action": {
+              "kind": "NONE"
+            },
+            "operation_id": "1724cea668fd06b2da34498af6f76e4c",
+            "resources": [
+              {
+                "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+                "role": "created",
+                "type": "box"
+              }
+            ],
+            "state": "SUCCEEDED",
+            "tracking_id": "9d15ee8c2317f7939461f14ba0065aa0",
+            "updated_at": 1796271432604955000,
+            "updated_at_ns": "1796271432604954799",
+            "work_ref": "pr215-p4-py-live-1202"
+          },
+          "recovery_navigation": {
+            "approval_capability": "TRUSTED_CLIENT_APPROVAL_UNAVAILABLE",
+            "as_of_ns": 1796271521906122800,
+            "claim_protection": "NOT_UNKNOWN",
+            "disposition": "NO_RECOVERY_REQUIRED",
+            "legacy_window_bounded": false,
+            "links_truncated": false,
+            "native_live_verified": false,
+            "next_action": {
+              "kind": "NONE"
+            },
+            "operation_state": "SUCCEEDED",
+            "operation_updated_at_ns": 1796271432604955000,
+            "output_availability": "NOT_APPLICABLE",
+            "recent_recoveries": [],
+            "source": "SQLITE_SNAPSHOT"
+          },
+          "recovery_snapshot_matches_operation": true
+        },
+        "status": "FOUND"
+      },
+      {
+        "operation_id": "bf32d113fd0d0dc9866ff062bbab6287",
+        "result": {
+          "diagnostic": {
+            "cause_domain": "NONE_RECORDED",
+            "evidence_source": "SQLITE_DURABLE",
+            "guest_outcome": "NOT_APPLICABLE",
+            "native_receipt": "RECORDED",
+            "next_action": {
+              "kind": "NONE"
+            },
+            "output_metadata": "NOT_APPLICABLE",
+            "status_class": "TERMINAL",
+            "stderr_recorded": false,
+            "stdout_recorded": false,
+            "wait_outcome": "TERMINAL"
+          },
+          "operation": {
+            "action": "box_create",
+            "box_id": "b5013fa2-36bf-44c5-aad3-357662a4d177",
+            "box_uuid": "b5013fa2-36bf-44c5-aad3-357662a4d177",
+            "created_at": 1796271434024987400,
+            "created_at_ns": "1796271434024987495",
+            "incarnation": "b5013fa2-36bf-44c5-aad3-357662a4d177",
+            "native_operation_id": "3596f49a-5cde-4f09-8298-24c657fbebfa",
+            "next_action": {
+              "kind": "NONE"
+            },
+            "operation_id": "bf32d113fd0d0dc9866ff062bbab6287",
+            "resources": [
+              {
+                "id": "b5013fa2-36bf-44c5-aad3-357662a4d177",
+                "role": "created",
+                "type": "box"
+              }
+            ],
+            "state": "SUCCEEDED",
+            "tracking_id": "4db23763d2b4e348e45b50ae1d4b7afd",
+            "updated_at": 1796271441183876900,
+            "updated_at_ns": "1796271441183876870",
+            "work_ref": "pr215-p4-py-live-1202"
+          },
+          "recovery_navigation": {
+            "approval_capability": "TRUSTED_CLIENT_APPROVAL_UNAVAILABLE",
+            "as_of_ns": 1796271521906966500,
+            "claim_protection": "NOT_UNKNOWN",
+            "disposition": "NO_RECOVERY_REQUIRED",
+            "legacy_window_bounded": false,
+            "links_truncated": false,
+            "native_live_verified": false,
+            "next_action": {
+              "kind": "NONE"
+            },
+            "operation_state": "SUCCEEDED",
+            "operation_updated_at_ns": 1796271441183876900,
+            "output_availability": "NOT_APPLICABLE",
+            "recent_recoveries": [],
+            "source": "SQLITE_SNAPSHOT"
+          },
+          "recovery_snapshot_matches_operation": true
+        },
+        "status": "FOUND"
+      },
+      {
+        "operation_id": "469e8cec52b129cded3107f62f08fc01",
+        "result": {
+          "diagnostic": {
+            "cause_domain": "NONE_RECORDED",
+            "evidence_source": "SQLITE_DURABLE",
+            "guest_outcome": "NOT_APPLICABLE",
+            "native_receipt": "RECORDED",
+            "next_action": {
+              "kind": "NONE"
+            },
+            "output_metadata": "NOT_APPLICABLE",
+            "status_class": "TERMINAL",
+            "stderr_recorded": false,
+            "stdout_recorded": false,
+            "wait_outcome": "TERMINAL"
+          },
+          "operation": {
+            "action": "box_wait_ready",
+            "box_uuid": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+            "created_at": 1796271452075473400,
+            "created_at_ns": "1796271452075473443",
+            "incarnation": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+            "native_operation_id": "f7f1a021-2ff4-47fc-a8a1-47000e077bd4",
+            "next_action": {
+              "kind": "NONE"
+            },
+            "operation_id": "469e8cec52b129cded3107f62f08fc01",
+            "resources": [
+              {
+                "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+                "role": "affected",
+                "type": "box"
+              }
+            ],
+            "state": "SUCCEEDED",
+            "tracking_id": "013bdfb1f8375eabe0a2feaa0e8a0862",
+            "updated_at": 1796271452536643600,
+            "updated_at_ns": "1796271452536643488",
+            "work_ref": "pr215-p4-py-live-1202"
+          },
+          "readiness": {
+            "checked_at_ns": 1796271452536005000,
+            "checks": [
+              "exec",
+              "ipv4",
+              "ipv6",
+              "running"
+            ],
+            "deadline_ns": 1796271512075473400,
+            "exec_ready": "ready",
+            "guest_exit_code": 0,
+            "ipv4_assigned": "ready",
+            "ipv6_assigned": "ready",
+            "ready": true,
+            "running": "ready",
+            "started_at_ns": 1796271452075473400
+          },
+          "recovery_navigation": {
+            "approval_capability": "TRUSTED_CLIENT_APPROVAL_UNAVAILABLE",
+            "as_of_ns": 1796271521907389400,
+            "claim_protection": "NOT_UNKNOWN",
+            "disposition": "NO_RECOVERY_REQUIRED",
+            "legacy_window_bounded": false,
+            "links_truncated": false,
+            "native_live_verified": false,
+            "next_action": {
+              "kind": "NONE"
+            },
+            "operation_state": "SUCCEEDED",
+            "operation_updated_at_ns": 1796271452536643600,
+            "output_availability": "NOT_APPLICABLE",
+            "recent_recoveries": [],
+            "source": "SQLITE_SNAPSHOT"
+          },
+          "recovery_snapshot_matches_operation": true
+        },
+        "status": "FOUND"
+      },
+      {
+        "operation_id": "1a3c8564c8d37a059e5c819954122b87",
+        "result": {
+          "diagnostic": {
+            "cause_domain": "NONE_RECORDED",
+            "evidence_source": "SQLITE_DURABLE",
+            "guest_outcome": "NOT_APPLICABLE",
+            "native_receipt": "RECORDED",
+            "next_action": {
+              "kind": "NONE"
+            },
+            "output_metadata": "NOT_APPLICABLE",
+            "status_class": "TERMINAL",
+            "stderr_recorded": false,
+            "stdout_recorded": false,
+            "wait_outcome": "TERMINAL"
+          },
+          "operation": {
+            "action": "box_wait_ready",
+            "box_uuid": "b5013fa2-36bf-44c5-aad3-357662a4d177",
+            "created_at": 1796271453822768600,
+            "created_at_ns": "1796271453822768531",
+            "incarnation": "b5013fa2-36bf-44c5-aad3-357662a4d177",
+            "native_operation_id": "af192602-129c-4a54-951e-c5943a1f934b",
+            "next_action": {
+              "kind": "NONE"
+            },
+            "operation_id": "1a3c8564c8d37a059e5c819954122b87",
+            "resources": [
+              {
+                "id": "b5013fa2-36bf-44c5-aad3-357662a4d177",
+                "role": "affected",
+                "type": "box"
+              }
+            ],
+            "state": "SUCCEEDED",
+            "tracking_id": "a78d78227548d3d9b578df401b28c5ee",
+            "updated_at": 1796271454202100500,
+            "updated_at_ns": "1796271454202100594",
+            "work_ref": "pr215-p4-py-live-1202"
+          },
+          "readiness": {
+            "checked_at_ns": 1796271454201624000,
+            "checks": [
+              "exec",
+              "ipv4",
+              "ipv6",
+              "running"
+            ],
+            "deadline_ns": 1796271513822768600,
+            "exec_ready": "ready",
+            "guest_exit_code": 0,
+            "ipv4_assigned": "ready",
+            "ipv6_assigned": "ready",
+            "ready": true,
+            "running": "ready",
+            "started_at_ns": 1796271453822768600
+          },
+          "recovery_navigation": {
+            "approval_capability": "TRUSTED_CLIENT_APPROVAL_UNAVAILABLE",
+            "as_of_ns": 1796271521907713500,
+            "claim_protection": "NOT_UNKNOWN",
+            "disposition": "NO_RECOVERY_REQUIRED",
+            "legacy_window_bounded": false,
+            "links_truncated": false,
+            "native_live_verified": false,
+            "next_action": {
+              "kind": "NONE"
+            },
+            "operation_state": "SUCCEEDED",
+            "operation_updated_at_ns": 1796271454202100500,
+            "output_availability": "NOT_APPLICABLE",
+            "recent_recoveries": [],
+            "source": "SQLITE_SNAPSHOT"
+          },
+          "recovery_snapshot_matches_operation": true
+        },
+        "status": "FOUND"
+      }
+    ],
+    "tracking_id": "71866dcbd13fe25c59d2c3fde6cbcf5a",
+    "version": "1.0.0-rc.21"
+  },
+  "outer": [
+    {
+      "original": {
+        "commit": "32bb92b5460313d53e1288cf03b59c53355af745",
+        "diagnostic": {
+          "cause_domain": "NONE_RECORDED",
+          "evidence_source": "SQLITE_DURABLE",
+          "guest_exit_code": 0,
+          "guest_outcome": "EXIT_ZERO",
+          "native_receipt": "RECORDED",
+          "next_action": {
+            "kind": "READ_OUTPUT",
+            "operation_id": "7416f3b85c709a24e99a516481fd7b23",
+            "stream": "both",
+            "tool": "operation_output_get"
+          },
+          "output_metadata": "RECORDED_NOT_LIVE_VERIFIED",
+          "status_class": "TERMINAL",
+          "stderr_recorded": true,
+          "stdout_recorded": true,
+          "wait_outcome": "TERMINAL"
+        },
+        "operation": {
+          "action": "box_exec",
+          "box_uuid": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+          "created_at": 1796271456019649500,
+          "created_at_ns": "1796271456019649604",
+          "incarnation": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+          "native_operation_id": "96d5a050-a463-420a-a2c5-5afe4c32b73c",
+          "next_action": {
+            "kind": "READ_OUTPUT",
+            "operation_id": "7416f3b85c709a24e99a516481fd7b23",
+            "stream": "both",
+            "tool": "operation_output_get"
+          },
+          "operation_id": "7416f3b85c709a24e99a516481fd7b23",
+          "resources": [
+            {
+              "id": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+              "role": "affected",
+              "type": "box"
+            }
+          ],
+          "state": "SUCCEEDED",
+          "tracking_id": "70ac7615b82ee01074c7653b299840c0",
+          "updated_at": 1796271457197154000,
+          "updated_at_ns": "1796271457197154005",
+          "work_ref": "pr215-p4-py-live-1202"
+        },
+        "recovery_navigation": {
+          "approval_capability": "TRUSTED_CLIENT_APPROVAL_UNAVAILABLE",
+          "as_of_ns": 1796271518501686300,
+          "claim_protection": "NOT_UNKNOWN",
+          "disposition": "NO_RECOVERY_REQUIRED",
+          "legacy_window_bounded": false,
+          "links_truncated": false,
+          "native_live_verified": false,
+          "next_action": {
+            "kind": "READ_OUTPUT",
+            "operation_id": "7416f3b85c709a24e99a516481fd7b23",
+            "stream": "both",
+            "tool": "operation_output_get"
+          },
+          "operation_state": "SUCCEEDED",
+          "operation_updated_at_ns": 1796271457197154000,
+          "output_availability": "NOT_CHECKED_USE_OPERATION_OUTPUT_GET",
+          "recent_recoveries": [],
+          "source": "SQLITE_SNAPSHOT"
+        },
+        "recovery_snapshot_matches_operation": true,
+        "tracking_id": "be8416acf51741ca88ae698d439aff37",
+        "version": "1.0.0-rc.21"
+      },
+      "output": {
+        "availability": "per_stream",
+        "command_success": true,
+        "content_base64": "",
+        "ended": false,
+        "exit_code": 0,
+        "next_offset": 0,
+        "offset": 0,
+        "operation_id": "7416f3b85c709a24e99a516481fd7b23",
+        "stream": "both",
+        "streams": [
+          {
+            "availability": "available",
+            "command_success": true,
+            "content_base64": "",
+            "ended": true,
+            "exit_code": 0,
+            "format": "text",
+            "next_offset": 164,
+            "offset": 0,
+            "operation_id": "7416f3b85c709a24e99a516481fd7b23",
+            "source": "native",
+            "stream": "stdout",
+            "text": "b4e25d3f3ace60a35e26b9731bf69afa81ca9e30b766b70cc030df743044ca20  /usr/local/bin/boxweave\n13bd864d-d402-41c8-a28d-92f99f4a00d0\nb5013fa2-36bf-44c5-aad3-357662a4d177\n",
+            "tracking_id": "fcfc7d268fb7f7ab5b692b5576ff40d8",
+            "truncated": false
+          },
+          {
+            "availability": "available",
+            "command_success": true,
+            "content_base64": "",
+            "ended": true,
+            "exit_code": 0,
+            "format": "text",
+            "next_offset": 0,
+            "offset": 0,
+            "operation_id": "7416f3b85c709a24e99a516481fd7b23",
+            "source": "native",
+            "stream": "stderr",
+            "text": "",
+            "tracking_id": "0d6fc09c40e7dd6ab939036ae6ffea6d",
+            "truncated": false
+          }
+        ],
+        "tracking_id": "fcfc7d268fb7f7ab5b692b5576ff40d8",
+        "truncated": false
+      }
+    },
+    {
+      "original": {
+        "commit": "32bb92b5460313d53e1288cf03b59c53355af745",
+        "diagnostic": {
+          "cause_domain": "NONE_RECORDED",
+          "evidence_source": "SQLITE_DURABLE",
+          "guest_exit_code": 0,
+          "guest_outcome": "EXIT_ZERO",
+          "native_receipt": "RECORDED",
+          "next_action": {
+            "kind": "READ_OUTPUT",
+            "operation_id": "5a37f0c180a6e0faeb94a0a45fdaba6c",
+            "stream": "both",
+            "tool": "operation_output_get"
+          },
+          "output_metadata": "RECORDED_NOT_LIVE_VERIFIED",
+          "status_class": "TERMINAL",
+          "stderr_recorded": true,
+          "stdout_recorded": true,
+          "wait_outcome": "TERMINAL"
+        },
+        "operation": {
+          "action": "box_exec",
+          "box_uuid": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+          "created_at": 1796271472011188700,
+          "created_at_ns": "1796271472011188661",
+          "incarnation": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+          "native_operation_id": "f8536ee5-b02b-40a1-a563-7d479ca706b1",
+          "next_action": {
+            "kind": "READ_OUTPUT",
+            "operation_id": "5a37f0c180a6e0faeb94a0a45fdaba6c",
+            "stream": "both",
+            "tool": "operation_output_get"
+          },
+          "operation_id": "5a37f0c180a6e0faeb94a0a45fdaba6c",
+          "resources": [
+            {
+              "id": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+              "role": "affected",
+              "type": "box"
+            }
+          ],
+          "state": "SUCCEEDED",
+          "tracking_id": "f8761090e52d9d8c623110475bc48495",
+          "updated_at": 1796271472432888300,
+          "updated_at_ns": "1796271472432888369",
+          "work_ref": "pr215-p4-py-live-1202"
+        },
+        "recovery_navigation": {
+          "approval_capability": "TRUSTED_CLIENT_APPROVAL_UNAVAILABLE",
+          "as_of_ns": 1796271519491682600,
+          "claim_protection": "NOT_UNKNOWN",
+          "disposition": "NO_RECOVERY_REQUIRED",
+          "legacy_window_bounded": false,
+          "links_truncated": false,
+          "native_live_verified": false,
+          "next_action": {
+            "kind": "READ_OUTPUT",
+            "operation_id": "5a37f0c180a6e0faeb94a0a45fdaba6c",
+            "stream": "both",
+            "tool": "operation_output_get"
+          },
+          "operation_state": "SUCCEEDED",
+          "operation_updated_at_ns": 1796271472432888300,
+          "output_availability": "NOT_CHECKED_USE_OPERATION_OUTPUT_GET",
+          "recent_recoveries": [],
+          "source": "SQLITE_SNAPSHOT"
+        },
+        "recovery_snapshot_matches_operation": true,
+        "tracking_id": "f3f087f9ac371c5396d5bac7e8153a5a",
+        "version": "1.0.0-rc.21"
+      },
+      "output": {
+        "availability": "per_stream",
+        "command_success": true,
+        "content_base64": "",
+        "ended": false,
+        "exit_code": 0,
+        "next_offset": 0,
+        "offset": 0,
+        "operation_id": "5a37f0c180a6e0faeb94a0a45fdaba6c",
+        "stream": "both",
+        "streams": [
+          {
+            "availability": "available",
+            "command_success": true,
+            "content_base64": "",
+            "ended": true,
+            "exit_code": 0,
+            "format": "text",
+            "next_offset": 325,
+            "offset": 0,
+            "operation_id": "5a37f0c180a6e0faeb94a0a45fdaba6c",
+            "source": "native",
+            "stream": "stdout",
+            "text": "scripts/mcp_lab.py 0976917420c284c419d7d0fe467318c9dce844c4\nscripts/mcp_suite.py 83d516194b464314ab28a7d127ea2e1869f21cd8\nscripts/mcp_suite_batch.py 7f545b8bb909af7aec3d1afd94407f732723e1a7\nscripts/mcp_testkit.py 537f42119704894adf23e2e82c70631909624768\nscripts/mcp_resource_probe.py 424cddafcfcccc574b12d2e594829611c646421b\n",
+            "tracking_id": "fcd2f5e53d99883880f28c0ec1d3aaad",
+            "truncated": false
+          },
+          {
+            "availability": "available",
+            "command_success": true,
+            "content_base64": "",
+            "ended": true,
+            "exit_code": 0,
+            "format": "text",
+            "next_offset": 0,
+            "offset": 0,
+            "operation_id": "5a37f0c180a6e0faeb94a0a45fdaba6c",
+            "source": "native",
+            "stream": "stderr",
+            "text": "",
+            "tracking_id": "f6a423278def247870ac849b46484671",
+            "truncated": false
+          }
+        ],
+        "tracking_id": "fcd2f5e53d99883880f28c0ec1d3aaad",
+        "truncated": false
+      }
+    },
+    {
+      "original": {
+        "commit": "32bb92b5460313d53e1288cf03b59c53355af745",
+        "diagnostic": {
+          "cause_domain": "NONE_RECORDED",
+          "evidence_source": "SQLITE_DURABLE",
+          "guest_exit_code": 0,
+          "guest_outcome": "EXIT_ZERO",
+          "native_receipt": "RECORDED",
+          "next_action": {
+            "kind": "READ_OUTPUT",
+            "operation_id": "91a079cdbeb6b0d71c60225eb71a6968",
+            "stream": "both",
+            "tool": "operation_output_get"
+          },
+          "output_metadata": "RECORDED_NOT_LIVE_VERIFIED",
+          "status_class": "TERMINAL",
+          "stderr_recorded": true,
+          "stdout_recorded": true,
+          "wait_outcome": "TERMINAL"
+        },
+        "operation": {
+          "action": "box_exec",
+          "box_uuid": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+          "created_at": 1796271487579925500,
+          "created_at_ns": "1796271487579925598",
+          "incarnation": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+          "native_operation_id": "675a28ce-2b85-46be-bd25-d77579342e8c",
+          "next_action": {
+            "kind": "READ_OUTPUT",
+            "operation_id": "91a079cdbeb6b0d71c60225eb71a6968",
+            "stream": "both",
+            "tool": "operation_output_get"
+          },
+          "operation_id": "91a079cdbeb6b0d71c60225eb71a6968",
+          "resources": [
+            {
+              "id": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+              "role": "affected",
+              "type": "box"
+            }
+          ],
+          "state": "SUCCEEDED",
+          "tracking_id": "27ff5b675d663d6cb7c90d58e7c9c779",
+          "updated_at": 1796271488017102300,
+          "updated_at_ns": "1796271488017102219",
+          "work_ref": "pr215-p4-py-live-1202"
+        },
+        "recovery_navigation": {
+          "approval_capability": "TRUSTED_CLIENT_APPROVAL_UNAVAILABLE",
+          "as_of_ns": 1796271520244824600,
+          "claim_protection": "NOT_UNKNOWN",
+          "disposition": "NO_RECOVERY_REQUIRED",
+          "legacy_window_bounded": false,
+          "links_truncated": false,
+          "native_live_verified": false,
+          "next_action": {
+            "kind": "READ_OUTPUT",
+            "operation_id": "91a079cdbeb6b0d71c60225eb71a6968",
+            "stream": "both",
+            "tool": "operation_output_get"
+          },
+          "operation_state": "SUCCEEDED",
+          "operation_updated_at_ns": 1796271488017102300,
+          "output_availability": "NOT_CHECKED_USE_OPERATION_OUTPUT_GET",
+          "recent_recoveries": [],
+          "source": "SQLITE_SNAPSHOT"
+        },
+        "recovery_snapshot_matches_operation": true,
+        "tracking_id": "6304c391a7865c185f67021683d04192",
+        "version": "1.0.0-rc.21"
+      },
+      "output": {
+        "availability": "per_stream",
+        "command_success": true,
+        "content_base64": "",
+        "ended": false,
+        "exit_code": 0,
+        "next_offset": 0,
+        "offset": 0,
+        "operation_id": "91a079cdbeb6b0d71c60225eb71a6968",
+        "stream": "both",
+        "streams": [
+          {
+            "availability": "available",
+            "command_success": true,
+            "content_base64": "",
+            "ended": true,
+            "exit_code": 0,
+            "format": "text",
+            "next_offset": 798,
+            "offset": 0,
+            "operation_id": "91a079cdbeb6b0d71c60225eb71a6968",
+            "source": "native",
+            "stream": "stdout",
+            "text": "tests/mcp/p4.json de76c071e0f1010fadff24782664c48d0e90b2b7\ntests/mcp/schema.json 8f59b8817e19d68aab6cceadee3720a70c1fe3c1\ntests/mcp/report-schema.json 81c91c888bf007bca6ceab930d2b0ad47d8947e9\ntests/mcp/scenarios/volume-deep.json d9de2c245c2c8dffa384fc3e7f667bf6d40b19bb\ntests/mcp/scenarios/filesystem-deep.json cab1ec3cfe67f7e3ecdf04607b2a122c810fbc12\ntests/mcp/scenarios/filesystem-staged-transfer.json c6ce678edda00240282d197504d4181504a7125a\ntests/mcp/scenarios/peer-ipv6-packet.json c932cc5610701f9a9834bb36dab2d15f2e517b54\ntests/mcp/scenarios/operation-restart-streams.json fd1e78686bc0486a2d84f09a3c43f57503c4b8b8\ntests/mcp/scenarios/image-portable-boot.json 7d01ffd255bcdb49a01e088d054a870c4d4a6a4b\ntests/mcp/scenarios/filesystem-cross-box-copy.json 0131cd5f950a3f564e5d069050f6201894a12746\n",
+            "tracking_id": "1725d0ecedc3abf1f235405a38930250",
+            "truncated": false
+          },
+          {
+            "availability": "available",
+            "command_success": true,
+            "content_base64": "",
+            "ended": true,
+            "exit_code": 0,
+            "format": "text",
+            "next_offset": 0,
+            "offset": 0,
+            "operation_id": "91a079cdbeb6b0d71c60225eb71a6968",
+            "source": "native",
+            "stream": "stderr",
+            "text": "",
+            "tracking_id": "fbb15393d32bda268f7a8c08210a4be5",
+            "truncated": false
+          }
+        ],
+        "tracking_id": "1725d0ecedc3abf1f235405a38930250",
+        "truncated": false
+      }
+    },
+    {
+      "original": {
+        "commit": "32bb92b5460313d53e1288cf03b59c53355af745",
+        "diagnostic": {
+          "cause_domain": "NONE_RECORDED",
+          "evidence_source": "SQLITE_DURABLE",
+          "guest_exit_code": 0,
+          "guest_outcome": "EXIT_ZERO",
+          "native_receipt": "RECORDED",
+          "next_action": {
+            "kind": "READ_OUTPUT",
+            "operation_id": "c6ea48360b71e6855a4339ffbad4e77b",
+            "stream": "both",
+            "tool": "operation_output_get"
+          },
+          "output_metadata": "RECORDED_NOT_LIVE_VERIFIED",
+          "status_class": "TERMINAL",
+          "stderr_recorded": true,
+          "stdout_recorded": true,
+          "wait_outcome": "TERMINAL"
+        },
+        "operation": {
+          "action": "box_exec",
+          "box_uuid": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+          "created_at": 1796271504972952800,
+          "created_at_ns": "1796271504972952794",
+          "incarnation": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+          "native_operation_id": "5ca4ebc1-c3e5-4ed9-9125-896a6c32b200",
+          "next_action": {
+            "kind": "READ_OUTPUT",
+            "operation_id": "c6ea48360b71e6855a4339ffbad4e77b",
+            "stream": "both",
+            "tool": "operation_output_get"
+          },
+          "operation_id": "c6ea48360b71e6855a4339ffbad4e77b",
+          "resources": [
+            {
+              "id": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+              "role": "affected",
+              "type": "box"
+            }
+          ],
+          "state": "SUCCEEDED",
+          "tracking_id": "1c31a9c7daea086ba6de35f707f807dc",
+          "updated_at": 1796271506150908700,
+          "updated_at_ns": "1796271506150908688",
+          "work_ref": "pr215-p4-py-live-1202"
+        },
+        "recovery_navigation": {
+          "approval_capability": "TRUSTED_CLIENT_APPROVAL_UNAVAILABLE",
+          "as_of_ns": 1796271521025457400,
+          "claim_protection": "NOT_UNKNOWN",
+          "disposition": "NO_RECOVERY_REQUIRED",
+          "legacy_window_bounded": false,
+          "links_truncated": false,
+          "native_live_verified": false,
+          "next_action": {
+            "kind": "READ_OUTPUT",
+            "operation_id": "c6ea48360b71e6855a4339ffbad4e77b",
+            "stream": "both",
+            "tool": "operation_output_get"
+          },
+          "operation_state": "SUCCEEDED",
+          "operation_updated_at_ns": 1796271506150908700,
+          "output_availability": "NOT_CHECKED_USE_OPERATION_OUTPUT_GET",
+          "recent_recoveries": [],
+          "source": "SQLITE_SNAPSHOT"
+        },
+        "recovery_snapshot_matches_operation": true,
+        "tracking_id": "fdf7fd3803d92fab9b6cd137e879afad",
+        "version": "1.0.0-rc.21"
+      },
+      "output": {
+        "availability": "per_stream",
+        "command_success": true,
+        "content_base64": "",
+        "ended": false,
+        "exit_code": 0,
+        "next_offset": 0,
+        "offset": 0,
+        "operation_id": "c6ea48360b71e6855a4339ffbad4e77b",
+        "stream": "both",
+        "streams": [
+          {
+            "availability": "available",
+            "command_success": true,
+            "content_base64": "",
+            "ended": true,
+            "exit_code": 0,
+            "format": "text",
+            "next_offset": 1156,
+            "offset": 0,
+            "operation_id": "c6ea48360b71e6855a4339ffbad4e77b",
+            "source": "native",
+            "stream": "stdout",
+            "text": "[\n  {\n    \"id\": \"volume-deep\",\n    \"inputs\": [\n      \"box\"\n    ],\n    \"steps\": 35,\n    \"tags\": [\n      \"native\",\n      \"volume\",\n      \"p4\"\n    ]\n  },\n  {\n    \"id\": \"filesystem-deep\",\n    \"inputs\": [\n      \"box\"\n    ],\n    \"steps\": 10,\n    \"tags\": [\n      \"native\",\n      \"file\",\n      \"p4\"\n    ]\n  },\n  {\n    \"id\": \"filesystem-staged-transfer\",\n    \"inputs\": [\n      \"box\"\n    ],\n    \"steps\": 16,\n    \"tags\": [\n      \"native\",\n      \"file\",\n      \"p4\"\n    ]\n  },\n  {\n    \"id\": \"peer-ipv6-packet\",\n    \"inputs\": [\n      \"box_a\",\n      \"box_b\"\n    ],\n    \"steps\": 10,\n    \"tags\": [\n      \"native\",\n      \"network\",\n      \"p4\"\n    ]\n  },\n  {\n    \"id\": \"operation-restart-streams\",\n    \"inputs\": [\n      \"box\"\n    ],\n    \"steps\": 10,\n    \"tags\": [\n      \"native\",\n      \"operation\",\n      \"p4\"\n    ]\n  },\n  {\n    \"id\": \"image-portable-boot\",\n    \"inputs\": [],\n    \"steps\": 22,\n    \"tags\": [\n      \"native\",\n      \"image\",\n      \"archive\",\n      \"p4\"\n    ]\n  },\n  {\n    \"id\": \"filesystem-cross-box-copy\",\n    \"inputs\": [\n      \"box_a\",\n      \"box_b\"\n    ],\n    \"steps\": 7,\n    \"tags\": [\n      \"native\",\n      \"file\",\n      \"p4\"\n    ]\n  }\n]\nPREFLIGHT 7 110 224\n",
+            "tracking_id": "6dd77b132bc4367ef9bf721109104548",
+            "truncated": false
+          },
+          {
+            "availability": "available",
+            "command_success": true,
+            "content_base64": "",
+            "ended": true,
+            "exit_code": 0,
+            "format": "text",
+            "next_offset": 0,
+            "offset": 0,
+            "operation_id": "c6ea48360b71e6855a4339ffbad4e77b",
+            "source": "native",
+            "stream": "stderr",
+            "text": "",
+            "tracking_id": "12e82c21e06fc7f1c1f0db252d5f496a",
+            "truncated": false
+          }
+        ],
+        "tracking_id": "6dd77b132bc4367ef9bf721109104548",
+        "truncated": false
+      }
+    }
+  ],
+  "limits": "No live Python MCP batch started. Previously refused credential initialization was not retried; requires ordinary already authorized local client configuration. Two fresh disposable fixtures and staged code deliberately retained for the operator run."
+}

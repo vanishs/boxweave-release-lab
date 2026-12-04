@@ -1,0 +1,347 @@
+"""Isolated P0 design witness, not BoxWeave runtime or an installed acceptance test.
+
+Run: python3 docs/development/native-filesystem-r0/p0_contract_probe.py.txt
+Optional: --previous PATH to preceding P0 contract markdown for counterexamples.
+Uses the actual Operations DDL from the checkout and the proposed SQL fenced
+block in the authoritative P0 contract. No native calls, network or credentials.
+The small admission/progress oracle is an independent specification example;
+P4 must test its actual implementation and concurrency/restart, not this oracle.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import sqlite3
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[3]
+CONTRACT = ROOT / "docs/development/NATIVE_FILESYSTEM_P0_CONTRACT.md"
+STORE = ROOT / "internal/state/store.go"
+OLD = None
+DIGEST = "a" * 64
+STAGE = "b" * 32
+
+
+def extract_sql(path):
+    blocks = re.findall(r"```sql\s*\n(.*?)```", path.read_text(), re.S)
+    assert len(blocks) == 1, "expected exactly one SQL design block"
+    return blocks[0]
+
+
+def operations_ddl():
+    for line in STORE.read_text().splitlines():
+        if line.strip().startswith('"CREATE TABLE operations ('):
+            return json.loads(line.strip().rstrip(","))
+    raise AssertionError("missing exact source Operations DDL")
+
+
+def database(ddl):
+    db = sqlite3.connect(":memory:", isolation_level=None)
+    db.row_factory = sqlite3.Row
+    db.execute("PRAGMA foreign_keys=ON")
+    db.execute(operations_ddl())
+    db.executescript(ddl)
+    return db
+
+
+def op(db, oid, actor="A", layer="L", key=None, state="SUCCEEDED",
+       mode="begin", transfer=None, box="box", incarnation="inc"):
+    intent = {"mode": mode, "transfer_id": transfer}
+    db.execute(
+        """INSERT INTO operations
+        (id,tracking_id,request_id,layer,actor_id,token_id,key_digest,action,
+         intent_digest,safe_intent,box_uuid,incarnation,state,created_at,updated_at)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+        (oid, "track-" + oid, "req-" + oid, layer, actor, "token-" + actor,
+         key or "key-" + oid, "box_file_transfer", DIGEST,
+         json.dumps(intent), box, incarnation, state, 1, 1),
+    )
+
+
+def transfer(db, size=10, quantum=4, attempts=8, state="OPEN"):
+    op(db, "begin")
+    identity = (None, None) if state == "RESERVED" else ("1", "2")
+    db.execute(
+        """INSERT INTO file_transfers
+        (begin_operation_id,stage_id,total_bytes,sha256,chunk_bytes,
+         max_range_attempts,expires_at,state,stage_device,stage_inode)
+        VALUES (?,?,?,?,?,?,?,?,?,?)""",
+        ("begin", STAGE, size, DIGEST, quantum, attempts, 100, state, *identity),
+    )
+
+
+def range_row(db, oid, offset, length, state, actor="A", key=None):
+    op(db, oid, actor=actor, key=key, mode="chunk", transfer="begin",
+       state="SUCCEEDED" if state == "VERIFIED" else
+       "FAILED" if state == "FAILED_NO_EFFECT" else "ADMITTED")
+    db.execute("INSERT INTO file_transfer_ranges VALUES (?,?,?,?,?,?)",
+               ("begin", oid, offset, length, DIGEST, state))
+
+
+def progress(db, as_of=50):
+    """Independent oracle for bounded prefix; corruption must fail closed."""
+    tr = db.execute("SELECT * FROM file_transfers WHERE begin_operation_id='begin'").fetchone()
+    rows = db.execute(
+        """SELECT r.*,o.state AS op_state,o.layer,o.box_uuid,o.incarnation,
+                  o.action,o.safe_intent
+           FROM file_transfer_ranges r JOIN operations o ON o.id=r.operation_id
+           WHERE r.begin_operation_id='begin' ORDER BY r.byte_offset,r.operation_id"""
+    ).fetchall()
+    if len(rows) > tr["max_range_attempts"]:
+        raise ValueError("attempt budget invariant")
+    prefix = 0
+    pending = None
+    for row in rows:
+        if (row["layer"], row["box_uuid"], row["incarnation"], row["action"]) != (
+                "L", "box", "inc", "box_file_transfer"):
+            raise ValueError("wrong linked Operation")
+        intent = json.loads(row["safe_intent"])
+        if intent != {"mode": "chunk", "transfer_id": "begin"}:
+            raise ValueError("wrong intent")
+        if row["state"] == "FAILED_NO_EFFECT":
+            if row["op_state"] != "FAILED":
+                raise ValueError("unsettled failed range")
+            continue
+        expected = min(tr["chunk_bytes"], tr["total_bytes"] - prefix)
+        if (pending is not None or row["byte_offset"] != prefix
+                or expected <= 0 or row["byte_length"] != expected):
+            raise ValueError("gap, overlap or bad quantum")
+        if row["state"] == "VERIFIED":
+            if row["op_state"] != "SUCCEEDED":
+                raise ValueError("unverified original")
+            prefix += row["byte_length"]
+        else:
+            pending = row["operation_id"]
+    if tr["state"] in ("COMMITTED", "ABORTED"):
+        final = db.execute("SELECT * FROM operations WHERE id=?",
+                           (tr["final_operation_id"],)).fetchone()
+        expected_mode = "commit" if tr["state"] == "COMMITTED" else "abort"
+        if (final is None or final["state"] != "SUCCEEDED"
+                or (final["layer"], final["box_uuid"], final["incarnation"], final["action"])
+                != ("L", "box", "inc", "box_file_transfer")
+                or json.loads(final["safe_intent"])
+                != {"mode": expected_mode, "transfer_id": "begin"}
+                or pending is not None
+                or (expected_mode == "commit" and prefix != tr["total_bytes"])):
+            raise ValueError("unsettled or inconsistent final receipt")
+    nxt = None
+    if (tr["state"] == "OPEN" and pending is None
+            and tr["expires_at"] > as_of and not tr["stage_released"]
+            and prefix < tr["total_bytes"] and len(rows) < tr["max_range_attempts"]):
+        nxt = (prefix, min(tr["chunk_bytes"], tr["total_bytes"] - prefix))
+    return prefix, pending, nxt
+
+
+def admit_oracle(db, actor, layer, key, offset, length, active=True,
+                 exact_target=True):
+    """Read-only decision oracle, not actual transactional admission."""
+    if not active or layer != "L":
+        return "DENIED"
+    prior = db.execute(
+        """SELECT r.*,o.id AS original_id FROM operations o
+           LEFT JOIN file_transfer_ranges r ON r.operation_id=o.id
+           WHERE o.layer=? AND o.actor_id=? AND o.key_digest=?""",
+        (layer, actor, key),
+    ).fetchone()
+    if prior is not None:
+        return ("REPLAY", prior["original_id"]) if (
+            prior["byte_offset"], prior["byte_length"], prior["sha256"]
+        ) == (offset, length, DIGEST) else "CONFLICT"
+    if not exact_target:
+        return "DENIED"
+    try:
+        _, _, nxt = progress(db)
+    except ValueError:
+        return "BLOCKED"
+    return "FRESH" if nxt == (offset, length) else "CONFLICT"
+
+
+class ContractProbe(unittest.TestCase):
+    def setUp(self):
+        self.db = database(extract_sql(CONTRACT))
+        self.addCleanup(self.db.close)
+
+    def refused(self, sql, args=()):
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.db.execute(sql, args)
+
+    def test_dynamic_budget_no_ddl_version_bump(self):
+        transfer(self.db, size=256 * 1024 * 1024, quantum=128 * 1024, attempts=4096)
+        self.assertEqual(progress(self.db), (0, None, (0, 131072)))
+        range_row(self.db, "r1", 0, 131072, "VERIFIED")
+        self.assertEqual(progress(self.db)[0], 131072)
+
+    def test_committed_requires_final_receipt_and_kind(self):
+        transfer(self.db)
+        self.refused("UPDATE file_transfers SET state='COMMITTED'")
+        op(self.db, "final", mode="commit", transfer="begin")
+        self.refused("UPDATE file_transfers SET state='COMMITTED',final_operation_id='final',final_kind='abort'")
+        self.refused("UPDATE file_transfers SET state='COMMITTED',final_operation_id='absent',final_kind='commit'")
+        self.refused("UPDATE file_transfers SET state='COMMITTED',final_operation_id='begin',final_kind='commit'")
+        # SQL accepts the locally consistent shape; actual native proof and
+        # complete ranges are additional application invariants, not SQL proof.
+        self.db.execute("UPDATE file_transfers SET state='COMMITTED',final_operation_id='final',final_kind='commit'")
+        with self.assertRaises(ValueError):
+            progress(self.db)
+        for i, (offset, length) in enumerate(((0, 4), (4, 4), (8, 2))):
+            range_row(self.db, "good" + str(i), offset, length, "VERIFIED")
+        self.assertEqual(progress(self.db), (10, None, None))
+        self.db.execute("UPDATE operations SET state='UNKNOWN' WHERE id='final'")
+        with self.assertRaises(ValueError):
+            progress(self.db)
+
+    def test_unknown_never_releases(self):
+        transfer(self.db)
+        self.db.execute("UPDATE file_transfers SET state='UNKNOWN'")
+        self.refused("UPDATE file_transfers SET stage_released=1")
+        self.assertIsNone(progress(self.db)[2])
+
+    def test_open_requires_identity(self):
+        transfer(self.db, state="RESERVED")
+        self.refused("UPDATE file_transfers SET state='OPEN'")
+        self.refused("UPDATE file_transfers SET stage_device='1'")
+        self.refused("UPDATE file_transfers SET stage_released=1")
+        self.db.execute("UPDATE file_transfers SET state='OPEN',stage_device='1',stage_inode='2'")
+
+    def test_structural_bounds_and_digest(self):
+        transfer(self.db)
+        for stmt in (
+            "UPDATE file_transfers SET total_bytes=-1",
+            "UPDATE file_transfers SET total_bytes=1.5",
+            "UPDATE file_transfers SET chunk_bytes=0",
+            "UPDATE file_transfers SET stage_id=printf('%032d',0)||'x'",
+            "UPDATE file_transfers SET sha256=upper(sha256)",
+        ):
+            self.refused(stmt)
+
+    def test_range_fk_and_overflow(self):
+        transfer(self.db)
+        self.refused("INSERT INTO file_transfer_ranges VALUES ('begin','missing',0,4,?,'PENDING')", (DIGEST,))
+        op(self.db, "overflow", mode="chunk", transfer="begin")
+        self.refused("INSERT INTO file_transfer_ranges VALUES ('begin','overflow',9223372036854775807,1,?,'PENDING')", (DIGEST,))
+
+    def test_single_pending_and_duplicate_live_offset(self):
+        transfer(self.db)
+        range_row(self.db, "r1", 0, 4, "PENDING")
+        op(self.db, "r2", mode="chunk", transfer="begin")
+        self.refused("INSERT INTO file_transfer_ranges VALUES ('begin','r2',4,4,?,'PENDING')", (DIGEST,))
+        self.refused("INSERT INTO file_transfer_ranges VALUES ('begin','r2',0,4,?,'VERIFIED')", (DIGEST,))
+        self.assertEqual(progress(self.db), (0, "r1", None))
+
+    def test_overlap_not_hidden_by_max_offset(self):
+        transfer(self.db)
+        range_row(self.db, "r1", 0, 4, "VERIFIED")
+        self.assertEqual(admit_oracle(self.db, "B", "L", "new", 2, 4), "CONFLICT")
+        # Direct invalid insertion demonstrates why application checks
+        # must reject overlap even though different offsets satisfy SQL.
+        range_row(self.db, "corrupt", 2, 4, "VERIFIED")
+        with self.assertRaises(ValueError):
+            progress(self.db)
+
+    def test_gap_and_wrong_final_remainder(self):
+        transfer(self.db)
+        self.assertEqual(admit_oracle(self.db, "B", "L", "new", 4, 4), "CONFLICT")
+        range_row(self.db, "r1", 0, 4, "VERIFIED")
+        range_row(self.db, "r2", 4, 4, "VERIFIED")
+        self.assertEqual(progress(self.db), (8, None, (8, 2)))
+        self.assertEqual(admit_oracle(self.db, "B", "L", "new", 8, 4), "CONFLICT")
+        self.assertEqual(admit_oracle(self.db, "B", "L", "new", 8, 2), "FRESH")
+
+    def test_same_layer_takeover_and_actor_key_scope(self):
+        transfer(self.db)
+        range_row(self.db, "r1", 0, 4, "VERIFIED", actor="A", key="k")
+        self.assertEqual(admit_oracle(self.db, "A", "L", "k", 0, 4), ("REPLAY", "r1"))
+        self.assertEqual(admit_oracle(self.db, "A", "L", "k", 4, 4), "CONFLICT")
+        self.assertEqual(admit_oracle(self.db, "B", "L", "k", 0, 4), "CONFLICT")
+        self.assertEqual(admit_oracle(self.db, "B", "L", "k", 4, 4), "FRESH")
+        range_row(self.db, "r2", 4, 4, "VERIFIED", actor="B", key="k")
+        self.assertEqual(admit_oracle(self.db, "B", "L", "k", 4, 4), ("REPLAY", "r2"))
+        self.assertEqual(admit_oracle(self.db, "B", "other", "k", 8, 2), "DENIED")
+        self.assertEqual(admit_oracle(self.db, "B", "L", "new", 8, 2, active=False), "DENIED")
+        self.assertEqual(admit_oracle(self.db, "B", "L", "new", 8, 2, exact_target=False), "DENIED")
+
+    def test_pending_and_unknown_block_takeover(self):
+        transfer(self.db)
+        range_row(self.db, "r1", 0, 4, "PENDING", actor="A", key="k")
+        self.assertEqual(admit_oracle(self.db, "B", "L", "k", 0, 4), "CONFLICT")
+        self.db.execute("UPDATE file_transfers SET state='UNKNOWN'")
+        self.assertEqual(admit_oracle(self.db, "A", "L", "k", 0, 4), ("REPLAY", "r1"))
+        self.assertEqual(admit_oracle(self.db, "A", "L", "new", 0, 4), "CONFLICT")
+
+    def test_failed_no_effect_history_retained(self):
+        transfer(self.db)
+        range_row(self.db, "failed", 0, 4, "FAILED_NO_EFFECT", key="old")
+        self.assertEqual(admit_oracle(self.db, "A", "L", "old", 0, 4), ("REPLAY", "failed"))
+        self.assertEqual(admit_oracle(self.db, "B", "L", "new", 0, 4), "FRESH")
+        range_row(self.db, "new", 0, 4, "VERIFIED", actor="B")
+        self.assertEqual(progress(self.db)[0], 4)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM file_transfer_ranges").fetchone()[0], 2)
+
+    def test_60_percent_and_terminal_begin_distinction(self):
+        transfer(self.db, size=10, quantum=2)
+        for i in range(3):
+            range_row(self.db, "r" + str(i), i * 2, 2, "VERIFIED")
+        self.assertEqual(progress(self.db), (6, None, (6, 2)))
+        self.assertEqual(self.db.execute("SELECT state FROM operations WHERE id='begin'").fetchone()[0], "SUCCEEDED")
+        self.assertEqual(self.db.execute("SELECT state FROM file_transfers").fetchone()[0], "OPEN")
+
+    def test_zero_length_and_attempt_exhaustion(self):
+        transfer(self.db, size=0)
+        self.assertEqual(progress(self.db), (0, None, None))
+        self.db.execute("UPDATE file_transfers SET total_bytes=4,max_range_attempts=1")
+        range_row(self.db, "r1", 0, 4, "FAILED_NO_EFFECT")
+        self.assertEqual(progress(self.db), (0, None, None))
+
+    def test_wrong_link_and_unsucceeded_original(self):
+        transfer(self.db)
+        range_row(self.db, "r1", 0, 4, "VERIFIED")
+        self.db.execute("UPDATE operations SET layer='other' WHERE id='r1'")
+        with self.assertRaises(ValueError):
+            progress(self.db)
+        self.db.execute("UPDATE operations SET layer='L',state='UNKNOWN' WHERE id='r1'")
+        with self.assertRaises(ValueError):
+            progress(self.db)
+
+    def test_expired_projection_and_failed_shape(self):
+        transfer(self.db)
+        self.assertIsNone(progress(self.db, as_of=100)[2])
+        self.refused("UPDATE file_transfers SET state='FAILED'")
+
+    def test_non_range_original_key_cannot_be_borrowed(self):
+        transfer(self.db)
+        op(self.db, "other", actor="A", key="used", mode="copy")
+        self.assertEqual(admit_oracle(self.db, "A", "L", "used", 0, 4), "CONFLICT")
+        self.assertEqual(admit_oracle(self.db, "B", "L", "used", 0, 4), "FRESH")
+
+    def test_previous_ddl_counterexamples(self):
+        if OLD is None:
+            self.skipTest("previous contract not supplied")
+        old = database(extract_sql(OLD))
+        self.addCleanup(old.close)
+        op(old, "begin")
+        old.execute(
+            """INSERT INTO file_transfers
+               (begin_operation_id,stage_id,total_bytes,sha256,expires_at,state,
+                stage_device,stage_inode) VALUES (?,?,?,?,?,?,?,?)""",
+            ("begin", STAGE, 10, DIGEST, 100, "COMMITTED", "1", "2"),
+        )
+        self.assertIsNone(old.execute("SELECT final_operation_id FROM file_transfers").fetchone()[0])
+        for oid, offset in (("r1", 0), ("r2", 2)):
+            op(old, oid)
+            old.execute("INSERT INTO file_transfer_ranges VALUES (?,?,?,?,?,?)",
+                        ("begin", offset, 4, DIGEST, oid, 1))
+        self.assertEqual(old.execute("SELECT count(*) FROM file_transfer_ranges").fetchone()[0], 2)
+        print("OLD_DDL_COMMITTED_WITHOUT_FINAL_AND_OVERLAP=REPRODUCED")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--previous", type=Path)
+    args = parser.parse_args()
+    OLD = args.previous
+    print("SQLite", sqlite3.sqlite_version,
+          "contract_sha256", hashlib.sha256(CONTRACT.read_bytes()).hexdigest(),
+          "source_sha256", hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
+    unittest.main(argv=[sys.argv[0], "-v"])

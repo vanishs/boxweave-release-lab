@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "id": "filesystem-artifact-roundtrip",
+  "variables": {
+    "marker": "suite-research-marker\n"
+  },
+  "steps": [
+    {
+      "id": "create",
+      "tool": "box_file_apply",
+      "args": {
+        "mode": "create",
+        "box_id": "${box}",
+        "path": "/root/${run_id}-proof.txt",
+        "content_text": "${marker}",
+        "idempotency_key": "${run_id}-file-create",
+        "work_ref": "${run_id}"
+      },
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 30
+      },
+      "capture": {
+        "original": "/operation/operation_id"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_file_apply-create"
+      ]
+    },
+    {
+      "id": "read",
+      "tool": "box_file_read",
+      "args": {
+        "mode": "text",
+        "box_id": "${box}",
+        "path": "/root/${run_id}-proof.txt"
+      },
+      "capture": {
+        "digest": "/page_sha256"
+      },
+      "assert": [
+        {
+          "path": "/text",
+          "equals": "${marker}"
+        },
+        {
+          "path": "/whole_file",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "box_file_read-read"
+      ]
+    },
+    {
+      "id": "artifact",
+      "tool": "artifact_apply",
+      "args": {
+        "action": "from_file",
+        "source_box_id": "${box}",
+        "source_path": "/root/${run_id}-proof.txt",
+        "idempotency_key": "${run_id}-artifact",
+        "work_ref": "${run_id}"
+      },
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 30
+      },
+      "capture": {
+        "artifact": "/operation/artifact_id"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "artifact_apply-artifact"
+      ]
+    },
+    {
+      "id": "artifact_detail",
+      "tool": "artifact_read",
+      "args": {
+        "mode": "detail",
+        "artifact_id": "${artifact}"
+      },
+      "assert": [
+        {
+          "path": "/artifacts/0/sha256",
+          "equals": "${digest}"
+        },
+        {
+          "path": "/artifacts/0/state",
+          "equals": "SEALED"
+        }
+      ],
+      "coverage": [
+        "artifact_read-artifact_detail"
+      ]
+    },
+    {
+      "id": "transfer",
+      "tool": "box_file_transfer",
+      "args": {
+        "mode": "from_artifact",
+        "artifact_id": "${artifact}",
+        "destination": {
+          "box_id": "${box}",
+          "path": "/root/${run_id}-copy.txt"
+        },
+        "idempotency_key": "${run_id}-copy",
+        "work_ref": "${run_id}"
+      },
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 30
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_file_transfer-transfer"
+      ]
+    },
+    {
+      "id": "verify",
+      "tool": "box_file_read",
+      "args": {
+        "mode": "text",
+        "box_id": "${box}",
+        "path": "/root/${run_id}-copy.txt"
+      },
+      "assert": [
+        {
+          "path": "/page_sha256",
+          "equals": "${digest}"
+        },
+        {
+          "path": "/text",
+          "equals": "${marker}"
+        }
+      ],
+      "coverage": [
+        "box_file_read-verify"
+      ]
+    },
+    {
+      "id": "refuse_existing",
+      "tool": "box_file_transfer",
+      "args": {
+        "mode": "from_artifact",
+        "artifact_id": "${artifact}",
+        "destination": {
+          "box_id": "${box}",
+          "path": "/root/${run_id}-copy.txt"
+        },
+        "idempotency_key": "${run_id}-copy-negative",
+        "work_ref": "${run_id}"
+      },
+      "wait": {
+        "state": "FAILED",
+        "timeout_seconds": 30
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "FAILED"
+        },
+        {
+          "path": "/operation/error_class",
+          "equals": "SFTP_EXCLUSIVE_TARGET_EXISTS"
+        }
+      ],
+      "coverage": [
+        "box_file_transfer-refuse_existing"
+      ]
+    },
+    {
+      "id": "cleanup",
+      "tool": "artifact_apply",
+      "args": {
+        "action": "delete",
+        "artifact_id": "${artifact}",
+        "idempotency_key": "${run_id}-artifact-delete",
+        "work_ref": "${run_id}"
+      },
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 30
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "artifact_apply-cleanup"
+      ],
+      "cleanup": true
+    }
+  ],
+  "inputs": [
+    "box"
+  ],
+  "tags": [
+    "native",
+    "file",
+    "artifact"
+  ]
+}

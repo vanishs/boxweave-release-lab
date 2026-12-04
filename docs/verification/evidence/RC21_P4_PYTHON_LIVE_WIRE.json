@@ -1,0 +1,426 @@
+{
+  "source_commit": "a9e0dd6d3fc81375f089d602342d9cb60969a666",
+  "scope": "Installed local Streamable HTTP MCP 2025-11-25, owner-configured dedicated credential; no credential content recorded",
+  "smoke": {
+    "original": {
+      "commit": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_exit_code": 0,
+        "guest_outcome": "EXIT_ZERO",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "READ_OUTPUT",
+          "operation_id": "874d1d27b16ad07fc1705ae09cffe40b",
+          "stream": "both",
+          "tool": "operation_output_get"
+        },
+        "output_metadata": "RECORDED_NOT_LIVE_VERIFIED",
+        "status_class": "TERMINAL",
+        "stderr_recorded": true,
+        "stdout_recorded": true,
+        "wait_outcome": "TERMINAL"
+      },
+      "operation": {
+        "action": "box_exec",
+        "box_uuid": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+        "created_at": 1796271976752020200,
+        "created_at_ns": "1796271976752020213",
+        "incarnation": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+        "native_operation_id": "f9e5f8de-e747-4950-8ddc-0908cb0b2ebd",
+        "next_action": {
+          "kind": "READ_OUTPUT",
+          "operation_id": "874d1d27b16ad07fc1705ae09cffe40b",
+          "stream": "both",
+          "tool": "operation_output_get"
+        },
+        "operation_id": "874d1d27b16ad07fc1705ae09cffe40b",
+        "resources": [
+          {
+            "id": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+            "role": "affected",
+            "type": "box"
+          }
+        ],
+        "state": "SUCCEEDED",
+        "tracking_id": "e722d4f4582f72d45c5a83c8c540dc3b",
+        "updated_at": 1796271977778891500,
+        "updated_at_ns": "1796271977778891405",
+        "work_ref": "pr215-p4-py-live-1202"
+      },
+      "recovery_navigation": {
+        "approval_capability": "TRUSTED_CLIENT_APPROVAL_UNAVAILABLE",
+        "as_of_ns": 1796272219788244500,
+        "claim_protection": "NOT_UNKNOWN",
+        "disposition": "NO_RECOVERY_REQUIRED",
+        "legacy_window_bounded": false,
+        "links_truncated": false,
+        "native_live_verified": false,
+        "next_action": {
+          "kind": "READ_OUTPUT",
+          "operation_id": "874d1d27b16ad07fc1705ae09cffe40b",
+          "stream": "both",
+          "tool": "operation_output_get"
+        },
+        "operation_state": "SUCCEEDED",
+        "operation_updated_at_ns": 1796271977778891500,
+        "output_availability": "NOT_CHECKED_USE_OPERATION_OUTPUT_GET",
+        "recent_recoveries": [],
+        "source": "SQLITE_SNAPSHOT"
+      },
+      "recovery_snapshot_matches_operation": true,
+      "tracking_id": "014c1f0539f8652f8ad94a4756d7a236",
+      "version": "1.0.0-rc.21"
+    },
+    "report": {
+      "checks": [
+        {
+          "name": "tools_list_nonempty",
+          "status": "PASS"
+        },
+        {
+          "name": "expected_tool_count",
+          "status": "PASS"
+        },
+        {
+          "name": "host_status_schema_present",
+          "status": "PASS"
+        },
+        {
+          "name": "expected_schema_version",
+          "status": "PASS"
+        },
+        {
+          "name": "operation_list_bounded",
+          "status": "PASS"
+        },
+        {
+          "name": "activity_source_sqlite",
+          "status": "PASS"
+        },
+        {
+          "name": "activity_does_not_claim_complete_native",
+          "status": "PASS"
+        }
+      ],
+      "duration_ms": 297,
+      "failed": 0,
+      "limits": [
+        "NOT_OAUTH_BROWSER_ACCEPTANCE",
+        "NOT_REAL_AGENT_INTENT",
+        "NOT_NATIVE_POSTSTATE",
+        "NOT_RELEASE_SIGNOFF"
+      ],
+      "passed": 7,
+      "scope": "LOCAL_LOOPBACK_MCP_ONLY",
+      "suite": "boxweave-python-loopback-smoke"
+    }
+  },
+  "wire": {
+    "original": {
+      "commit": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_exit_code": 0,
+        "guest_outcome": "EXIT_ZERO",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "READ_OUTPUT",
+          "operation_id": "9a16a79b5e18bfeffa692b8b278977d7",
+          "stream": "both",
+          "tool": "operation_output_get"
+        },
+        "output_metadata": "RECORDED_NOT_LIVE_VERIFIED",
+        "status_class": "TERMINAL",
+        "stderr_recorded": true,
+        "stdout_recorded": true,
+        "wait_outcome": "TERMINAL"
+      },
+      "operation": {
+        "action": "box_exec",
+        "box_uuid": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+        "created_at": 1796272197367785200,
+        "created_at_ns": "1796272197367785339",
+        "incarnation": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+        "native_operation_id": "912785a4-6cd1-4eef-bbbf-3d450958a01c",
+        "next_action": {
+          "kind": "READ_OUTPUT",
+          "operation_id": "9a16a79b5e18bfeffa692b8b278977d7",
+          "stream": "both",
+          "tool": "operation_output_get"
+        },
+        "operation_id": "9a16a79b5e18bfeffa692b8b278977d7",
+        "resources": [
+          {
+            "id": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+            "role": "affected",
+            "type": "box"
+          }
+        ],
+        "state": "SUCCEEDED",
+        "tracking_id": "0b8a34337d92b68cffefb5b2df3b04f9",
+        "updated_at": 1796272200499293000,
+        "updated_at_ns": "1796272200499292869",
+        "work_ref": "pr215-p4-py-live-1202"
+      },
+      "recovery_navigation": {
+        "approval_capability": "TRUSTED_CLIENT_APPROVAL_UNAVAILABLE",
+        "as_of_ns": 1796272219451215400,
+        "claim_protection": "NOT_UNKNOWN",
+        "disposition": "NO_RECOVERY_REQUIRED",
+        "legacy_window_bounded": false,
+        "links_truncated": false,
+        "native_live_verified": false,
+        "next_action": {
+          "kind": "READ_OUTPUT",
+          "operation_id": "9a16a79b5e18bfeffa692b8b278977d7",
+          "stream": "both",
+          "tool": "operation_output_get"
+        },
+        "operation_state": "SUCCEEDED",
+        "operation_updated_at_ns": 1796272200499293000,
+        "output_availability": "NOT_CHECKED_USE_OPERATION_OUTPUT_GET",
+        "recent_recoveries": [],
+        "source": "SQLITE_SNAPSHOT"
+      },
+      "recovery_snapshot_matches_operation": true,
+      "tracking_id": "e1324c1bfcd155517057ea8da4c7136f",
+      "version": "1.0.0-rc.21"
+    },
+    "file_sha256": "12b5af527751a416a0e848057e2ce2a1f9e854343a62522bf69d44071d653a17",
+    "report": {
+      "suite": "p4-resource-link-wire",
+      "scope": "LOCAL_LOOPBACK_MCP_ONLY",
+      "duration_ms": 2492,
+      "passed": 54,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "read-omitted-structured",
+          "status": "PASS"
+        },
+        {
+          "name": "read-omitted-content",
+          "status": "PASS"
+        },
+        {
+          "name": "read-omitted-types",
+          "status": "PASS"
+        },
+        {
+          "name": "read-omitted-legacy",
+          "status": "PASS"
+        },
+        {
+          "name": "read-identity",
+          "status": "PASS"
+        },
+        {
+          "name": "read-complete",
+          "status": "PASS"
+        },
+        {
+          "name": "read-marker",
+          "status": "PASS"
+        },
+        {
+          "name": "read-false-structured",
+          "status": "PASS"
+        },
+        {
+          "name": "read-false-content",
+          "status": "PASS"
+        },
+        {
+          "name": "read-false-types",
+          "status": "PASS"
+        },
+        {
+          "name": "read-false-legacy",
+          "status": "PASS"
+        },
+        {
+          "name": "read-false-inline-parity",
+          "status": "PASS"
+        },
+        {
+          "name": "read-true-structured",
+          "status": "PASS"
+        },
+        {
+          "name": "read-true-content",
+          "status": "PASS"
+        },
+        {
+          "name": "read-true-types",
+          "status": "PASS"
+        },
+        {
+          "name": "read-true-legacy",
+          "status": "PASS"
+        },
+        {
+          "name": "read-true-link",
+          "status": "PASS"
+        },
+        {
+          "name": "read-true-inline-parity",
+          "status": "PASS"
+        },
+        {
+          "name": "stat-omitted-structured",
+          "status": "PASS"
+        },
+        {
+          "name": "stat-omitted-content",
+          "status": "PASS"
+        },
+        {
+          "name": "stat-omitted-types",
+          "status": "PASS"
+        },
+        {
+          "name": "stat-omitted-legacy",
+          "status": "PASS"
+        },
+        {
+          "name": "stat-identity",
+          "status": "PASS"
+        },
+        {
+          "name": "stat-complete",
+          "status": "PASS"
+        },
+        {
+          "name": "stat-marker",
+          "status": "PASS"
+        },
+        {
+          "name": "stat-false-structured",
+          "status": "PASS"
+        },
+        {
+          "name": "stat-false-content",
+          "status": "PASS"
+        },
+        {
+          "name": "stat-false-types",
+          "status": "PASS"
+        },
+        {
+          "name": "stat-false-legacy",
+          "status": "PASS"
+        },
+        {
+          "name": "stat-false-inline-parity",
+          "status": "PASS"
+        },
+        {
+          "name": "stat-true-structured",
+          "status": "PASS"
+        },
+        {
+          "name": "stat-true-content",
+          "status": "PASS"
+        },
+        {
+          "name": "stat-true-types",
+          "status": "PASS"
+        },
+        {
+          "name": "stat-true-legacy",
+          "status": "PASS"
+        },
+        {
+          "name": "stat-true-link",
+          "status": "PASS"
+        },
+        {
+          "name": "stat-true-inline-parity",
+          "status": "PASS"
+        },
+        {
+          "name": "search-omitted-structured",
+          "status": "PASS"
+        },
+        {
+          "name": "search-omitted-content",
+          "status": "PASS"
+        },
+        {
+          "name": "search-omitted-types",
+          "status": "PASS"
+        },
+        {
+          "name": "search-omitted-legacy",
+          "status": "PASS"
+        },
+        {
+          "name": "search-identity",
+          "status": "PASS"
+        },
+        {
+          "name": "search-complete",
+          "status": "PASS"
+        },
+        {
+          "name": "search-marker",
+          "status": "PASS"
+        },
+        {
+          "name": "search-false-structured",
+          "status": "PASS"
+        },
+        {
+          "name": "search-false-content",
+          "status": "PASS"
+        },
+        {
+          "name": "search-false-types",
+          "status": "PASS"
+        },
+        {
+          "name": "search-false-legacy",
+          "status": "PASS"
+        },
+        {
+          "name": "search-false-inline-parity",
+          "status": "PASS"
+        },
+        {
+          "name": "search-true-structured",
+          "status": "PASS"
+        },
+        {
+          "name": "search-true-content",
+          "status": "PASS"
+        },
+        {
+          "name": "search-true-types",
+          "status": "PASS"
+        },
+        {
+          "name": "search-true-legacy",
+          "status": "PASS"
+        },
+        {
+          "name": "search-true-link",
+          "status": "PASS"
+        },
+        {
+          "name": "search-true-inline-parity",
+          "status": "PASS"
+        }
+      ],
+      "limits": [
+        "NOT_OAUTH_BROWSER_ACCEPTANCE",
+        "NOT_REAL_AGENT_INTENT",
+        "NOT_NATIVE_POSTSTATE",
+        "NOT_RELEASE_SIGNOFF"
+      ],
+      "verdict": "PASS"
+    }
+  }
+}

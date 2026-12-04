@@ -1,0 +1,365 @@
+{
+  "run_id": "pr215-p4-py-live-1202",
+  "report_audit": {
+    "original": {
+      "commit": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_exit_code": 0,
+        "guest_outcome": "EXIT_ZERO",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "READ_OUTPUT",
+          "operation_id": "61dc9d3257896c9601464ed78720c224",
+          "stream": "both",
+          "tool": "operation_output_get"
+        },
+        "output_metadata": "RECORDED_NOT_LIVE_VERIFIED",
+        "status_class": "TERMINAL",
+        "stderr_recorded": true,
+        "stdout_recorded": true,
+        "wait_outcome": "TERMINAL"
+      },
+      "operation": {
+        "action": "box_exec",
+        "box_uuid": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+        "created_at": 1796272237820617000,
+        "created_at_ns": "1796272237820617061",
+        "incarnation": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+        "native_operation_id": "8448510e-93cb-434d-adc8-5ed7c2f77f14",
+        "next_action": {
+          "kind": "READ_OUTPUT",
+          "operation_id": "61dc9d3257896c9601464ed78720c224",
+          "stream": "both",
+          "tool": "operation_output_get"
+        },
+        "operation_id": "61dc9d3257896c9601464ed78720c224",
+        "resources": [
+          {
+            "id": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+            "role": "affected",
+            "type": "box"
+          }
+        ],
+        "state": "SUCCEEDED",
+        "tracking_id": "f821c02e1cec818f029e18493b8331bb",
+        "updated_at": 1796272238166674000,
+        "updated_at_ns": "1796272238166673980",
+        "work_ref": "pr215-p4-py-live-1202"
+      },
+      "recovery_navigation": {
+        "approval_capability": "TRUSTED_CLIENT_APPROVAL_UNAVAILABLE",
+        "as_of_ns": 1796272449833888300,
+        "claim_protection": "NOT_UNKNOWN",
+        "disposition": "NO_RECOVERY_REQUIRED",
+        "legacy_window_bounded": false,
+        "links_truncated": false,
+        "native_live_verified": false,
+        "next_action": {
+          "kind": "READ_OUTPUT",
+          "operation_id": "61dc9d3257896c9601464ed78720c224",
+          "stream": "both",
+          "tool": "operation_output_get"
+        },
+        "operation_state": "SUCCEEDED",
+        "operation_updated_at_ns": 1796272238166674000,
+        "output_availability": "NOT_CHECKED_USE_OPERATION_OUTPUT_GET",
+        "recent_recoveries": [],
+        "source": "SQLITE_SNAPSHOT"
+      },
+      "recovery_snapshot_matches_operation": true,
+      "tracking_id": "fd648ab2595e94c812ac1e09a45c564b",
+      "version": "1.0.0-rc.21"
+    },
+    "output": {
+      "availability": "per_stream",
+      "command_success": true,
+      "content_base64": "",
+      "ended": false,
+      "exit_code": 0,
+      "next_offset": 0,
+      "offset": 0,
+      "operation_id": "61dc9d3257896c9601464ed78720c224",
+      "stream": "both",
+      "streams": [
+        {
+          "availability": "available",
+          "command_success": true,
+          "content_base64": "",
+          "ended": true,
+          "exit_code": 0,
+          "format": "text",
+          "next_offset": 556,
+          "offset": 0,
+          "operation_id": "61dc9d3257896c9601464ed78720c224",
+          "source": "native",
+          "stream": "stdout",
+          "text": "{\n  \"cases\": 7,\n  \"steps\": 110,\n  \"checks\": 224,\n  \"junit\": \"PASS\",\n  \"external_jsonschema\": \"NOT_INSTALLED\",\n  \"receipt_sample\": {\n    \"created_at_ns\": \"1796271984492501733\",\n    \"operation_id\": \"66cf2e0bd87c052914ddca47bef96e52\",\n    \"state\": \"SUCCEEDED\",\n    \"tracking_id\": \"b1cac53b739e74218fea257919849063\",\n    \"updated_at_ns\": \"1796271984730770331\",\n    \"volume_id\": \"66cf2e0bd87c052914ddca47bef96e52\"\n  },\n  \"remaining_created_artifacts\": [\n    [],\n    [],\n    [],\n    [],\n    [],\n    [\n      \"73f458e461f128df1b62a4a082ccc446\"\n    ],\n    []\n  ]\n}\n",
+          "tracking_id": "1d4665ec297a815b7eba6c736afa4e77",
+          "truncated": false
+        },
+        {
+          "availability": "available",
+          "command_success": true,
+          "content_base64": "",
+          "ended": true,
+          "exit_code": 0,
+          "format": "text",
+          "next_offset": 0,
+          "offset": 0,
+          "operation_id": "61dc9d3257896c9601464ed78720c224",
+          "source": "native",
+          "stream": "stderr",
+          "text": "",
+          "tracking_id": "039b981cb1265eabe3647dd0ffa01e0d",
+          "truncated": false
+        }
+      ],
+      "tracking_id": "1d4665ec297a815b7eba6c736afa4e77",
+      "truncated": false
+    }
+  },
+  "accounting_fix": {
+    "source_commit": "761595cd7af6cb8da246d9222183fb2e0a78f7f8",
+    "original": {
+      "commit": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_exit_code": 0,
+        "guest_outcome": "EXIT_ZERO",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "READ_OUTPUT",
+          "operation_id": "180b8dccefc60004c8c1ce4cb70ac4f1",
+          "stream": "both",
+          "tool": "operation_output_get"
+        },
+        "output_metadata": "RECORDED_NOT_LIVE_VERIFIED",
+        "status_class": "TERMINAL",
+        "stderr_recorded": true,
+        "stdout_recorded": true,
+        "wait_outcome": "TERMINAL"
+      },
+      "operation": {
+        "action": "box_exec",
+        "box_uuid": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+        "created_at": 1796272330578560300,
+        "created_at_ns": "1796272330578560343",
+        "incarnation": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+        "native_operation_id": "4a8c17bd-d711-43db-819f-066558e17240",
+        "next_action": {
+          "kind": "READ_OUTPUT",
+          "operation_id": "180b8dccefc60004c8c1ce4cb70ac4f1",
+          "stream": "both",
+          "tool": "operation_output_get"
+        },
+        "operation_id": "180b8dccefc60004c8c1ce4cb70ac4f1",
+        "resources": [
+          {
+            "id": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+            "role": "affected",
+            "type": "box"
+          }
+        ],
+        "state": "SUCCEEDED",
+        "tracking_id": "0afb6882af9fde41e60a3ac663502fcc",
+        "updated_at": 1796272336187346000,
+        "updated_at_ns": "1796272336187345993",
+        "work_ref": "pr215-p4-py-live-1202"
+      },
+      "recovery_navigation": {
+        "approval_capability": "TRUSTED_CLIENT_APPROVAL_UNAVAILABLE",
+        "as_of_ns": 1796272450585109800,
+        "claim_protection": "NOT_UNKNOWN",
+        "disposition": "NO_RECOVERY_REQUIRED",
+        "legacy_window_bounded": false,
+        "links_truncated": false,
+        "native_live_verified": false,
+        "next_action": {
+          "kind": "READ_OUTPUT",
+          "operation_id": "180b8dccefc60004c8c1ce4cb70ac4f1",
+          "stream": "both",
+          "tool": "operation_output_get"
+        },
+        "operation_state": "SUCCEEDED",
+        "operation_updated_at_ns": 1796272336187346000,
+        "output_availability": "NOT_CHECKED_USE_OPERATION_OUTPUT_GET",
+        "recent_recoveries": [],
+        "source": "SQLITE_SNAPSHOT"
+      },
+      "recovery_snapshot_matches_operation": true,
+      "tracking_id": "2ae8bfe8827d708498af0631be63696d",
+      "version": "1.0.0-rc.21"
+    },
+    "output": {
+      "availability": "per_stream",
+      "command_success": true,
+      "content_base64": "",
+      "ended": false,
+      "exit_code": 0,
+      "next_offset": 0,
+      "offset": 0,
+      "operation_id": "180b8dccefc60004c8c1ce4cb70ac4f1",
+      "stream": "both",
+      "streams": [
+        {
+          "availability": "available",
+          "command_success": true,
+          "content_base64": "",
+          "ended": true,
+          "exit_code": 0,
+          "format": "text",
+          "next_offset": 841,
+          "offset": 0,
+          "operation_id": "180b8dccefc60004c8c1ce4cb70ac4f1",
+          "source": "native",
+          "stream": "stdout",
+          "text": "{\n  \"checks\": [\n    {\n      \"name\": \"tools_list_nonempty\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"expected_tool_count\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"host_status_schema_present\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"expected_schema_version\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"operation_list_bounded\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"activity_source_sqlite\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"activity_does_not_claim_complete_native\",\n      \"status\": \"PASS\"\n    }\n  ],\n  \"duration_ms\": 18,\n  \"failed\": 0,\n  \"limits\": [\n    \"NOT_OAUTH_BROWSER_ACCEPTANCE\",\n    \"NOT_REAL_AGENT_INTENT\",\n    \"NOT_NATIVE_POSTSTATE\",\n    \"NOT_RELEASE_SIGNOFF\"\n  ],\n  \"passed\": 7,\n  \"scope\": \"LOCAL_LOOPBACK_MCP_ONLY\",\n  \"suite\": \"boxweave-python-loopback-smoke\"\n}\n",
+          "tracking_id": "aee2709bdc03d48bb1956f3b5a06cadd",
+          "truncated": false
+        },
+        {
+          "availability": "available",
+          "command_success": true,
+          "content_base64": "",
+          "ended": true,
+          "exit_code": 0,
+          "format": "text",
+          "next_offset": 4300,
+          "offset": 0,
+          "operation_id": "180b8dccefc60004c8c1ce4cb70ac4f1",
+          "source": "native",
+          "stream": "stderr",
+          "text": "test_inline_and_opt_in (test_mcp_resource_probe.ResourceLinkWireTests.test_inline_and_opt_in) ... ok\ntest_reject_legacy_only_and_legacy_mismatch (test_mcp_resource_probe.ResourceLinkWireTests.test_reject_legacy_only_and_legacy_mismatch) ... ok\ntest_reject_unrequested_missing_and_wrong_link (test_mcp_resource_probe.ResourceLinkWireTests.test_reject_unrequested_missing_and_wrong_link) ... ok\ntest_normal_artifact_delete_accounting (test_mcp_suite.RunnerTests.test_normal_artifact_delete_accounting) ... ok\ntest_real_loopback_replay (test_mcp_suite.RunnerTests.test_real_loopback_replay) ... ok\ntest_replay_and_failures (test_mcp_suite.RunnerTests.test_replay_and_failures) ... ok\ntest_scenarios_and_bad_schema (test_mcp_suite.RunnerTests.test_scenarios_and_bad_schema) ... ok\ntest_typed_error_and_no_untrusted_error (test_mcp_suite.RunnerTests.test_typed_error_and_no_untrusted_error) ... ok\ntest_types_and_pointer (test_mcp_suite.RunnerTests.test_types_and_pointer) ... ok\ntest_batch_stops_on_failed_shared_case (test_mcp_suite_batch.BatchTests.test_batch_stops_on_failed_shared_case) ... ok\ntest_cleanup_only_after_settled_failure (test_mcp_suite_batch.BatchTests.test_cleanup_only_after_settled_failure) ... ok\ntest_exec_read_receipt_and_journal (test_mcp_suite_batch.BatchTests.test_exec_read_receipt_and_journal) ... ok\ntest_interrupted_journal_no_replay (test_mcp_suite_batch.BatchTests.test_interrupted_journal_no_replay) ... ok\ntest_manifest_batch_junit (test_mcp_suite_batch.BatchTests.test_manifest_batch_junit) ... ok\ntest_recovery_mode_classification (test_mcp_suite_batch.BatchTests.test_recovery_mode_classification) ... ok\ntest_wire_cancel_receipt (test_mcp_suite_batch.BatchTests.test_wire_cancel_receipt) ... ok\ntest_busy_refusal_preserves_only_recovery_coordinates (test_mcp_testkit.LoopbackSuite.test_busy_refusal_preserves_only_recovery_coordinates) ... ok\ntest_cli_smoke_and_safe_default (test_mcp_testkit.LoopbackSuite.test_cli_smoke_and_safe_default) ... ERROR: MCPUnsafeMutation: local MCP probe failed (details omitted)\nok\ntest_disposable_explicit_mutation_opt_in (test_mcp_testkit.LoopbackSuite.test_disposable_explicit_mutation_opt_in) ... ok\ntest_error_result_redacts_secret (test_mcp_testkit.LoopbackSuite.test_error_result_redacts_secret) ... ok\ntest_fault_injection_after_response_read_only (test_mcp_testkit.LoopbackSuite.test_fault_injection_after_response_read_only) ... ok\ntest_http_redirect_refused (test_mcp_testkit.LoopbackSuite.test_http_redirect_refused) ... ok\ntest_initialize_and_catalog (test_mcp_testkit.LoopbackSuite.test_initialize_and_catalog) ... ok\ntest_ipv6_loopback_allowed_but_not_other_ipv6 (test_mcp_testkit.LoopbackSuite.test_ipv6_loopback_allowed_but_not_other_ipv6) ... ok\ntest_legacy_text_fallback_is_not_arbitrary_text (test_mcp_testkit.LoopbackSuite.test_legacy_text_fallback_is_not_arbitrary_text) ... ok\ntest_mutation_unannotated_rejected_without_http_effect (test_mcp_testkit.LoopbackSuite.test_mutation_unannotated_rejected_without_http_effect) ... ok\ntest_network_mutations_refused_even_if_misannotated (test_mcp_testkit.LoopbackSuite.test_network_mutations_refused_even_if_misannotated) ... ok\ntest_pagination_recovery_and_unknown_no_auto_retry (test_mcp_testkit.LoopbackSuite.test_pagination_recovery_and_unknown_no_auto_retry) ... ok\ntest_remote_url_and_auth_in_url_forbidden (test_mcp_testkit.LoopbackSuite.test_remote_url_and_auth_in_url_forbidden) ... ok\ntest_report_excludes_arbitrary_secret_details (test_mcp_testkit.LoopbackSuite.test_report_excludes_arbitrary_secret_details) ... ok\ntest_secure_token_file_and_env (test_mcp_testkit.LoopbackSuite.test_secure_token_file_and_env) ... ok\ntest_sse_bounded_one_reply (test_mcp_testkit.LoopbackSuite.test_sse_bounded_one_reply) ... ok\ntest_token_receipt_id_excludes_expiry_and_secret (test_mcp_testkit.LoopbackSuite.test_token_receipt_id_excludes_expiry_and_secret) ... ok\ntest_unknown_refusal_preserves_only_exact_inspection_coordinates (test_mcp_testkit.LoopbackSuite.test_unknown_refusal_preserves_only_exact_inspection_coordinates) ... ok\ntest_wrong_response_id_and_invalid_json_rejected (test_mcp_testkit.LoopbackSuite.test_wrong_response_id_and_invalid_json_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 35 tests in 4.807s\n\nOK\n",
+          "tracking_id": "f2be319411446c486959f0b34431e7fb",
+          "truncated": false
+        }
+      ],
+      "tracking_id": "aee2709bdc03d48bb1956f3b5a06cadd",
+      "truncated": false
+    }
+  },
+  "native_cleanup": {
+    "original": {
+      "commit": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_exit_code": 0,
+        "guest_outcome": "EXIT_ZERO",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "READ_OUTPUT",
+          "operation_id": "e6b8e8fb90b3d7ab5ac47b52a8467fce",
+          "stream": "both",
+          "tool": "operation_output_get"
+        },
+        "output_metadata": "RECORDED_NOT_LIVE_VERIFIED",
+        "status_class": "TERMINAL",
+        "stderr_recorded": true,
+        "stdout_recorded": true,
+        "wait_outcome": "TERMINAL"
+      },
+      "operation": {
+        "action": "box_exec",
+        "box_uuid": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+        "created_at": 1796272447871746600,
+        "created_at_ns": "1796272447871746661",
+        "incarnation": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+        "native_operation_id": "44158f3d-d55d-4cd1-a30b-b924a2a22e27",
+        "next_action": {
+          "kind": "READ_OUTPUT",
+          "operation_id": "e6b8e8fb90b3d7ab5ac47b52a8467fce",
+          "stream": "both",
+          "tool": "operation_output_get"
+        },
+        "operation_id": "e6b8e8fb90b3d7ab5ac47b52a8467fce",
+        "resources": [
+          {
+            "id": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+            "role": "affected",
+            "type": "box"
+          }
+        ],
+        "state": "SUCCEEDED",
+        "tracking_id": "f639208a55dfc8233f006ff26cab76da",
+        "updated_at": 1796272448837583000,
+        "updated_at_ns": "1796272448837583196",
+        "work_ref": "pr215-p4-py-live-1202"
+      },
+      "recovery_navigation": {
+        "approval_capability": "TRUSTED_CLIENT_APPROVAL_UNAVAILABLE",
+        "as_of_ns": 1796272449021072100,
+        "claim_protection": "NOT_UNKNOWN",
+        "disposition": "NO_RECOVERY_REQUIRED",
+        "legacy_window_bounded": false,
+        "links_truncated": false,
+        "native_live_verified": false,
+        "next_action": {
+          "kind": "READ_OUTPUT",
+          "operation_id": "e6b8e8fb90b3d7ab5ac47b52a8467fce",
+          "stream": "both",
+          "tool": "operation_output_get"
+        },
+        "operation_state": "SUCCEEDED",
+        "operation_updated_at_ns": 1796272448837583000,
+        "output_availability": "NOT_CHECKED_USE_OPERATION_OUTPUT_GET",
+        "recent_recoveries": [],
+        "source": "SQLITE_SNAPSHOT"
+      },
+      "recovery_snapshot_matches_operation": true,
+      "tracking_id": "d2995ab88bbcc0c3b5c3f0c444d6c7fb",
+      "version": "1.0.0-rc.21"
+    },
+    "output": {
+      "availability": "per_stream",
+      "command_success": true,
+      "content_base64": "",
+      "ended": false,
+      "exit_code": 0,
+      "next_offset": 0,
+      "offset": 0,
+      "operation_id": "e6b8e8fb90b3d7ab5ac47b52a8467fce",
+      "stream": "both",
+      "streams": [
+        {
+          "availability": "available",
+          "command_success": true,
+          "content_base64": "",
+          "ended": true,
+          "exit_code": 0,
+          "format": "text",
+          "next_offset": 845,
+          "offset": 0,
+          "operation_id": "e6b8e8fb90b3d7ab5ac47b52a8467fce",
+          "source": "native",
+          "stream": "stdout",
+          "text": "native scoped instance inventory empty\njournal filesystem-cross-box-copy.jsonl a530a834017cd86958117c458a50a0656596d05c3afc864114b227daf1f59a23 3\njournal filesystem-deep.jsonl dbb1c675f4e476048b4040657d016fbfe299d07e9b7534eee12adc0b336508ee 1\njournal filesystem-staged-transfer.jsonl c3657cbcedb7eea561c6c61b158d38e51293b7c3489199938698711ad4393771 9\njournal image-portable-boot.jsonl b9bd768097d1d5e883d74759280d47edb0c01a8cb29d73cdd064ed975309c612 14\njournal operation-restart-streams.jsonl 580670fc365e5a7c813a588c5195ce44e18a7152fa6cb147f5f9d14d6c893f06 5\njournal peer-ipv6-packet.jsonl 92a54d608724f7a3f1ebcbfd42acb5bee377e574f16777a3c82028aa3fe77b5d 7\njournal volume-deep.jsonl b4abb043db24dab300c948059645af8d9d3b5784c7df938f9224674edfb7cad9 26\ntemporary local credential file removed without reading\nexact test staging directory removed\n",
+          "tracking_id": "fcc1cb992cb9b94ff12b7ec91afa348f",
+          "truncated": false
+        },
+        {
+          "availability": "available",
+          "command_success": true,
+          "content_base64": "",
+          "ended": true,
+          "exit_code": 0,
+          "format": "text",
+          "next_offset": 0,
+          "offset": 0,
+          "operation_id": "e6b8e8fb90b3d7ab5ac47b52a8467fce",
+          "source": "native",
+          "stream": "stderr",
+          "text": "",
+          "tracking_id": "852f4ad9f3cbc6445928e2d86b7f6069",
+          "truncated": false
+        }
+      ],
+      "tracking_id": "fcc1cb992cb9b94ff12b7ec91afa348f",
+      "truncated": false
+    }
+  },
+  "credential": "Owner issued a temporary 45-minute credential and configured a private local file. Secret was not read into the conversation. Exact issued credential ID not supplied; explicit revocation is not claimed."
+}

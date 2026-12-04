@@ -1,0 +1,253 @@
+{
+  "source": "GitHub Actions decoded job logs; selected exact timestamped outcome lines only; prior source revision",
+  "lanes": [
+    {
+      "id": "reviewed-recovery-local",
+      "head": "a07eae3a2074f7ab70eadc62bf1c7757adf0147f",
+      "run_id": 46989983293,
+      "job_id": 143854021859,
+      "checks": [
+        {
+          "marker": "PR211_LOCAL_BASELINE=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-02T23:07:23.8947222Z",
+              "line": "PR211_LOCAL_BASELINE=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_DISCARD_PRESENT=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-02T23:06:51.8399845Z",
+              "line": "PR211_DISCARD_PRESENT=PASS 6e0e9b3a8b585d6717bc8cf5b2d01753"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_DISCARD_ABSENT=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-02T23:07:03.5883340Z",
+              "line": "PR211_DISCARD_ABSENT=PASS 66667d354f6bedbc2b3097ea62f0c370"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_OFFLINE_PROJECT_REPAIR_AND_DISCARD=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-02T23:07:13.4680888Z",
+              "line": "PR211_OFFLINE_PROJECT_REPAIR_AND_DISCARD=PASS"
+            },
+            {
+              "timestamp": "2026-12-02T23:07:23.5373703Z",
+              "line": "PR211_OFFLINE_PROJECT_REPAIR_AND_DISCARD=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_DISCARD_INTERRUPTED_COMMIT=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-02T23:08:00.0614717Z",
+              "line": "PR211_DISCARD_INTERRUPTED_COMMIT=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_SUITE_LOCAL=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-02T23:08:02.0847861Z",
+              "line": "PR211_SUITE_LOCAL=PASS"
+            }
+          ]
+        }
+      ],
+      "verdict": "VERIFIED_HISTORICAL_MARKERS"
+    },
+    {
+      "id": "reviewed-recovery-mcp",
+      "head": "a07eae3a2074f7ab70eadc62bf1c7757adf0147f",
+      "run_id": 46989983293,
+      "job_id": 143854021951,
+      "checks": [
+        {
+          "marker": "PR211_MCP_BASELINE=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-02T23:05:28.5344839Z",
+              "line": "PR211_MCP_BASELINE=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_MCP_PROJECT_STALE_REVIEW=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-02T23:04:59.0508804Z",
+              "line": "PR211_MCP_PROJECT_STALE_REVIEW=PASS"
+            },
+            {
+              "timestamp": "2026-12-02T23:05:20.1128721Z",
+              "line": "PR211_MCP_PROJECT_STALE_REVIEW=PASS"
+            },
+            {
+              "timestamp": "2026-12-02T23:05:49.1846901Z",
+              "line": "PR211_MCP_PROJECT_STALE_REVIEW=PASS"
+            },
+            {
+              "timestamp": "2026-12-02T23:06:13.6828854Z",
+              "line": "PR211_MCP_PROJECT_STALE_REVIEW=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_MCP_PROJECT_REPAIR_APPLY=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-02T23:05:03.0899899Z",
+              "line": "PR211_MCP_PROJECT_REPAIR_APPLY=PASS"
+            },
+            {
+              "timestamp": "2026-12-02T23:05:23.9288278Z",
+              "line": "PR211_MCP_PROJECT_REPAIR_APPLY=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_MCP_DISCARD_CLIENT_RECONNECT=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-02T23:05:10.2155819Z",
+              "line": "PR211_MCP_DISCARD_CLIENT_RECONNECT=PASS"
+            },
+            {
+              "timestamp": "2026-12-02T23:05:28.3520163Z",
+              "line": "PR211_MCP_DISCARD_CLIENT_RECONNECT=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_PROJECT_VERIFIED_BEFORE_SETTLEMENT=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-02T23:05:53.0039444Z",
+              "line": "PR211_PROJECT_VERIFIED_BEFORE_SETTLEMENT=PASS"
+            },
+            {
+              "timestamp": "2026-12-02T23:06:17.7775871Z",
+              "line": "PR211_PROJECT_VERIFIED_BEFORE_SETTLEMENT=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_MCP_PROJECT_REPAIR_RESTART_RESUME=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-02T23:05:54.8671514Z",
+              "line": "PR211_MCP_PROJECT_REPAIR_RESTART_RESUME=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_DISCARD_INTERRUPTED_COMMIT=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-02T23:06:01.9161002Z",
+              "line": "PR211_DISCARD_INTERRUPTED_COMMIT=PASS"
+            },
+            {
+              "timestamp": "2026-12-02T23:06:31.0773442Z",
+              "line": "PR211_DISCARD_INTERRUPTED_COMMIT=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_REVOKED_ACTOR_OFFLINE_PROJECT_POLICY_REPAIRED=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-02T23:06:23.6581679Z",
+              "line": "PR211_REVOKED_ACTOR_OFFLINE_PROJECT_POLICY_REPAIRED=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_REVOKED_ACTOR_OFFLINE_DISCARDED=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-02T23:06:36.2381317Z",
+              "line": "PR211_REVOKED_ACTOR_OFFLINE_DISCARDED=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_SUITE_MCP=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-02T23:06:36.6692637Z",
+              "line": "PR211_SUITE_MCP=PASS"
+            }
+          ]
+        }
+      ],
+      "verdict": "VERIFIED_HISTORICAL_MARKERS"
+    },
+    {
+      "id": "automatic-recovery",
+      "head": "a07eae3a2074f7ab70eadc62bf1c7757adf0147f",
+      "run_id": 46989983293,
+      "job_id": 143854021978,
+      "checks": [
+        {
+          "marker": "PR211_AUTOMATIC_EXEC_NO_REPLAY=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-02T23:08:29.6294737Z",
+              "line": "PR211_AUTOMATIC_EXEC_NO_REPLAY=PASS 732801841f171b9a75b7fcd171bed5c1"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_INDEPENDENT_MCP_OPERATIONS=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-02T23:08:51.7235593Z",
+              "line": "PR211_INDEPENDENT_MCP_OPERATIONS=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_DISCARD_INDEPENDENT=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-02T23:08:57.1319759Z",
+              "line": "PR211_DISCARD_INDEPENDENT=PASS 96bacbd23b0de1310fa7d8c0cae64634"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_NEW_CREATE_AFTER_DISCARD=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-02T23:09:07.8159867Z",
+              "line": "PR211_NEW_CREATE_AFTER_DISCARD=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_SUITE_AUTOMATIC=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-02T23:09:05.7662421Z",
+              "line": "PR211_SUITE_AUTOMATIC=PASS"
+            }
+          ]
+        }
+      ],
+      "verdict": "VERIFIED_HISTORICAL_MARKERS"
+    }
+  ]
+}

@@ -1,0 +1,445 @@
+{
+  "schema_version": 1,
+  "id": "peer-forward-baseline",
+  "inputs": [
+    "box_a",
+    "box_b",
+    "host_port"
+  ],
+  "tags": [
+    "native",
+    "network"
+  ],
+  "steps": [
+    {
+      "id": "ready-b",
+      "tool": "box_wait_ready",
+      "args": {
+        "box_id": "${box_b}",
+        "checks": [
+          "running",
+          "exec",
+          "ipv4"
+        ],
+        "timeout_seconds": 60,
+        "idempotency_key": "${run_id}-ready-b",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/readiness/ready",
+          "equals": true
+        },
+        {
+          "path": "/readiness/ipv4_assigned",
+          "equals": "ready"
+        }
+      ],
+      "coverage": [
+        "box_wait_ready-ready-b"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 90
+      }
+    },
+    {
+      "id": "address",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "${box_b}",
+        "argv": [
+          "sh",
+          "-c",
+          "ip -4 -o addr show dev eth0 | awk '{split($4,a,\"/\");printf \"%s\",a[1]}'"
+        ],
+        "idempotency_key": "${run_id}-address",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "equals": 0
+        }
+      ],
+      "coverage": [
+        "box_exec-address"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 90
+      },
+      "capture": {
+        "address_op": "/operation/operation_id"
+      }
+    },
+    {
+      "id": "address-output",
+      "tool": "operation_output_get",
+      "args": {
+        "operation_id": "${address_op}",
+        "stream": "stdout",
+        "format": "text"
+      },
+      "assert": [
+        {
+          "path": "/command_success",
+          "equals": true
+        },
+        {
+          "path": "/text",
+          "exists": true
+        }
+      ],
+      "coverage": [
+        "operation_output_get-address-output"
+      ],
+      "capture": {
+        "target_ip": "/text"
+      }
+    },
+    {
+      "id": "listener",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "${box_b}",
+        "argv": [
+          "sh",
+          "-c",
+          "set -eu; mkdir -p \"$1\"; printf 'p3-peer-marker\\n' > \"$1/index.html\"; nohup python3 -m http.server 18083 --bind 0.0.0.0 --directory \"$1\" > \"$1/server.log\" 2>&1 < /dev/null & for i in 1 2 3 4 5; do if curl -fsS --max-time 1 http://127.0.0.1:18083/; then exit 0; fi; sleep 1; done; exit 1",
+          "sh",
+          "/tmp/${run_id}"
+        ],
+        "idempotency_key": "${run_id}-listener",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "equals": 0
+        }
+      ],
+      "coverage": [
+        "box_exec-listener"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 90
+      },
+      "capture": {
+        "listener_op": "/operation/operation_id"
+      }
+    },
+    {
+      "id": "listener-output",
+      "tool": "operation_output_get",
+      "args": {
+        "operation_id": "${listener_op}",
+        "stream": "stdout",
+        "format": "text"
+      },
+      "assert": [
+        {
+          "path": "/text",
+          "equals": "p3-peer-marker\n"
+        },
+        {
+          "path": "/command_success",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "operation_output_get-listener-output"
+      ]
+    },
+    {
+      "id": "deny",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "${box_a}",
+        "argv": [
+          "curl",
+          "-fsS",
+          "--connect-timeout",
+          "2",
+          "--max-time",
+          "4",
+          "http://${target_ip}:18083/"
+        ],
+        "idempotency_key": "${run_id}-deny",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "equals": 28
+        }
+      ],
+      "coverage": [
+        "box_exec-deny"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 90
+      }
+    },
+    {
+      "id": "grant",
+      "tool": "box_peer_set",
+      "args": {
+        "source_box_id": "${box_a}",
+        "target_box_id": "${box_b}",
+        "allow": true,
+        "idempotency_key": "${run_id}-grant",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_peer_set-grant"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 90
+      }
+    },
+    {
+      "id": "request",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "${box_a}",
+        "argv": [
+          "curl",
+          "-fsS",
+          "--connect-timeout",
+          "2",
+          "--max-time",
+          "4",
+          "http://${target_ip}:18083/"
+        ],
+        "idempotency_key": "${run_id}-request",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "equals": 0
+        }
+      ],
+      "coverage": [
+        "box_exec-request"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 90
+      },
+      "capture": {
+        "request_op": "/operation/operation_id"
+      }
+    },
+    {
+      "id": "request-output",
+      "tool": "operation_output_get",
+      "args": {
+        "operation_id": "${request_op}",
+        "stream": "stdout",
+        "format": "text"
+      },
+      "assert": [
+        {
+          "path": "/text",
+          "equals": "p3-peer-marker\n"
+        },
+        {
+          "path": "/command_success",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "operation_output_get-request-output"
+      ]
+    },
+    {
+      "id": "revoke",
+      "tool": "box_peer_set",
+      "args": {
+        "source_box_id": "${box_a}",
+        "target_box_id": "${box_b}",
+        "allow": false,
+        "idempotency_key": "${run_id}-revoke",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "box_peer_set-revoke"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 90
+      }
+    },
+    {
+      "id": "deny-after",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "${box_a}",
+        "argv": [
+          "curl",
+          "-fsS",
+          "--connect-timeout",
+          "2",
+          "--max-time",
+          "4",
+          "http://${target_ip}:18083/"
+        ],
+        "idempotency_key": "${run_id}-deny-after",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "equals": 28
+        }
+      ],
+      "coverage": [
+        "box_exec-deny-after"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 90
+      }
+    },
+    {
+      "id": "forward",
+      "tool": "port_forward_create",
+      "args": {
+        "box_id": "${box_b}",
+        "protocol": "tcp",
+        "host_bind": "127.0.0.1",
+        "host_port": "${host_port}",
+        "guest_port": 18083,
+        "idempotency_key": "${run_id}-forward",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "port_forward_create-forward"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 90
+      },
+      "capture": {
+        "forward": "/operation/operation_id"
+      }
+    },
+    {
+      "id": "forward-list",
+      "tool": "port_forward_list",
+      "args": {
+        "box_id": "${box_b}"
+      },
+      "assert": [
+        {
+          "path": "/forwards/0/forward_id",
+          "equals": "${forward}"
+        },
+        {
+          "path": "/forwards/0/state",
+          "equals": "CONFIRMED"
+        },
+        {
+          "path": "/forwards/0/native_verified",
+          "equals": true
+        },
+        {
+          "path": "/forwards/0/host_bind",
+          "equals": "127.0.0.1"
+        },
+        {
+          "path": "/forwards/0/host_port",
+          "equals": "${host_port}"
+        }
+      ],
+      "coverage": [
+        "port_forward_list-forward-list"
+      ]
+    },
+    {
+      "id": "forward-delete",
+      "tool": "port_forward_delete",
+      "args": {
+        "forward_id": "${forward}",
+        "idempotency_key": "${run_id}-forward-delete",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "port_forward_delete-forward-delete"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 90
+      }
+    },
+    {
+      "id": "forward-absent",
+      "tool": "port_forward_list",
+      "args": {
+        "box_id": "${box_b}"
+      },
+      "assert": [
+        {
+          "path": "/forwards",
+          "equals": []
+        }
+      ],
+      "coverage": [
+        "port_forward_list-forward-absent"
+      ]
+    }
+  ]
+}

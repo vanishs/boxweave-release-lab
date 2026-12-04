@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "id": "fixture-observations",
+  "inputs": [
+    "box"
+  ],
+  "tags": [
+    "native",
+    "observation",
+    "p7"
+  ],
+  "steps": [
+    {
+      "id": "fixture-detail",
+      "tool": "box_get",
+      "args": {
+        "box_id": "${box}",
+        "detail": true
+      },
+      "assert": [
+        {
+          "path": "/box/box_id",
+          "equals": "${box}"
+        },
+        {
+          "path": "/instance_full",
+          "exists": true
+        },
+        {
+          "path": "/observed_at",
+          "exists": true
+        }
+      ],
+      "coverage": [
+        "p7-fixture-detail"
+      ]
+    },
+    {
+      "id": "fixture-metrics",
+      "tool": "box_get",
+      "args": {
+        "box_id": "${box}",
+        "view": "metrics"
+      },
+      "assert": [
+        {
+          "path": "/box/box_id",
+          "equals": "${box}"
+        },
+        {
+          "path": "/metrics/coverage",
+          "exists": true
+        },
+        {
+          "path": "/metrics/source",
+          "exists": true
+        },
+        {
+          "path": "/observed_at",
+          "exists": true
+        }
+      ],
+      "coverage": [
+        "p7-fixture-metrics"
+      ]
+    },
+    {
+      "id": "fixture-batch-stat",
+      "tool": "box_file_list",
+      "args": {
+        "box_id": "${box}",
+        "mode": "batch_stat",
+        "paths": [
+          "/tmp",
+          "/root"
+        ]
+      },
+      "assert": [
+        {
+          "path": "/box_id",
+          "equals": "${box}"
+        },
+        {
+          "path": "/complete",
+          "equals": true
+        },
+        {
+          "path": "/items/0/path",
+          "equals": "/tmp"
+        },
+        {
+          "path": "/items/0/metadata/type",
+          "equals": "directory"
+        },
+        {
+          "path": "/items/1/path",
+          "equals": "/root"
+        },
+        {
+          "path": "/items/1/metadata/type",
+          "equals": "directory"
+        }
+      ],
+      "coverage": [
+        "p7-fixture-batch-stat"
+      ]
+    },
+    {
+      "id": "fixture-console",
+      "tool": "box_log_read",
+      "args": {
+        "box_id": "${box}",
+        "mode": "console",
+        "limit": 1
+      },
+      "assert": [
+        {
+          "path": "/box_id",
+          "equals": "${box}"
+        },
+        {
+          "path": "/log/mode",
+          "equals": "console"
+        },
+        {
+          "path": "/log/offset",
+          "equals": 0
+        },
+        {
+          "path": "/log/next_offset",
+          "exists": true
+        },
+        {
+          "path": "/log/coverage",
+          "exists": true
+        }
+      ],
+      "coverage": [
+        "p7-fixture-console"
+      ]
+    },
+    {
+      "id": "fixture-volume-create",
+      "tool": "volume_apply",
+      "args": {
+        "action": "create",
+        "name": "${run_id}-vol",
+        "size_gib": 1,
+        "idempotency_key": "${run_id}-fixture-volume-create",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "capture": {
+        "volume": "/operation/volume_id"
+      },
+      "coverage": [
+        "p7-fixture-volume-create"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 90
+      }
+    },
+    {
+      "id": "fixture-volume-attachments",
+      "tool": "volume_list",
+      "args": {
+        "mode": "attachments",
+        "volume_id": "${volume}"
+      },
+      "assert": [
+        {
+          "path": "/volumes/0/volume_id",
+          "equals": "${volume}"
+        },
+        {
+          "path": "/volumes/0/attachment_state",
+          "equals": "detached"
+        }
+      ],
+      "coverage": [
+        "p7-fixture-volume-attachments"
+      ]
+    },
+    {
+      "id": "fixture-volume-usage",
+      "tool": "volume_list",
+      "args": {
+        "mode": "usage",
+        "volume_id": "${volume}"
+      },
+      "assert": [
+        {
+          "path": "/volumes/0/volume_id",
+          "equals": "${volume}"
+        },
+        {
+          "path": "/volumes/0/configured_size_bytes",
+          "equals": 1073741824
+        },
+        {
+          "path": "/volumes/0/usage_status",
+          "exists": true
+        }
+      ],
+      "coverage": [
+        "p7-fixture-volume-usage"
+      ]
+    },
+    {
+      "id": "fixture-volume-delete",
+      "tool": "volume_apply",
+      "args": {
+        "action": "delete",
+        "volume_id": "${volume}",
+        "idempotency_key": "${run_id}-fixture-volume-delete",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/operation/resources/0/id",
+          "equals": "${volume}"
+        }
+      ],
+      "coverage": [
+        "p7-fixture-volume-delete"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 90
+      }
+    }
+  ]
+}

@@ -42,8 +42,9 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 class Github:
-    def __init__(self, token=None):
+    def __init__(self, token=None, *, installation_proof=None):
         self.token = token
+        self.installation_proof = installation_proof
         self.opener = urllib.request.build_opener(NoRedirect)
 
     def request(self, path):
@@ -60,6 +61,14 @@ class Github:
         return load_json(raw)
 
     def require_draft_access(self):
+        if self.installation_proof is not None:
+            from release_intent_http import Transport
+            from release_repository import PRODUCTION
+            proof=self.installation_proof
+            policy.require(isinstance(proof,Transport) and proof.repository==PRODUCTION
+                           and proof._token==self.token,"draft inventory credential mismatch")
+            proof.require_installation_proof()
+            return
         repo = self.request("")
         policy.require(isinstance(repo, dict) and repo.get("full_name") == REPO
                        and repo.get("permissions", {}).get("push") is True,

@@ -1,0 +1,158 @@
+package control
+
+import (
+	"bytes"
+	"encoding/json"
+	"io"
+	"net/http"
+	"os"
+	"sort"
+	"testing"
+)
+
+func TestReleaseCatalogCapture(t *testing.T) {
+	if os.Getenv("BOXWEAVE_RELEASE_CAPTURE") == "" {
+		t.Skip("explicit source capture only")
+	}
+	_, ts, a, b := fixture(t)
+	var snaps []map[string]any
+	for _, token := range []string{a, b} {
+		id := 0
+		call := func(method string, params map[string]any, notify bool) map[string]any {
+			t.Helper()
+			id++
+			msg := map[string]any{"jsonrpc": "2.0", "method": method, "params": params}
+			if !notify {
+				msg["id"] = id
+			}
+			raw, err := json.Marshal(msg)
+			if err != nil {
+				t.Fatal(err)
+			}
+			req, err := http.NewRequest("POST", ts.URL+"/mcp", bytes.NewReader(raw))
+			if err != nil {
+				t.Fatal(err)
+			}
+			req.Header.Set("Authorization", "Bearer "+token)
+			req.Header.Set("Content-Type", "application/json")
+			req.Header.Set("Accept", "application/json, text/event-stream")
+			req.Header.Set("MCP-Protocol-Version", "2025-11-25")
+			resp, err := ts.Client().Do(req)
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer resp.Body.Close()
+			body, err := io.ReadAll(io.LimitReader(resp.Body, (16<<20)+1))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if len(body) > 16<<20 {
+				t.Fatal("oversized response")
+			}
+			if notify {
+				if resp.StatusCode != 202 && resp.StatusCode != 204 {
+					t.Fatalf("notification %d", resp.StatusCode)
+				}
+				return nil
+			}
+			if resp.StatusCode != 200 {
+				t.Fatalf("%s HTTP %d %s", method, resp.StatusCode, body)
+			}
+			var m map[string]any
+			dec := json.NewDecoder(bytes.NewReader(body))
+			dec.UseNumber()
+			if err := dec.Decode(&m); err != nil {
+				t.Fatalf("%s decode: %v", method, err)
+			}
+			if dec.Decode(new(any)) != io.EOF {
+				t.Fatal("trailing JSON")
+			}
+			if m["error"] != nil {
+				t.Fatalf("%s: %v", method, m["error"])
+			}
+			if m["id"] != json.Number(string(releaseJSONID(id))) || m["jsonrpc"] != "2.0" {
+				t.Fatal("response identity")
+			}
+			result, ok := m["result"].(map[string]any)
+			if !ok {
+				t.Fatalf("%s missing result", method)
+			}
+			return result
+		}
+		init := call("initialize", map[string]any{"protocolVersion": "2025-11-25", "capabilities": map[string]any{}, "clientInfo": map[string]any{"name": "release-catalog", "version": "1"}}, false)
+		if init["protocolVersion"] != "2025-11-25" {
+			t.Fatalf("protocol %v", init["protocolVersion"])
+		}
+		call("notifications/initialized", map[string]any{}, true)
+		list := func(method, field, key string) []map[string]any {
+			entries := []map[string]any{}
+			seen := map[string]bool{}
+			cursors := map[string]bool{}
+			cursor := ""
+			for p := 0; p < 100; p++ {
+				params := map[string]any{}
+				if cursor != "" {
+					params["cursor"] = cursor
+				}
+				r := call(method, params, false)
+				items, ok := r[field].([]any)
+				if !ok {
+					t.Fatalf("%s missing list", method)
+				}
+				for _, v := range items {
+					m, ok := v.(map[string]any)
+					if !ok {
+						t.Fatal("entry type")
+					}
+					k, ok := m[key].(string)
+					if !ok || k == "" || seen[k] {
+						t.Fatalf("duplicate/missing key %v", k)
+					}
+					seen[k] = true
+					entries = append(entries, m)
+				}
+				n, ok := r["nextCursor"]
+				if !ok || n == "" {
+					sort.Slice(entries, func(i, j int) bool { return entries[i][key].(string) < entries[j][key].(string) })
+					return entries
+				}
+				next, ok := n.(string)
+				if !ok || cursors[next] {
+					t.Fatal("invalid cursor")
+				}
+				cursors[next] = true
+				cursor = next
+			}
+			t.Fatal("page limit")
+			return nil
+		}
+		tools := list("tools/list", "tools", "name")
+		caps, ok := init["capabilities"].(map[string]any)
+		if !ok {
+			t.Fatal("missing capabilities")
+		}
+		templates := []map[string]any{}
+		resources := []map[string]any{}
+		if _, ok := caps["resources"]; ok {
+			templates = list("resources/templates/list", "resourceTemplates", "uriTemplate")
+			resources = list("resources/list", "resources", "uri")
+		}
+		if len(tools) == 0 {
+			t.Fatal("empty public catalog")
+		}
+		snap := map[string]any{"initialize": init, "tools": tools, "resourceTemplates": templates, "resources": resources}
+		if _, ok := caps["prompts"]; ok {
+			snap["prompts"] = list("prompts/list", "prompts", "name")
+		}
+		snaps = append(snaps, snap)
+	}
+	x, _ := json.Marshal(snaps[0])
+	y, _ := json.Marshal(snaps[1])
+	if !bytes.Equal(x, y) {
+		t.Fatal("actor catalog mismatch")
+	}
+	if err := os.WriteFile(os.Getenv("BOXWEAVE_RELEASE_CAPTURE"), x, 0600); err != nil {
+		t.Fatal(err)
+	}
+}
+func releaseJSONID(i int) []byte { b, _ := json.Marshal(i); return b }

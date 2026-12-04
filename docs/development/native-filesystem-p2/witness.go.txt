@@ -1,0 +1,319 @@
+package main
+
+import (
+	"bytes"
+	"context"
+	"crypto/sha256"
+	"encoding/base64"
+	"encoding/hex"
+	"encoding/json"
+	"fmt"
+	incus "github.com/lxc/incus/v7/client"
+	"github.com/modelcontextprotocol/go-sdk/mcp"
+	"io"
+	"net/http"
+	"os"
+	"os/exec"
+	"strings"
+	"time"
+)
+
+const name = "pr202-p2-resource-witness"
+const dir = "/var/tmp/pr202-p2-witness"
+
+var ctx context.Context
+var ses *mcp.ClientSession
+var c incus.InstanceServer
+var uuid string
+
+func need(ok bool, msg string) {
+	if !ok {
+		panic(msg)
+	}
+}
+func must(e error) {
+	if e != nil {
+		panic(e)
+	}
+}
+
+type bearer struct{ token string }
+
+func (b bearer) RoundTrip(r *http.Request) (*http.Response, error) {
+	q := r.Clone(r.Context())
+	q.Header.Set("Authorization", "Bearer "+b.token)
+	return http.DefaultTransport.RoundTrip(q)
+}
+func invoke(x context.Context, n string, a map[string]any) (*mcp.CallToolResult, error) {
+	return ses.CallTool(x, &mcp.CallToolParams{Name: n, Arguments: a})
+}
+func call(n string, a map[string]any) map[string]any {
+	r, e := invoke(ctx, n, a)
+	must(e)
+	need(r != nil, "nil result")
+	if r.IsError {
+		v, _ := json.Marshal(r.Content)
+		panic(fmt.Sprintf("%s error: %.500s", n, v))
+	}
+	v, e := json.Marshal(r.StructuredContent)
+	must(e)
+	o := map[string]any{}
+	must(json.Unmarshal(v, &o))
+	return o
+}
+func reject(n string, a map[string]any) {
+	r, e := invoke(ctx, n, a)
+	must(e)
+	need(r != nil && r.IsError, "expected refusal "+n)
+}
+func effect(n string, a map[string]any, want string) map[string]any {
+	r := call(n, a)
+	id := r["operation_id"].(string)
+	need(len(id) == 32, "bad receipt")
+	fmt.Println("ORIGINAL", n, id)
+	f, e := os.OpenFile(dir+"/receipts.log", os.O_WRONLY|os.O_CREATE|os.O_APPEND, 0600)
+	must(e)
+	_, e = fmt.Fprintln(f, n, id)
+	must(e)
+	must(f.Sync())
+	must(f.Close())
+	for j := 0; j < 50; j++ {
+		o := call("operation_get", map[string]any{"operation_id": id, "wait_ms": 3500})["operation"].(map[string]any)
+		s := o["state"].(string)
+		if s == want {
+			fmt.Println("TERMINAL", n, id, s)
+			return o
+		}
+		if s == "FAILED" || s == "UNKNOWN" || s == "CANCELLED" || s == "SUCCEEDED" {
+			v, _ := json.Marshal(o)
+			panic(fmt.Sprintf("unexpected terminal: %.1500s", v))
+		}
+	}
+	panic("bounded wait expired; preserve original")
+}
+func nativeState(want string) time.Time {
+	i, _, e := c.GetInstance(name)
+	must(e)
+	need(i != nil && i.Config["volatile.uuid"] == uuid && i.Status == want, "native identity/state mismatch")
+	fmt.Println("NATIVE", uuid, want, i.LastUsedAt)
+	return i.LastUsedAt
+}
+func read(path string, want []byte) {
+	r := call("box_file_read", map[string]any{"box_id": uuid, "path": path, "length": 256})
+	b, e := base64.StdEncoding.DecodeString(r["data_base64"].(string))
+	must(e)
+	h := sha256.Sum256(b)
+	need(bytes.Equal(b, want) && r["whole_file"] == true && r["ended"] == true && r["size"] == float64(len(b)) && r["page_sha256"] == hex.EncodeToString(h[:]), "product bytes/metadata mismatch")
+	raw, _, e := c.GetInstanceFile(name, path)
+	must(e)
+	v, e := io.ReadAll(io.LimitReader(raw, 257))
+	must(e)
+	must(raw.Close())
+	need(bytes.Equal(v, want), "independent native bytes mismatch")
+	fmt.Println("READ_AND_NATIVE_READBACK PASS", path)
+}
+func list(path string, want int) {
+	r := call("box_file_list", map[string]any{"box_id": uuid, "path": "/root", "limit": 50})
+	need(r["consistent_snapshot"] == false, "unexpected snapshot")
+	for _, x := range r["entries"].([]any) {
+		v := x.(map[string]any)
+		if v["name"] == strings.TrimPrefix(path, "/root/") {
+			need(v["size"] == float64(want) && v["type"] == "file", "list metadata mismatch")
+			fmt.Println("LIST PASS", path)
+			return
+		}
+	}
+	panic("list missing file")
+}
+func create(path, key string, data []byte) {
+	a := map[string]any{"box_id": uuid, "path": path, "mode": "create", "content_base64": base64.StdEncoding.EncodeToString(data), "idempotency_key": key}
+	o := effect("box_file_apply", a, "SUCCEEDED")
+	need(o["box_uuid"] == uuid && o["incarnation"] == uuid, "file receipt identity mismatch")
+	r := call("box_file_apply", a)
+	need(r["operation_id"] == o["operation_id"] && r["duplicate"] == true, "exact replay mismatch")
+	read(path, data)
+	list(path, len(data))
+}
+
+func checkResource(p string, want []byte) string {
+	r, e := invoke(ctx, "box_file_read", map[string]any{"box_id": uuid, "path": p, "length": 65536})
+	must(e)
+	need(!r.IsError, "read tool error")
+	var uri string
+	for _, content := range r.Content {
+		if link, ok := content.(*mcp.ResourceLink); ok {
+			uri = link.URI
+		}
+	}
+	need(uri != "", "no typed resource link")
+	need(strings.Contains(uri, uuid+"/"+uuid+"/fs/"), "link identity")
+	rr, e := ses.ReadResource(ctx, &mcp.ReadResourceParams{URI: uri})
+	must(e)
+	need(len(rr.Contents) == 1, "resource content count")
+	rc := rr.Contents[0]
+	need(rc.URI == uri, "returned URI mismatch")
+	got := rc.Blob
+	if rc.MIMEType == "text/plain; charset=utf-8" {
+		got = []byte(rc.Text)
+	}
+	need(bytes.Equal(got, want), "resource bytes mismatch")
+	raw, _, e := c.GetInstanceFile(name, p)
+	must(e)
+	v, e := io.ReadAll(io.LimitReader(raw, 65537))
+	must(e)
+	must(raw.Close())
+	need(bytes.Equal(v, want), "native bytes mismatch")
+	fmt.Println("RESOURCE_TOOL_NATIVE_MATCH", p, len(want), rc.MIMEType)
+	return uri
+}
+func denyResource(u string) {
+	r, e := ses.ReadResource(ctx, &mcp.ReadResourceParams{URI: u})
+	need(e != nil && r == nil, "resource not denied")
+}
+func legacyRPC(token, method string, params map[string]any) map[string]any {
+	b, e := json.Marshal(map[string]any{"jsonrpc": "2.0", "id": 1, "method": method, "params": params})
+	must(e)
+	req, e := http.NewRequestWithContext(ctx, "POST", "http://127.0.0.1:18650/mcp", bytes.NewReader(b))
+	must(e)
+	req.Header.Set("Authorization", "Bearer "+token)
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("Accept", "application/json, text/event-stream")
+	req.Header.Set("MCP-Protocol-Version", "2025-03-26")
+	resp, e := http.DefaultClient.Do(req)
+	must(e)
+	defer resp.Body.Close()
+	need(resp.StatusCode == 200, fmt.Sprintf("legacy HTTP status %d", resp.StatusCode))
+	need(strings.Contains(resp.Header.Get("Cache-Control"), "no-store"), "cache header")
+	b, e = io.ReadAll(io.LimitReader(resp.Body, 524288))
+	must(e)
+	var o map[string]any
+	must(json.Unmarshal(b, &o))
+	need(o["error"] == nil, fmt.Sprintf("legacy RPC error: %v", o["error"]))
+	return o["result"].(map[string]any)
+}
+func tokenFrom(path string) string {
+	b, e := os.ReadFile(path)
+	must(e)
+	for _, l := range strings.Split(string(b), "\n") {
+		if strings.HasPrefix(l, "token=") {
+			return strings.TrimPrefix(l, "token=")
+		}
+	}
+	panic("no local token")
+}
+func connect(token string) *mcp.ClientSession {
+	cl := mcp.NewClient(&mcp.Implementation{Name: "p2-native-witness", Version: "1"}, nil)
+	s, e := cl.Connect(ctx, &mcp.StreamableClientTransport{Endpoint: "http://127.0.0.1:18650/mcp", HTTPClient: &http.Client{Transport: bearer{token}}, DisableStandaloneSSE: true, MaxRetries: -1}, nil)
+	must(e)
+	return s
+}
+
+func main() {
+	var cancel context.CancelFunc
+	ctx, cancel = context.WithTimeout(context.Background(), 5*time.Minute)
+	defer cancel()
+	need(os.Geteuid() != 0, "restricted account required")
+	token := tokenFrom(dir + "/actor.secret")
+	ses = connect(token)
+	defer ses.Close()
+	t, e := ses.ListTools(ctx, nil)
+	must(e)
+	need(len(t.Tools) == 23, "tool count")
+	templates, e := ses.ListResourceTemplates(ctx, nil)
+	must(e)
+	need(len(templates.ResourceTemplates) == 1, "template count")
+	rs, e := ses.ListResources(ctx, nil)
+	must(e)
+	need(len(rs.Resources) == 0, "private inventory exposed")
+	fmt.Println("DISCOVERY_PASS")
+	c, e = incus.ConnectIncusUnix("/var/lib/incus/unix.socket.user", nil)
+	must(e)
+	defer c.Disconnect()
+	c = c.UseProject("user-1001")
+	r := effect("box_create", map[string]any{"name": name, "cpu": 1, "memory_mib": 1024, "disk_gib": 2, "start": false, "internet": false, "image": "local:boxweave-ubuntu-24.04", "idempotency_key": "pr202-p2-inner-create-01"}, "SUCCEEDED")
+	uuid = r["box_uuid"].(string)
+	need(r["incarnation"] == uuid, "identity")
+	must(os.WriteFile(dir+"/uuid", []byte(uuid+"\n"), 0600))
+	before := nativeState("Stopped")
+	paths := []string{"/root/p2 space ?# %.txt", "/root/p2-binary", "/root/p2-empty"}
+	payloads := [][]byte{[]byte("P2 UTF-8 世界\r\n"), bytes.Repeat([]byte{0, 255}, 32768), {}}
+	var uri string
+	for i, p := range paths {
+		effect("box_file_apply", map[string]any{"box_id": uuid, "path": p, "mode": "create", "content_base64": base64.StdEncoding.EncodeToString(payloads[i]), "idempotency_key": fmt.Sprintf("pr202-p2-create-file-%02d", i)}, "SUCCEEDED")
+		u := checkResource(p, payloads[i])
+		if i == 0 {
+			uri = u
+		}
+	}
+	need(nativeState("Stopped").Equal(before), "implicit boot")
+	listResult, e := invoke(ctx, "box_file_list", map[string]any{"box_id": uuid, "path": "/root", "limit": 50})
+	must(e)
+	need(!listResult.IsError, "list tool error")
+	found := false
+	for _, ct := range listResult.Content {
+		if l, ok := ct.(*mcp.ResourceLink); ok && l.URI == uri {
+			found = true
+		}
+	}
+	need(found, "list did not link file")
+	denyResource(strings.Replace(uri, "/fs/", "/fs/%2F", 1))
+	denyResource(strings.Replace(uri, uuid+"/"+uuid, uuid+"/00000000-0000-4000-8000-000000000000", 1))
+	denyResource(strings.ReplaceAll(uri, uuid, "00000000-0000-4000-8000-000000000000"))
+	fmt.Println("MALFORMED_STALE_FOREIGN_PASS")
+	secondary := connect(tokenFrom(dir + "/revoked.secret"))
+	pre, e := secondary.ReadResource(ctx, &mcp.ReadResourceParams{URI: uri})
+	must(e)
+	need(len(pre.Contents) == 1, "secondary read")
+	secret, e := os.ReadFile(dir + "/revoked.secret")
+	must(e)
+	id := strings.TrimPrefix(strings.Fields(string(secret))[0], "id=")
+	need(len(id) == 32, "token id")
+	cmd := exec.Command(dir+"/candidate", "token-revoke", "-db", "/var/lib/boxweave/ledger.sqlite", "-incus-socket", "/var/lib/incus/unix.socket.user", "-project", "user-1001", "-id", id)
+	must(cmd.Run())
+	after, e := secondary.ReadResource(ctx, &mcp.ReadResourceParams{URI: uri})
+	need(e != nil && after == nil, "revoked token resource leak")
+	secondary.Close()
+	checkResource(paths[0], payloads[0])
+	fmt.Println("LIVE_REVOKE_INDEPENDENT_ACTOR_PASS")
+
+	init := legacyRPC(token, "initialize", map[string]any{"protocolVersion": "2025-03-26", "capabilities": map[string]any{}, "clientInfo": map[string]any{"name": "legacy-p2", "version": "1"}})
+	need(init["protocolVersion"] == "2025-03-26", "legacy protocol not negotiated")
+	old := legacyRPC(token, "tools/call", map[string]any{"name": "box_file_read", "arguments": map[string]any{"box_id": uuid, "path": paths[0]}})
+	content := old["content"].([]any)
+	need(len(content) == 1 && content[0].(map[string]any)["type"] == "text", "legacy tool content changed")
+	var oldBytes map[string]any
+	must(json.Unmarshal([]byte(content[0].(map[string]any)["text"].(string)), &oldBytes))
+	got, e := base64.StdEncoding.DecodeString(oldBytes["data_base64"].(string))
+	must(e)
+	need(bytes.Equal(got, payloads[0]), "legacy bytes")
+	fmt.Println("LEGACY_TOOL_FALLBACK_PASS")
+	effect("box_start", map[string]any{"box_id": uuid, "idempotency_key": "pr202-p2-inner-start-01"}, "SUCCEEDED")
+	nativeState("Running")
+	checkResource(paths[0], payloads[0])
+	checkResource(paths[1], payloads[1])
+	execResult := effect("box_exec", map[string]any{"box_id": uuid, "argv": []string{"sh", "-c", "head -c 65537 /dev/zero > /root/p2-large"}, "idempotency_key": "pr202-p2-inner-large-01"}, "SUCCEEDED")
+	out := call("operation_output_get", map[string]any{"operation_id": execResult["operation_id"], "stream": "stdout"})
+	need(out["exit_code"] == float64(0), "large fixture exit")
+	large, e := invoke(ctx, "box_file_read", map[string]any{"box_id": uuid, "path": "/root/p2-large", "length": 65536})
+	must(e)
+	need(!large.IsError, "large tool page")
+	var largeURI string
+	for _, ct := range large.Content {
+		if l, ok := ct.(*mcp.ResourceLink); ok {
+			largeURI = l.URI
+		}
+	}
+	need(largeURI != "", "large link missing")
+	rr, e := ses.ReadResource(ctx, &mcp.ReadResourceParams{URI: largeURI})
+	need(e != nil && rr == nil && strings.Contains(e.Error(), "RESOURCE_TOO_LARGE"), "oversize refusal")
+	fmt.Println("OVERSIZE_REFUSAL_PASS")
+	effect("box_stop", map[string]any{"box_id": uuid, "idempotency_key": "pr202-p2-inner-stop-01"}, "SUCCEEDED")
+	nativeState("Stopped")
+	checkResource(paths[0], payloads[0])
+	effect("box_delete", map[string]any{"box_id": uuid, "idempotency_key": "pr202-p2-inner-delete-01"}, "SUCCEEDED")
+	denyResource(uri)
+	if _, _, e := c.GetInstance(name); e == nil {
+		panic("native fixture not removed")
+	}
+	fmt.Println("DELETED_STALE_URI_PASS")
+}

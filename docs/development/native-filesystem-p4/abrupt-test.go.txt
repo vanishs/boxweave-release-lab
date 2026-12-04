@@ -1,0 +1,137 @@
+package state
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"os"
+	"os/exec"
+	"strings"
+	"syscall"
+	"testing"
+	"time"
+)
+
+func TestP4AbruptChild(t *testing.T) {
+	if os.Getenv("P4_CRASH_DB") == "" {
+		return
+	}
+	ctx := context.Background()
+	s, e := Open(os.Getenv("P4_CRASH_DB"))
+	if e != nil {
+		t.Fatal(e)
+	}
+	id := os.Getenv("P4_CRASH_CHUNK")
+	b := os.Getenv("P4_CRASH_BEGIN")
+	layer := os.Getenv("P4_CRASH_LAYER")
+	kind := os.Getenv("P4_CRASH_KIND")
+	if e = s.Claim(ctx, id); e != nil {
+		t.Fatal(e)
+	}
+	tr, e := readTransfer(ctx, s.db, layer, b)
+	if e != nil {
+		t.Fatal(e)
+	}
+	data := []byte("restart-proof")
+	switch kind {
+	case "verified":
+		if e = s.writeTransferRange(ctx, tr.StageID, tr.Identity, 0, data, hashTransferBytes(data)); e != nil {
+			t.Fatal(e)
+		}
+	case "partial":
+		root, e := s.openTransferDirectory(false)
+		if e != nil {
+			t.Fatal(e)
+		}
+		f, e := openTransferStage(root, tr.StageID, tr.Identity, os.O_RDWR)
+		if e != nil {
+			t.Fatal(e)
+		}
+		if _, e = f.WriteAt(data[:2], 0); e != nil {
+			t.Fatal(e)
+		}
+		if e = f.Sync(); e != nil {
+			t.Fatal(e)
+		}
+		f.Close()
+		root.Close()
+	}
+	if e = os.WriteFile(os.Getenv("P4_CRASH_MARK"), []byte("ready"), 0600); e != nil {
+		t.Fatal(e)
+	}
+	time.Sleep(30 * time.Second)
+	t.Fatal("parent did not kill child")
+}
+func TestP4ActualProcessKill(t *testing.T) {
+	for _, kind := range []string{"verified", "partial", "no_effect"} {
+		t.Run(kind, func(t *testing.T) {
+			ctx := context.Background()
+			s, tok, b := s3OwnedFileFixture(t)
+			data := []byte("restart-proof")
+			begin := beginTransferTest(t, s, b, tok, "kill-begin", int64(len(data)), hashTransferBytes(data))
+			r := TransferRequest{Mode: "chunk", TransferID: begin.ID, Size: int64(len(data)), SHA256: hashTransferBytes(data)}
+			chunk := admitTransferTest(t, s, b, tok, "kill-chunk", r)
+			db := strings.TrimSuffix(s.ExecArchiveDir(), ".exec-archive")
+			s.Close()
+			mark := db + ".ready"
+			cmd := exec.Command(os.Args[0], "-test.run=^TestP4AbruptChild$", "-test.v")
+			cmd.Env = append(os.Environ(), "P4_CRASH_DB="+db, "P4_CRASH_CHUNK="+chunk.ID, "P4_CRASH_BEGIN="+begin.ID, "P4_CRASH_LAYER="+b.Project, "P4_CRASH_KIND="+kind, "P4_CRASH_MARK="+mark)
+			cmd.Stdout = os.Stdout
+			cmd.Stderr = os.Stderr
+			if e := cmd.Start(); e != nil {
+				t.Fatal(e)
+			}
+			defer cmd.Process.Kill()
+			until := time.Now().Add(8 * time.Second)
+			for {
+				if _, e := os.Stat(mark); e == nil {
+					break
+				}
+				if time.Now().After(until) {
+					t.Fatal("child did not reach exact fault window")
+				}
+				time.Sleep(10 * time.Millisecond)
+			}
+			if e := cmd.Process.Kill(); e != nil {
+				t.Fatal(e)
+			}
+			e := cmd.Wait()
+			var ee *exec.ExitError
+			if !errors.As(e, &ee) || ee.Sys().(syscall.WaitStatus).Signal() != syscall.SIGKILL {
+				t.Fatalf("not SIGKILL: %v", e)
+			}
+			s, e = Open(db)
+			if e != nil {
+				t.Fatal(e)
+			}
+			defer s.Close()
+			if _, e = s.Recover(ctx); e != nil {
+				t.Fatal(e)
+			}
+			waitTransferTest(t, s, chunk.ID, "UNKNOWN")
+			if e = s.RecoverFileTransfers(ctx); e != nil {
+				t.Fatal(e)
+			}
+			p, e := s.ReadTransferProgress(ctx, b.Project, begin)
+			if e != nil {
+				t.Fatal(e)
+			}
+			want := "SUCCEEDED"
+			if kind == "partial" {
+				want = "UNKNOWN"
+				if p.State != "UNKNOWN" || p.NextRange != nil || p.StageReleased {
+					t.Fatal(p)
+				}
+			} else if kind == "no_effect" {
+				want = "FAILED"
+				if p.State != "OPEN" || p.VerifiedPrefixBytes != 0 || p.NextRange == nil {
+					t.Fatal(p)
+				}
+			} else if p.State != "OPEN" || p.VerifiedPrefixBytes != int64(len(data)) || p.PendingRange != nil {
+				t.Fatal(p)
+			}
+			waitTransferTest(t, s, chunk.ID, want)
+			fmt.Println("SIGKILL_RECOVERY_PASS", kind, chunk.ID, want)
+		})
+	}
+}

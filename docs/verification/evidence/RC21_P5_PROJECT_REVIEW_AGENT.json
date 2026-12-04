@@ -1,0 +1,371 @@
+{
+  "scope": "read-only clean-project review on two independent installed RC21 MCP targets; not positive repair apply",
+  "records": [
+    {
+      "layer": "L1_test2",
+      "before": {
+        "commit": "32bb92b5460313d53e1288cf03b59c53355af745",
+        "version": "1.0.0-rc.21",
+        "project": "user-1001",
+        "quota_verified": false,
+        "storage_driver": "dir",
+        "owned": 0,
+        "peer": 0
+      },
+      "one": {
+        "diagnosis": {
+          "claim_protection": "UNCHANGED",
+          "disposition": "REVIEWED_PLAN",
+          "evidence_source": "ROOT_AND_NATIVE",
+          "native_observation": "ROOT_REVIEW",
+          "original_action": "",
+          "original_operation_id": "",
+          "original_state": "",
+          "reason": ""
+        },
+        "native_retried": false,
+        "project_policy": {
+          "project": "user-1001",
+          "repairable": false,
+          "settings": [
+            {
+              "actual": "false",
+              "expected": "false",
+              "key": "features.networks",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "true",
+              "expected": "true",
+              "key": "restricted",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "allow",
+              "expected": "allow",
+              "key": "restricted.backups",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "allow",
+              "expected": "allow",
+              "key": "restricted.containers.nesting",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "managed",
+              "expected": "managed",
+              "key": "restricted.devices.disk",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "block",
+              "expected": "block",
+              "key": "restricted.devices.gpu",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "allow",
+              "expected": "allow",
+              "key": "restricted.devices.proxy",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "incusbr-1001",
+              "expected": "incusbr-1001",
+              "key": "restricted.networks.access",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "allow",
+              "expected": "allow",
+              "key": "restricted.snapshots",
+              "present": true,
+              "repairable": false
+            }
+          ],
+          "state": "MATCH"
+        }
+      },
+      "two": {
+        "diagnosis": {
+          "claim_protection": "UNCHANGED",
+          "disposition": "REVIEWED_PLAN",
+          "evidence_source": "ROOT_AND_NATIVE",
+          "native_observation": "ROOT_REVIEW",
+          "original_action": "",
+          "original_operation_id": "",
+          "original_state": "",
+          "reason": ""
+        },
+        "native_retried": false,
+        "project_policy": {
+          "project": "user-1001",
+          "repairable": false,
+          "settings": [
+            {
+              "actual": "false",
+              "expected": "false",
+              "key": "features.networks",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "true",
+              "expected": "true",
+              "key": "restricted",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "allow",
+              "expected": "allow",
+              "key": "restricted.backups",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "allow",
+              "expected": "allow",
+              "key": "restricted.containers.nesting",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "managed",
+              "expected": "managed",
+              "key": "restricted.devices.disk",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "block",
+              "expected": "block",
+              "key": "restricted.devices.gpu",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "allow",
+              "expected": "allow",
+              "key": "restricted.devices.proxy",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "incusbr-1001",
+              "expected": "incusbr-1001",
+              "key": "restricted.networks.access",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "allow",
+              "expected": "allow",
+              "key": "restricted.snapshots",
+              "present": true,
+              "repairable": false
+            }
+          ],
+          "state": "MATCH"
+        }
+      },
+      "after": {
+        "owned": 0,
+        "peer": 0,
+        "attention": []
+      }
+    },
+    {
+      "layer": "L1_test3",
+      "before": {
+        "commit": "32bb92b5460313d53e1288cf03b59c53355af745",
+        "version": "1.0.0-rc.21",
+        "project": "user-1001",
+        "quota_verified": false,
+        "storage_driver": "dir",
+        "owned": 0,
+        "peer": 0
+      },
+      "one": {
+        "diagnosis": {
+          "claim_protection": "UNCHANGED",
+          "disposition": "REVIEWED_PLAN",
+          "evidence_source": "ROOT_AND_NATIVE",
+          "native_observation": "ROOT_REVIEW",
+          "original_action": "",
+          "original_operation_id": "",
+          "original_state": "",
+          "reason": ""
+        },
+        "native_retried": false,
+        "project_policy": {
+          "project": "user-1001",
+          "repairable": false,
+          "settings": [
+            {
+              "actual": "false",
+              "expected": "false",
+              "key": "features.networks",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "true",
+              "expected": "true",
+              "key": "restricted",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "allow",
+              "expected": "allow",
+              "key": "restricted.backups",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "allow",
+              "expected": "allow",
+              "key": "restricted.containers.nesting",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "managed",
+              "expected": "managed",
+              "key": "restricted.devices.disk",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "block",
+              "expected": "block",
+              "key": "restricted.devices.gpu",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "allow",
+              "expected": "allow",
+              "key": "restricted.devices.proxy",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "incusbr-1001",
+              "expected": "incusbr-1001",
+              "key": "restricted.networks.access",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "allow",
+              "expected": "allow",
+              "key": "restricted.snapshots",
+              "present": true,
+              "repairable": false
+            }
+          ],
+          "state": "MATCH"
+        }
+      },
+      "two": {
+        "diagnosis": {
+          "claim_protection": "UNCHANGED",
+          "disposition": "REVIEWED_PLAN",
+          "evidence_source": "ROOT_AND_NATIVE",
+          "native_observation": "ROOT_REVIEW",
+          "original_action": "",
+          "original_operation_id": "",
+          "original_state": "",
+          "reason": ""
+        },
+        "native_retried": false,
+        "project_policy": {
+          "project": "user-1001",
+          "repairable": false,
+          "settings": [
+            {
+              "actual": "false",
+              "expected": "false",
+              "key": "features.networks",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "true",
+              "expected": "true",
+              "key": "restricted",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "allow",
+              "expected": "allow",
+              "key": "restricted.backups",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "allow",
+              "expected": "allow",
+              "key": "restricted.containers.nesting",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "managed",
+              "expected": "managed",
+              "key": "restricted.devices.disk",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "block",
+              "expected": "block",
+              "key": "restricted.devices.gpu",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "allow",
+              "expected": "allow",
+              "key": "restricted.devices.proxy",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "incusbr-1001",
+              "expected": "incusbr-1001",
+              "key": "restricted.networks.access",
+              "present": true,
+              "repairable": false
+            },
+            {
+              "actual": "allow",
+              "expected": "allow",
+              "key": "restricted.snapshots",
+              "present": true,
+              "repairable": false
+            }
+          ],
+          "state": "MATCH"
+        }
+      },
+      "after": {
+        "owned": 0,
+        "peer": 0,
+        "attention": []
+      }
+    }
+  ]
+}

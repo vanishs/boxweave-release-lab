@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "id": "filesystem-deep",
+  "inputs": [
+    "box"
+  ],
+  "tags": [
+    "native",
+    "file",
+    "p4"
+  ],
+  "steps": [
+    {
+      "id": "batch-create",
+      "tool": "box_file_apply",
+      "args": {
+        "mode": "batch_create",
+        "box_id": "${box}",
+        "items": [
+          {
+            "mode": "mkdir",
+            "path": "/root/${run_id}"
+          },
+          {
+            "mode": "create",
+            "path": "/root/${run_id}/lines.txt",
+            "content_text": "alpha\nbeta\ngamma\n"
+          },
+          {
+            "mode": "create",
+            "path": "/root/${run_id}/binary",
+            "content_base64": "/wBhYmM="
+          }
+        ],
+        "idempotency_key": "${run_id}-batch-create",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-file-batch-create"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 60
+      }
+    },
+    {
+      "id": "head",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "${box}",
+        "mode": "head",
+        "path": "/root/${run_id}/lines.txt",
+        "line_count": 2
+      },
+      "assert": [
+        {
+          "path": "/lines/0/text",
+          "equals": "alpha\n"
+        },
+        {
+          "path": "/lines/1/text",
+          "equals": "beta\n"
+        },
+        {
+          "path": "/source_complete",
+          "equals": false
+        }
+      ],
+      "coverage": [
+        "p4-file-head"
+      ]
+    },
+    {
+      "id": "tail",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "${box}",
+        "mode": "tail",
+        "path": "/root/${run_id}/lines.txt",
+        "line_count": 2
+      },
+      "assert": [
+        {
+          "path": "/lines/0/line",
+          "equals": 2
+        },
+        {
+          "path": "/lines/1/text",
+          "equals": "gamma\n"
+        },
+        {
+          "path": "/source_complete",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "p4-file-tail"
+      ]
+    },
+    {
+      "id": "lines",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "${box}",
+        "mode": "lines",
+        "path": "/root/${run_id}/lines.txt",
+        "first_line": 2,
+        "line_count": 1
+      },
+      "assert": [
+        {
+          "path": "/lines/0/line",
+          "equals": 2
+        },
+        {
+          "path": "/lines/0/text",
+          "equals": "beta\n"
+        }
+      ],
+      "coverage": [
+        "p4-file-lines"
+      ]
+    },
+    {
+      "id": "partial-bytes",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "${box}",
+        "mode": "bytes",
+        "path": "/root/${run_id}/binary",
+        "offset": 1,
+        "length": 3
+      },
+      "assert": [
+        {
+          "path": "/data_base64",
+          "equals": "AGFi"
+        },
+        {
+          "path": "/whole_file",
+          "equals": false
+        },
+        {
+          "path": "/covered_bytes",
+          "equals": 3
+        }
+      ],
+      "coverage": [
+        "p4-file-partial-bytes"
+      ]
+    },
+    {
+      "id": "digest",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "${box}",
+        "mode": "digest",
+        "path": "/root/${run_id}/binary"
+      },
+      "assert": [
+        {
+          "path": "/sha256",
+          "equals": "671c41a0cc12aac8fe94341219eca4d57319f6937d24a02d7613f4d6a9c7bb61"
+        },
+        {
+          "path": "/complete",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "p4-file-digest"
+      ]
+    },
+    {
+      "id": "batch",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "${box}",
+        "mode": "batch",
+        "paths": [
+          "/root/${run_id}/lines.txt",
+          "/root/${run_id}/binary"
+        ]
+      },
+      "assert": [
+        {
+          "path": "/items/0/data_base64",
+          "equals": "YWxwaGEKYmV0YQpnYW1tYQo="
+        },
+        {
+          "path": "/items/1/data_base64",
+          "equals": "/wBhYmM="
+        },
+        {
+          "path": "/complete",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "p4-file-batch"
+      ]
+    },
+    {
+      "id": "preview",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "${box}",
+        "mode": "preview",
+        "path": "/root/${run_id}/lines.txt",
+        "hunks": [
+          {
+            "before": "beta",
+            "after": "BETA"
+          }
+        ]
+      },
+      "assert": [
+        {
+          "path": "/applied",
+          "equals": false
+        },
+        {
+          "path": "/base_sha256",
+          "equals": "4fdbc441ea7b546100e086ac1e4fc5ae6749b7314311c99db05be450eca12996"
+        },
+        {
+          "path": "/proposed_sha256",
+          "equals": "b0d5fcac7492427d0767380786c6d7843c342299a8a447ac2ccc8deaa78ca153"
+        },
+        {
+          "path": "/diff/0/offset",
+          "equals": 6
+        }
+      ],
+      "coverage": [
+        "p4-file-preview"
+      ]
+    },
+    {
+      "id": "unchanged",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "${box}",
+        "mode": "text",
+        "path": "/root/${run_id}/lines.txt"
+      },
+      "assert": [
+        {
+          "path": "/text",
+          "equals": "alpha\nbeta\ngamma\n"
+        },
+        {
+          "path": "/whole_file",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "p4-file-unchanged"
+      ]
+    },
+    {
+      "id": "invalid-text",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "${box}",
+        "mode": "text",
+        "path": "/root/${run_id}/binary"
+      },
+      "coverage": [
+        "p4-file-invalid-text"
+      ],
+      "expect_error": {
+        "code": "FILE_TEXT_INVALID",
+        "category": "CALLER_INPUT",
+        "admission": "NOT_ADMITTED"
+      }
+    }
+  ]
+}

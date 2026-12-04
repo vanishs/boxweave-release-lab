@@ -1,0 +1,177 @@
+{
+  "scope": "Historical GitHub native job metadata, not a new execution",
+  "runs": [
+    {
+      "run_id": 47006086030,
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "conclusion": "success",
+      "attempt": 1,
+      "event": "push",
+      "jobs": [
+        {
+          "id": "queued-cancel",
+          "job_id": 143911476502,
+          "name": "installed-lifecycle (scoped-s2-native)",
+          "conclusion": "success",
+          "valid": true
+        },
+        {
+          "id": "physical-quota",
+          "job_id": 143911476767,
+          "name": "installed-lifecycle (scoped-physical-quota)",
+          "conclusion": "success",
+          "valid": true
+        },
+        {
+          "id": "noquota",
+          "job_id": 143911477282,
+          "name": "installed-lifecycle (scoped-noquota)",
+          "conclusion": "success",
+          "valid": true
+        },
+        {
+          "id": "auth-races",
+          "job_id": 143911477121,
+          "name": "installed-lifecycle (scoped-auth-races)",
+          "conclusion": "success",
+          "valid": true
+        },
+        {
+          "id": "sdk-oauth",
+          "job_id": 143911476843,
+          "name": "installed-lifecycle (scoped-sdk-compat)",
+          "conclusion": "success",
+          "valid": true
+        },
+        {
+          "id": "native-overlap",
+          "job_id": 143911476763,
+          "name": "installed-lifecycle (scoped-overlap)",
+          "conclusion": "success",
+          "valid": true
+        },
+        {
+          "id": "exec-crash",
+          "job_id": 143911476894,
+          "name": "installed-lifecycle (scoped-exec-crash)",
+          "conclusion": "success",
+          "valid": true
+        },
+        {
+          "id": "create-wal-before",
+          "job_id": 143911477223,
+          "name": "installed-lifecycle (scoped-create-wal-before)",
+          "conclusion": "success",
+          "valid": true
+        },
+        {
+          "id": "create-wal-after",
+          "job_id": 143911476811,
+          "name": "installed-lifecycle (scoped-create-wal-after)",
+          "conclusion": "success",
+          "valid": true
+        },
+        {
+          "id": "delete-wal-before",
+          "job_id": 143911477115,
+          "name": "installed-lifecycle (scoped-delete-wal-before)",
+          "conclusion": "success",
+          "valid": true
+        },
+        {
+          "id": "delete-wal-after",
+          "job_id": 143911476826,
+          "name": "installed-lifecycle (scoped-delete-wal-after)",
+          "conclusion": "success",
+          "valid": true
+        },
+        {
+          "id": "exec-wal-before",
+          "job_id": 143911477001,
+          "name": "installed-lifecycle (scoped-exec-wal-before)",
+          "conclusion": "success",
+          "valid": true
+        },
+        {
+          "id": "exec-wal-after",
+          "job_id": 143911476778,
+          "name": "installed-lifecycle (scoped-exec-wal-after)",
+          "conclusion": "success",
+          "valid": true
+        },
+        {
+          "id": "update-wal-before",
+          "job_id": 143911476873,
+          "name": "installed-lifecycle (scoped-update-ack-wal-before)",
+          "conclusion": "success",
+          "valid": true
+        },
+        {
+          "id": "update-wal-after",
+          "job_id": 143911477409,
+          "name": "installed-lifecycle (scoped-update-ack-wal-after)",
+          "conclusion": "success",
+          "valid": true
+        },
+        {
+          "id": "update-transport",
+          "job_id": 143911476846,
+          "name": "installed-lifecycle (scoped-update-transport)",
+          "conclusion": "success",
+          "valid": true
+        },
+        {
+          "id": "stop-ack",
+          "job_id": 143911476806,
+          "name": "installed-lifecycle (scoped-stop-ack)",
+          "conclusion": "success",
+          "valid": true
+        },
+        {
+          "id": "malformed-exec",
+          "job_id": 143911476642,
+          "name": "installed-lifecycle (scoped-malformed-exec)",
+          "conclusion": "success",
+          "valid": true
+        },
+        {
+          "id": "offline-retirement-original",
+          "job_id": 143911477018,
+          "name": "installed-lifecycle (scoped-offline-original)",
+          "conclusion": "success",
+          "valid": true
+        }
+      ]
+    },
+    {
+      "run_id": 46989983293,
+      "head": "a07eae3a2074f7ab70eadc62bf1c7757adf0147f",
+      "conclusion": "success",
+      "attempt": 1,
+      "event": "pull_request",
+      "jobs": [
+        {
+          "id": "reviewed-recovery-local",
+          "job_id": 143854021859,
+          "name": "installed-lifecycle (scoped-pr211-local)",
+          "conclusion": "success",
+          "valid": true
+        },
+        {
+          "id": "reviewed-recovery-mcp",
+          "job_id": 143854021951,
+          "name": "installed-lifecycle (scoped-pr211-mcp)",
+          "conclusion": "success",
+          "valid": true
+        },
+        {
+          "id": "automatic-recovery",
+          "job_id": 143854021978,
+          "name": "installed-lifecycle (scoped-pr211-automatic)",
+          "conclusion": "success",
+          "valid": true
+        }
+      ]
+    }
+  ]
+}

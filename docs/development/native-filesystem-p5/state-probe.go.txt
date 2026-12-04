@@ -1,0 +1,88 @@
+package state
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"fmt"
+	"io"
+	"testing"
+)
+
+func TestP5ResearchReaderToExistingStage(t *testing.T) {
+	ctx := context.Background()
+	s, tok, b := s3OwnedFileFixture(t)
+	data := bytes.Repeat([]byte("p5-wire-fixture"), 12000)
+	begin := beginTransferTest(t, s, b, tok, "p5-reader-begin", int64(len(data)), hashTransferBytes(data))
+	w := Worker{Store: s}
+	var recs []Receipt
+	for pass := 0; pass < 2; pass++ {
+		reader := bytes.NewReader(data)
+		for offset := int64(0); offset < int64(len(data)); {
+			chunk := make([]byte, min(TransferChunkBytes, int64(len(data))-offset))
+			if _, e := io.ReadFull(reader, chunk); e != nil {
+				t.Fatal(e)
+			}
+			key := fmt.Sprintf("p5-reader-%d", offset)
+			req := TransferRequest{Mode: "chunk", TransferID: begin.ID, Offset: offset, Size: int64(len(chunk)), SHA256: hashTransferBytes(chunk)}
+			a := transferTestAdmission(b, tok, key)
+			old, dup, e := s.ReplayFileTransfer(ctx, a, req)
+			if e != nil {
+				t.Fatal(e)
+			}
+			if pass == 0 {
+				if dup {
+					t.Fatal("unexpected duplicate")
+				}
+				rec := admitTransferTest(t, s, b, tok, key, req)
+				if e = w.SubmitFileTransfer(rec.ID, chunk, nil, nil); e != nil {
+					t.Fatal(e)
+				}
+				recs = append(recs, waitTransferTest(t, s, rec.ID, "SUCCEEDED"))
+			} else {
+				if !dup || old.ID != recs[offset/TransferChunkBytes].ID {
+					t.Fatal("original replay not preserved")
+				}
+			}
+			offset += int64(len(chunk))
+		}
+	}
+	p, e := s.ReadTransferProgress(ctx, b.Project, begin)
+	if e != nil || p.State != "OPEN" || p.VerifiedPrefixBytes != int64(len(data)) || p.NextRange != nil {
+		t.Fatal(p, e)
+	}
+	final := admitTransferTest(t, s, b, tok, "p5-reader-commit", TransferRequest{Mode: "commit", TransferID: begin.ID})
+	published := 0
+	if e = w.SubmitFileTransfer(final.ID, nil, nil, func(_ context.Context, _ OwnedBox, _ TransferRef, r io.Reader, n int64, h string) error {
+		got, e := io.ReadAll(r)
+		if e != nil || !bytes.Equal(got, data) || n != int64(len(data)) || h != hashTransferBytes(data) {
+			return ErrState
+		}
+		published++
+		return nil
+	}); e != nil {
+		t.Fatal(e)
+	}
+	waitTransferTest(t, s, final.ID, "SUCCEEDED")
+	if published != 1 {
+		t.Fatal("publish count", published)
+	}
+	t.Logf("raw_reader=%d bytes original_ranges=%d repeated_request_reused_all=true publish_count=%d", len(data), len(recs), published)
+}
+
+func TestP5ResearchBlockedProjectionObservation(t *testing.T) {
+	ctx := context.Background()
+	s, tok, b := s3OwnedFileFixture(t)
+	data := []byte("pending")
+	begin := beginTransferTest(t, s, b, tok, "p5-block-begin", int64(len(data)), hashTransferBytes(data))
+	rec := admitTransferTest(t, s, b, tok, "p5-block-range", TransferRequest{Mode: "chunk", TransferID: begin.ID, Size: int64(len(data)), SHA256: hashTransferBytes(data)})
+	p, e := s.ReadTransferProgress(ctx, b.Project, begin)
+	if e != nil || p.NextRange != nil || p.PendingRange == nil || p.PendingRange.OperationID != rec.ID {
+		t.Fatal(p, e)
+	}
+	raw, e := json.Marshal(p)
+	if e != nil {
+		t.Fatal(e)
+	}
+	t.Logf("pending projection (inspect reason): %s", raw)
+}

@@ -1,0 +1,98 @@
+{
+  "run_id": "pr215-p4-volume-1202",
+  "environment": "L1 test2",
+  "records": [
+    {
+      "step": "volume-source-independent-set",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "argv": [
+          "sh",
+          "-c",
+          "mountpoint -q \"$1\" && test \"$(cat \"$1/keep\")\" = keep && test ! -e \"$1/extra\" && ! touch \"$1/forbidden\"",
+          "sh",
+          "/mnt/pr215-p4-volume-1202"
+        ],
+        "idempotency_key": "pr215-p4-volume-1202-volume-source-independent-set",
+        "work_ref": "pr215-p4-volume-1202"
+      },
+      "operation_id": "2747f02a80a58ba8e50e3e749a89f5e8",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "expected": 0,
+          "actual": 0
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-source-detach",
+      "tool": "volume_apply",
+      "args": {
+        "action": "detach",
+        "volume_id": "37a6fb6870df6ac7d05756da46782711",
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "idempotency_key": "pr215-p4-volume-1202-volume-source-detach",
+        "work_ref": "pr215-p4-volume-1202"
+      },
+      "operation_id": "1cbd868320a6812a953711b0b1c766f3",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-copy-delete",
+      "tool": "volume_apply",
+      "args": {
+        "action": "delete",
+        "volume_id": "fb9c33509a202c880b4da25668988d7d",
+        "idempotency_key": "pr215-p4-volume-1202-volume-copy-delete",
+        "work_ref": "pr215-p4-volume-1202"
+      },
+      "operation_id": "6533b9af09bf7b18f807a0783ad371d3",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-source-delete",
+      "tool": "volume_apply",
+      "args": {
+        "action": "delete",
+        "volume_id": "37a6fb6870df6ac7d05756da46782711",
+        "idempotency_key": "pr215-p4-volume-1202-volume-source-delete",
+        "work_ref": "pr215-p4-volume-1202"
+      },
+      "operation_id": "82bb538dc8e907b7570cd4424dff5247",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        }
+      ],
+      "verdict": "PASS"
+    }
+  ],
+  "final_inventory": {
+    "tracking_id": "3d97b7255aeec711ca4f8ad7ac63cf3c",
+    "volumes": []
+  }
+}

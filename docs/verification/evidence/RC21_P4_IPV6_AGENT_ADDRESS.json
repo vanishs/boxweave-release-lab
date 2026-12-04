@@ -1,0 +1,123 @@
+{
+  "run_id": "pr215-p4-ipv6-1202",
+  "args": {
+    "box_id": "5639a8ef-0fdf-48bf-a672-ebeec5141db3",
+    "argv": [
+      "sh",
+      "-c",
+      "ip -6 -o addr show dev eth0 scope global | awk 'NR==1 {split($4,a,\"/\");printf \"%s\",a[1]}'"
+    ]
+  },
+  "receipt": {
+    "action": "box_exec",
+    "box_uuid": "5639a8ef-0fdf-48bf-a672-ebeec5141db3",
+    "created_at": 1796269695050967600,
+    "created_at_ns": "1796269695050967618",
+    "incarnation": "5639a8ef-0fdf-48bf-a672-ebeec5141db3",
+    "next_action": {
+      "kind": "READ_OPERATION",
+      "operation_id": "c190992c9cde89198f56c721ec5c9685",
+      "tool": "operation_get"
+    },
+    "operation_id": "c190992c9cde89198f56c721ec5c9685",
+    "resources": [
+      {
+        "id": "5639a8ef-0fdf-48bf-a672-ebeec5141db3",
+        "role": "affected",
+        "type": "box"
+      }
+    ],
+    "state": "ADMITTED",
+    "tracking_id": "00bb0bd91e89b90f798773f27a6b6ff6",
+    "updated_at": 1796269695050967600,
+    "updated_at_ns": "1796269695050967618",
+    "work_ref": "pr215-p4-ipv6-1202"
+  },
+  "result": {
+    "commit": "32bb92b5460313d53e1288cf03b59c53355af745",
+    "diagnostic": {
+      "cause_domain": "NONE_RECORDED",
+      "evidence_source": "SQLITE_DURABLE",
+      "guest_exit_code": 0,
+      "guest_outcome": "EXIT_ZERO",
+      "native_receipt": "RECORDED",
+      "next_action": {
+        "kind": "READ_OUTPUT",
+        "operation_id": "c190992c9cde89198f56c721ec5c9685",
+        "stream": "both",
+        "tool": "operation_output_get"
+      },
+      "output_metadata": "RECORDED_NOT_LIVE_VERIFIED",
+      "status_class": "TERMINAL",
+      "stderr_recorded": true,
+      "stdout_recorded": true,
+      "wait_outcome": "TERMINAL"
+    },
+    "operation": {
+      "action": "box_exec",
+      "box_uuid": "5639a8ef-0fdf-48bf-a672-ebeec5141db3",
+      "created_at": 1796269695050967600,
+      "created_at_ns": "1796269695050967618",
+      "incarnation": "5639a8ef-0fdf-48bf-a672-ebeec5141db3",
+      "native_operation_id": "57aef47c-95b7-4569-8eec-ae6f57efb151",
+      "next_action": {
+        "kind": "READ_OUTPUT",
+        "operation_id": "c190992c9cde89198f56c721ec5c9685",
+        "stream": "both",
+        "tool": "operation_output_get"
+      },
+      "operation_id": "c190992c9cde89198f56c721ec5c9685",
+      "resources": [
+        {
+          "id": "5639a8ef-0fdf-48bf-a672-ebeec5141db3",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "00bb0bd91e89b90f798773f27a6b6ff6",
+      "updated_at": 1796269695620946400,
+      "updated_at_ns": "1796269695620946310",
+      "work_ref": "pr215-p4-ipv6-1202"
+    },
+    "recovery_navigation": {
+      "approval_capability": "TRUSTED_CLIENT_APPROVAL_UNAVAILABLE",
+      "as_of_ns": 1796269695727999200,
+      "claim_protection": "NOT_UNKNOWN",
+      "disposition": "NO_RECOVERY_REQUIRED",
+      "legacy_window_bounded": false,
+      "links_truncated": false,
+      "native_live_verified": false,
+      "next_action": {
+        "kind": "READ_OUTPUT",
+        "operation_id": "c190992c9cde89198f56c721ec5c9685",
+        "stream": "both",
+        "tool": "operation_output_get"
+      },
+      "operation_state": "SUCCEEDED",
+      "operation_updated_at_ns": 1796269695620946400,
+      "output_availability": "NOT_CHECKED_USE_OPERATION_OUTPUT_GET",
+      "recent_recoveries": [],
+      "source": "SQLITE_SNAPSHOT"
+    },
+    "recovery_snapshot_matches_operation": true,
+    "tracking_id": "d415d9d6d32631e866fe0581694e9225",
+    "version": "1.0.0-rc.21"
+  },
+  "output": {
+    "availability": "available",
+    "command_success": true,
+    "content_base64": "",
+    "ended": true,
+    "exit_code": 0,
+    "format": "text",
+    "next_offset": 39,
+    "offset": 0,
+    "operation_id": "c190992c9cde89198f56c721ec5c9685",
+    "source": "native",
+    "stream": "stdout",
+    "text": "fd42:9f98:85e3:ea8d:d83e:2fff:fe42:5399",
+    "tracking_id": "81e8fee98fe3c308066b2a9a09958a54",
+    "truncated": false
+  }
+}

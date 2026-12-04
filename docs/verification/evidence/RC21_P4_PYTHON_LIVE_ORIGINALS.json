@@ -1,0 +1,2148 @@
+{
+  "run_id": "pr215-p4-py-live-1202",
+  "states": {
+    "SUCCEEDED": 64,
+    "FAILED": 1
+  },
+  "originals": [
+    {
+      "operation_id": "66cf2e0bd87c052914ddca47bef96e52",
+      "state": "SUCCEEDED",
+      "action": "volume_create",
+      "work_ref": "pr215-p4-py-live-1202-c9c8f3b362d0",
+      "tracking_id": "b1cac53b739e74218fea257919849063",
+      "resources": [
+        {
+          "id": "66cf2e0bd87c052914ddca47bef96e52",
+          "role": "created",
+          "type": "volume"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "NOT_RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "9d8dd541d4e8e74c1a628e0e50ccd372",
+      "state": "SUCCEEDED",
+      "action": "volume_attach",
+      "work_ref": "pr215-p4-py-live-1202-c9c8f3b362d0",
+      "tracking_id": "f060a13de2b586dacf21c9568ef195c0",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "66cf2e0bd87c052914ddca47bef96e52",
+          "role": "affected",
+          "type": "volume"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "832250f4a7e53b6be04ec64e2d714f28",
+      "state": "SUCCEEDED",
+      "action": "box_exec",
+      "work_ref": "pr215-p4-py-live-1202-c9c8f3b362d0",
+      "tracking_id": "636d97e600bc94f08bd6ca6ed1580aca",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_exit_code": 0,
+        "guest_outcome": "EXIT_ZERO",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "READ_OUTPUT",
+          "operation_id": "832250f4a7e53b6be04ec64e2d714f28",
+          "stream": "both",
+          "tool": "operation_output_get"
+        },
+        "output_metadata": "RECORDED_NOT_LIVE_VERIFIED",
+        "status_class": "TERMINAL",
+        "stderr_recorded": true,
+        "stdout_recorded": true,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "c6e50c758407b93b99a1951ab0200149",
+      "state": "SUCCEEDED",
+      "action": "volume_detach",
+      "work_ref": "pr215-p4-py-live-1202-c9c8f3b362d0",
+      "tracking_id": "e27e14c004e9a302e7a74539d525d944",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "66cf2e0bd87c052914ddca47bef96e52",
+          "role": "affected",
+          "type": "volume"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "7bfed08134d416f8360a47629557ac1b",
+      "state": "SUCCEEDED",
+      "action": "volume_snapshot_create",
+      "work_ref": "pr215-p4-py-live-1202-c9c8f3b362d0",
+      "tracking_id": "9dc69b402039be719ceda23077e5d6d8",
+      "resources": [
+        {
+          "id": "66cf2e0bd87c052914ddca47bef96e52",
+          "role": "source",
+          "type": "volume"
+        },
+        {
+          "id": "7bfed08134d416f8360a47629557ac1b",
+          "role": "created",
+          "type": "volume_snapshot"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "9a36f76704946bf4f68b2968dff2fc51",
+      "state": "SUCCEEDED",
+      "action": "volume_snapshot_update",
+      "work_ref": "pr215-p4-py-live-1202-c9c8f3b362d0",
+      "tracking_id": "7a31e98cefc644fe07cd2184a06def86",
+      "resources": [
+        {
+          "id": "66cf2e0bd87c052914ddca47bef96e52",
+          "role": "affected",
+          "type": "volume"
+        },
+        {
+          "id": "7bfed08134d416f8360a47629557ac1b",
+          "role": "affected",
+          "type": "volume_snapshot"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "NOT_RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "1336201f66233bb7ef835847aa097784",
+      "state": "SUCCEEDED",
+      "action": "volume_attach",
+      "work_ref": "pr215-p4-py-live-1202-c9c8f3b362d0",
+      "tracking_id": "481d402e594eabbc550e77a361919003",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "66cf2e0bd87c052914ddca47bef96e52",
+          "role": "affected",
+          "type": "volume"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "2c98b9f687fdf433de94d2797fc0f223",
+      "state": "SUCCEEDED",
+      "action": "box_exec",
+      "work_ref": "pr215-p4-py-live-1202-c9c8f3b362d0",
+      "tracking_id": "55e783d7d53e6542ec7947d4be6ee805",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_exit_code": 0,
+        "guest_outcome": "EXIT_ZERO",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "READ_OUTPUT",
+          "operation_id": "2c98b9f687fdf433de94d2797fc0f223",
+          "stream": "both",
+          "tool": "operation_output_get"
+        },
+        "output_metadata": "RECORDED_NOT_LIVE_VERIFIED",
+        "status_class": "TERMINAL",
+        "stderr_recorded": true,
+        "stdout_recorded": true,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "7bce31bbeb93e458e4e9293d94cb718e",
+      "state": "SUCCEEDED",
+      "action": "box_exec",
+      "work_ref": "pr215-p4-py-live-1202-c9c8f3b362d0",
+      "tracking_id": "2b038155d44ef38942da8294d5163e08",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_exit_code": 0,
+        "guest_outcome": "EXIT_ZERO",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "READ_OUTPUT",
+          "operation_id": "7bce31bbeb93e458e4e9293d94cb718e",
+          "stream": "both",
+          "tool": "operation_output_get"
+        },
+        "output_metadata": "RECORDED_NOT_LIVE_VERIFIED",
+        "status_class": "TERMINAL",
+        "stderr_recorded": true,
+        "stdout_recorded": true,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "ae6fb474ddabdc10b45ffcf49a29032b",
+      "state": "SUCCEEDED",
+      "action": "volume_detach",
+      "work_ref": "pr215-p4-py-live-1202-c9c8f3b362d0",
+      "tracking_id": "4d7ea660c126a9f5e3a8ec54c8dad037",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "66cf2e0bd87c052914ddca47bef96e52",
+          "role": "affected",
+          "type": "volume"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "8dfeaaafb4f99daac4d6080bff54bc95",
+      "state": "SUCCEEDED",
+      "action": "volume_snapshot_restore",
+      "work_ref": "pr215-p4-py-live-1202-c9c8f3b362d0",
+      "tracking_id": "5a4b29dce0fabbb61f7c6c3869d6383c",
+      "resources": [
+        {
+          "id": "66cf2e0bd87c052914ddca47bef96e52",
+          "role": "affected",
+          "type": "volume"
+        },
+        {
+          "id": "7bfed08134d416f8360a47629557ac1b",
+          "role": "source",
+          "type": "volume_snapshot"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "NOT_RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "b046f23e19fdc8e764a993ecf1c35508",
+      "state": "SUCCEEDED",
+      "action": "volume_attach",
+      "work_ref": "pr215-p4-py-live-1202-c9c8f3b362d0",
+      "tracking_id": "025c8a5c10b562677332c79009939762",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "66cf2e0bd87c052914ddca47bef96e52",
+          "role": "affected",
+          "type": "volume"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "582ad9ce50a66023f4e1e7f978410d3d",
+      "state": "SUCCEEDED",
+      "action": "box_exec",
+      "work_ref": "pr215-p4-py-live-1202-c9c8f3b362d0",
+      "tracking_id": "7162caab4d6f0a842a2f6e0c4e71c4ff",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_exit_code": 0,
+        "guest_outcome": "EXIT_ZERO",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "READ_OUTPUT",
+          "operation_id": "582ad9ce50a66023f4e1e7f978410d3d",
+          "stream": "both",
+          "tool": "operation_output_get"
+        },
+        "output_metadata": "RECORDED_NOT_LIVE_VERIFIED",
+        "status_class": "TERMINAL",
+        "stderr_recorded": true,
+        "stdout_recorded": true,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "6701ed2f2b1d10b3217f16ef503cbfbe",
+      "state": "SUCCEEDED",
+      "action": "volume_detach",
+      "work_ref": "pr215-p4-py-live-1202-c9c8f3b362d0",
+      "tracking_id": "66b7545bca42289e68f4ebdc7fcfa456",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "66cf2e0bd87c052914ddca47bef96e52",
+          "role": "affected",
+          "type": "volume"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "b3e340244b889ec3f31367f94cb03c9f",
+      "state": "SUCCEEDED",
+      "action": "volume_snapshot_delete",
+      "work_ref": "pr215-p4-py-live-1202-c9c8f3b362d0",
+      "tracking_id": "2094cfa098749f124691f27dbd59eb61",
+      "resources": [
+        {
+          "id": "66cf2e0bd87c052914ddca47bef96e52",
+          "role": "affected",
+          "type": "volume"
+        },
+        {
+          "id": "7bfed08134d416f8360a47629557ac1b",
+          "role": "affected",
+          "type": "volume_snapshot"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "3187e62c7f4c4e5ba6d7791d35a18c1a",
+      "state": "SUCCEEDED",
+      "action": "volume_update",
+      "work_ref": "pr215-p4-py-live-1202-c9c8f3b362d0",
+      "tracking_id": "a30fee6b30b8560f5367368a0a8ad4f4",
+      "resources": [
+        {
+          "id": "66cf2e0bd87c052914ddca47bef96e52",
+          "role": "affected",
+          "type": "volume"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "NOT_RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "b7e5a8c6699e4090ca93800516597662",
+      "state": "SUCCEEDED",
+      "action": "volume_resize",
+      "work_ref": "pr215-p4-py-live-1202-c9c8f3b362d0",
+      "tracking_id": "6d51b8a738f2248863705a8889692a6f",
+      "resources": [
+        {
+          "id": "66cf2e0bd87c052914ddca47bef96e52",
+          "role": "affected",
+          "type": "volume"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "NOT_RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "b338cd3f93b48b0a9298f4b5a99b94aa",
+      "state": "SUCCEEDED",
+      "action": "volume_copy",
+      "work_ref": "pr215-p4-py-live-1202-c9c8f3b362d0",
+      "tracking_id": "4002ed531d6e57b52e080dfff7e974b0",
+      "resources": [
+        {
+          "id": "b338cd3f93b48b0a9298f4b5a99b94aa",
+          "role": "created",
+          "type": "volume"
+        },
+        {
+          "id": "66cf2e0bd87c052914ddca47bef96e52",
+          "role": "source",
+          "type": "volume"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "e1df6ed81b7c53f1938f04d25038e9fd",
+      "state": "SUCCEEDED",
+      "action": "volume_attach",
+      "work_ref": "pr215-p4-py-live-1202-c9c8f3b362d0",
+      "tracking_id": "8f99cb108ae93272d9f2f178a6d29b6f",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "b338cd3f93b48b0a9298f4b5a99b94aa",
+          "role": "affected",
+          "type": "volume"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "005a38cfd23ed7002e9b218661455552",
+      "state": "SUCCEEDED",
+      "action": "box_exec",
+      "work_ref": "pr215-p4-py-live-1202-c9c8f3b362d0",
+      "tracking_id": "b19e8ec5ce605f5cbfedf7627610486f",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_exit_code": 0,
+        "guest_outcome": "EXIT_ZERO",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "READ_OUTPUT",
+          "operation_id": "005a38cfd23ed7002e9b218661455552",
+          "stream": "both",
+          "tool": "operation_output_get"
+        },
+        "output_metadata": "RECORDED_NOT_LIVE_VERIFIED",
+        "status_class": "TERMINAL",
+        "stderr_recorded": true,
+        "stdout_recorded": true,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "fcffff65fb0c43235e790a3833dbe49f",
+      "state": "SUCCEEDED",
+      "action": "volume_detach",
+      "work_ref": "pr215-p4-py-live-1202-c9c8f3b362d0",
+      "tracking_id": "59b87b486ca33a196b8185bcea4cc9de",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "b338cd3f93b48b0a9298f4b5a99b94aa",
+          "role": "affected",
+          "type": "volume"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "99e6f3d88dfbe9fadd14e21fa57ac31a",
+      "state": "SUCCEEDED",
+      "action": "volume_attach",
+      "work_ref": "pr215-p4-py-live-1202-c9c8f3b362d0",
+      "tracking_id": "99a275134c5213d2074f14206137c573",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "66cf2e0bd87c052914ddca47bef96e52",
+          "role": "affected",
+          "type": "volume"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "488a9b7a8bc027ee4b90e074678030a0",
+      "state": "SUCCEEDED",
+      "action": "box_exec",
+      "work_ref": "pr215-p4-py-live-1202-c9c8f3b362d0",
+      "tracking_id": "4e66adeccda4f0c3f0e51b8248f9327a",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_exit_code": 0,
+        "guest_outcome": "EXIT_ZERO",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "READ_OUTPUT",
+          "operation_id": "488a9b7a8bc027ee4b90e074678030a0",
+          "stream": "both",
+          "tool": "operation_output_get"
+        },
+        "output_metadata": "RECORDED_NOT_LIVE_VERIFIED",
+        "status_class": "TERMINAL",
+        "stderr_recorded": true,
+        "stdout_recorded": true,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "72934aeeb580376ddb0b8a2ff4f72f79",
+      "state": "SUCCEEDED",
+      "action": "volume_detach",
+      "work_ref": "pr215-p4-py-live-1202-c9c8f3b362d0",
+      "tracking_id": "e961260daf08476fc7bfe8b4fc291f1c",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "66cf2e0bd87c052914ddca47bef96e52",
+          "role": "affected",
+          "type": "volume"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "a71b115390b6f96444583f8e2442871b",
+      "state": "SUCCEEDED",
+      "action": "volume_delete",
+      "work_ref": "pr215-p4-py-live-1202-c9c8f3b362d0",
+      "tracking_id": "554fbccafb4096b9fd9b18f7626575d6",
+      "resources": [
+        {
+          "id": "b338cd3f93b48b0a9298f4b5a99b94aa",
+          "role": "affected",
+          "type": "volume"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "NOT_RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "4d7585f84a044da5f408c2adf4ff18ab",
+      "state": "SUCCEEDED",
+      "action": "volume_delete",
+      "work_ref": "pr215-p4-py-live-1202-c9c8f3b362d0",
+      "tracking_id": "ec7957349da8339616c206d49828356a",
+      "resources": [
+        {
+          "id": "66cf2e0bd87c052914ddca47bef96e52",
+          "role": "affected",
+          "type": "volume"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "NOT_RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "228beb67a891f799546f1c9a0e001d53",
+      "state": "SUCCEEDED",
+      "action": "box_file_apply",
+      "work_ref": "pr215-p4-py-live-1202-34fdcf41221c",
+      "tracking_id": "39a5f27fed6b464c49e47817e3778211",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "NOT_RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "7cb1d764e23bf27d89c91cc6f83dc02a",
+      "state": "SUCCEEDED",
+      "action": "box_file_transfer",
+      "work_ref": "pr215-p4-py-live-1202-849ffeffb6d4",
+      "tracking_id": "5aecff037f4ff30d74d539b515dfaece",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "target",
+          "type": "box"
+        },
+        {
+          "box_id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "id": "boxweave://boxes/13bd864d-d402-41c8-a28d-92f99f4a00d0/13bd864d-d402-41c8-a28d-92f99f4a00d0/fs/root/pr215-p4-py-live-1202-849ffeffb6d4",
+          "incarnation": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "path": "/root/pr215-p4-py-live-1202-849ffeffb6d4",
+          "role": "target",
+          "type": "file"
+        },
+        {
+          "id": "7cb1d764e23bf27d89c91cc6f83dc02a",
+          "role": "created",
+          "type": "transfer"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "NOT_RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "6a37955a6689b65d606fcc8538f0c9e8",
+      "state": "SUCCEEDED",
+      "action": "box_file_transfer",
+      "work_ref": "pr215-p4-py-live-1202-849ffeffb6d4",
+      "tracking_id": "8d45919be9012c227cbaa48991fd97e2",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "7cb1d764e23bf27d89c91cc6f83dc02a",
+          "role": "affected",
+          "type": "transfer"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "NOT_RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "3bba7eada4f6f76063667695d16a24f7",
+      "state": "SUCCEEDED",
+      "action": "box_file_transfer",
+      "work_ref": "pr215-p4-py-live-1202-849ffeffb6d4",
+      "tracking_id": "180008dd5c2a3d7d9febe5361a250cbe",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "7cb1d764e23bf27d89c91cc6f83dc02a",
+          "role": "affected",
+          "type": "transfer"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "NOT_RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "9380480b9cd81093a52d41951d6281dc",
+      "state": "SUCCEEDED",
+      "action": "box_file_transfer",
+      "work_ref": "pr215-p4-py-live-1202-849ffeffb6d4",
+      "tracking_id": "8609e96f5538c66665b8e6b60e1d701c",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "7cb1d764e23bf27d89c91cc6f83dc02a",
+          "role": "affected",
+          "type": "transfer"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "NOT_RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "50f62d152ddb9f5cffedd16f0f18f74b",
+      "state": "SUCCEEDED",
+      "action": "box_file_transfer",
+      "work_ref": "pr215-p4-py-live-1202-849ffeffb6d4",
+      "tracking_id": "4145cecd152b2539ef6b4bdc99463098",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "target",
+          "type": "box"
+        },
+        {
+          "box_id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "id": "boxweave://boxes/13bd864d-d402-41c8-a28d-92f99f4a00d0/13bd864d-d402-41c8-a28d-92f99f4a00d0/fs/root/pr215-p4-py-live-1202-849ffeffb6d4-aborted",
+          "incarnation": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "path": "/root/pr215-p4-py-live-1202-849ffeffb6d4-aborted",
+          "role": "target",
+          "type": "file"
+        },
+        {
+          "id": "50f62d152ddb9f5cffedd16f0f18f74b",
+          "role": "created",
+          "type": "transfer"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "NOT_RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "b1aa2ad5efbc8c1576ba76fb51252268",
+      "state": "SUCCEEDED",
+      "action": "box_file_transfer",
+      "work_ref": "pr215-p4-py-live-1202-849ffeffb6d4",
+      "tracking_id": "baaf41c78af6607aebee3116e22e3d53",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "50f62d152ddb9f5cffedd16f0f18f74b",
+          "role": "affected",
+          "type": "transfer"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "NOT_RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "52759c02368ae67070be6ebefbeef677",
+      "state": "SUCCEEDED",
+      "action": "box_file_transfer",
+      "work_ref": "pr215-p4-py-live-1202-849ffeffb6d4",
+      "tracking_id": "851fe7f9c1bce8352583f03c615a7af5",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "50f62d152ddb9f5cffedd16f0f18f74b",
+          "role": "affected",
+          "type": "transfer"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "NOT_RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "c799f9f9227d3983440d6721e0dc568c",
+      "state": "SUCCEEDED",
+      "action": "box_exec",
+      "work_ref": "pr215-p4-py-live-1202-849ffeffb6d4",
+      "tracking_id": "a2d9eaf523ddcb43aa0f261c144876d5",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_exit_code": 0,
+        "guest_outcome": "EXIT_ZERO",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "READ_OUTPUT",
+          "operation_id": "c799f9f9227d3983440d6721e0dc568c",
+          "stream": "both",
+          "tool": "operation_output_get"
+        },
+        "output_metadata": "RECORDED_NOT_LIVE_VERIFIED",
+        "status_class": "TERMINAL",
+        "stderr_recorded": true,
+        "stdout_recorded": true,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "2e2ca70f286b67e968106e21e313e1cf",
+      "state": "SUCCEEDED",
+      "action": "box_file_transfer",
+      "work_ref": "pr215-p4-py-live-1202-849ffeffb6d4",
+      "tracking_id": "0bc491658692212f89cd8dc0ab28c390",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "source",
+          "type": "box"
+        },
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "target",
+          "type": "box"
+        },
+        {
+          "box_id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "id": "boxweave://boxes/13bd864d-d402-41c8-a28d-92f99f4a00d0/13bd864d-d402-41c8-a28d-92f99f4a00d0/fs/root/pr215-p4-py-live-1202-849ffeffb6d4",
+          "incarnation": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "path": "/root/pr215-p4-py-live-1202-849ffeffb6d4",
+          "role": "source",
+          "type": "file"
+        },
+        {
+          "box_id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "id": "boxweave://boxes/13bd864d-d402-41c8-a28d-92f99f4a00d0/13bd864d-d402-41c8-a28d-92f99f4a00d0/fs/root/pr215-p4-py-live-1202-849ffeffb6d4-copy",
+          "incarnation": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "path": "/root/pr215-p4-py-live-1202-849ffeffb6d4-copy",
+          "role": "target",
+          "type": "file"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "NOT_RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "7bb57b6ca281eca43764d3596095b53c",
+      "state": "SUCCEEDED",
+      "action": "box_exec",
+      "work_ref": "pr215-p4-py-live-1202-0374f024d46d",
+      "tracking_id": "bf1695e34d416cb8e18bc5d7bd6d8660",
+      "resources": [
+        {
+          "id": "b5013fa2-36bf-44c5-aad3-357662a4d177",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_exit_code": 0,
+        "guest_outcome": "EXIT_ZERO",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "READ_OUTPUT",
+          "operation_id": "7bb57b6ca281eca43764d3596095b53c",
+          "stream": "both",
+          "tool": "operation_output_get"
+        },
+        "output_metadata": "RECORDED_NOT_LIVE_VERIFIED",
+        "status_class": "TERMINAL",
+        "stderr_recorded": true,
+        "stdout_recorded": true,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "95d5840d9f43a712bbe6355d0ce5fdb7",
+      "state": "SUCCEEDED",
+      "action": "box_exec",
+      "work_ref": "pr215-p4-py-live-1202-0374f024d46d",
+      "tracking_id": "04f9b099f693cc61ccfbd271fc156e9e",
+      "resources": [
+        {
+          "id": "b5013fa2-36bf-44c5-aad3-357662a4d177",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_exit_code": 0,
+        "guest_outcome": "EXIT_ZERO",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "READ_OUTPUT",
+          "operation_id": "95d5840d9f43a712bbe6355d0ce5fdb7",
+          "stream": "both",
+          "tool": "operation_output_get"
+        },
+        "output_metadata": "RECORDED_NOT_LIVE_VERIFIED",
+        "status_class": "TERMINAL",
+        "stderr_recorded": true,
+        "stdout_recorded": true,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "79d4f99c73fd25cc072f182acb1e587c",
+      "state": "SUCCEEDED",
+      "action": "box_exec",
+      "work_ref": "pr215-p4-py-live-1202-0374f024d46d",
+      "tracking_id": "c83988ea9351d2fad87fd827cb38e95e",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_exit_code": 28,
+        "guest_outcome": "EXIT_NONZERO",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "READ_OUTPUT",
+          "operation_id": "79d4f99c73fd25cc072f182acb1e587c",
+          "stream": "both",
+          "tool": "operation_output_get"
+        },
+        "output_metadata": "RECORDED_NOT_LIVE_VERIFIED",
+        "status_class": "TERMINAL",
+        "stderr_recorded": true,
+        "stdout_recorded": true,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "6a1b9e6d65e869a5880162d0fb65760f",
+      "state": "SUCCEEDED",
+      "action": "box_peer_set",
+      "work_ref": "pr215-p4-py-live-1202-0374f024d46d",
+      "tracking_id": "2c586eac0ee1e859f4bacdef1cbe531f",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "source",
+          "type": "box"
+        },
+        {
+          "id": "b5013fa2-36bf-44c5-aad3-357662a4d177",
+          "role": "target",
+          "type": "box"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "NOT_RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "473044559f5eb3fa7dad2edaabffe082",
+      "state": "SUCCEEDED",
+      "action": "box_exec",
+      "work_ref": "pr215-p4-py-live-1202-0374f024d46d",
+      "tracking_id": "49257754bfc6402f6c5ef5b131c06887",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_exit_code": 0,
+        "guest_outcome": "EXIT_ZERO",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "READ_OUTPUT",
+          "operation_id": "473044559f5eb3fa7dad2edaabffe082",
+          "stream": "both",
+          "tool": "operation_output_get"
+        },
+        "output_metadata": "RECORDED_NOT_LIVE_VERIFIED",
+        "status_class": "TERMINAL",
+        "stderr_recorded": true,
+        "stdout_recorded": true,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "7082834e937ae788e388611a36687413",
+      "state": "SUCCEEDED",
+      "action": "box_peer_set",
+      "work_ref": "pr215-p4-py-live-1202-0374f024d46d",
+      "tracking_id": "77119b73d28e73033b7ce34aa08fca62",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "source",
+          "type": "box"
+        },
+        {
+          "id": "b5013fa2-36bf-44c5-aad3-357662a4d177",
+          "role": "target",
+          "type": "box"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "NOT_RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "7f512409502ff345567957938436a4cd",
+      "state": "SUCCEEDED",
+      "action": "box_exec",
+      "work_ref": "pr215-p4-py-live-1202-0374f024d46d",
+      "tracking_id": "a2d054b40716a92a60241464afa8c79e",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_exit_code": 28,
+        "guest_outcome": "EXIT_NONZERO",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "READ_OUTPUT",
+          "operation_id": "7f512409502ff345567957938436a4cd",
+          "stream": "both",
+          "tool": "operation_output_get"
+        },
+        "output_metadata": "RECORDED_NOT_LIVE_VERIFIED",
+        "status_class": "TERMINAL",
+        "stderr_recorded": true,
+        "stdout_recorded": true,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "1b522c1478be0ecab4e64fcb32fee25b",
+      "state": "SUCCEEDED",
+      "action": "box_exec",
+      "work_ref": "pr215-p4-py-live-1202-36e6ad8e6dc5",
+      "tracking_id": "197844cfe5032a4e599ddf91dfaf2d7f",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_exit_code": 7,
+        "guest_outcome": "EXIT_NONZERO",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "READ_OUTPUT",
+          "operation_id": "1b522c1478be0ecab4e64fcb32fee25b",
+          "stream": "both",
+          "tool": "operation_output_get"
+        },
+        "output_metadata": "RECORDED_NOT_LIVE_VERIFIED",
+        "status_class": "TERMINAL",
+        "stderr_recorded": true,
+        "stdout_recorded": true,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "187a16a284bb2a17eae9cef057f772b9",
+      "state": "SUCCEEDED",
+      "action": "box_exec",
+      "work_ref": "pr215-p4-py-live-1202-36e6ad8e6dc5",
+      "tracking_id": "f4d831cac39a0f8f8caa3fa3022edde9",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_exit_code": 0,
+        "guest_outcome": "EXIT_ZERO",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "READ_OUTPUT",
+          "operation_id": "187a16a284bb2a17eae9cef057f772b9",
+          "stream": "both",
+          "tool": "operation_output_get"
+        },
+        "output_metadata": "RECORDED_NOT_LIVE_VERIFIED",
+        "status_class": "TERMINAL",
+        "stderr_recorded": true,
+        "stdout_recorded": true,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "293090faedd9aa390f99f73cc1522e3c",
+      "state": "SUCCEEDED",
+      "action": "box_file_apply",
+      "work_ref": "pr215-p4-py-live-1202-36e6ad8e6dc5",
+      "tracking_id": "f3b184dba55f034fac2ba3154517d812",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "NOT_RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "bdeb023b29434e66f4a4de8472bed879",
+      "state": "SUCCEEDED",
+      "action": "box_restart",
+      "work_ref": "pr215-p4-py-live-1202-36e6ad8e6dc5",
+      "tracking_id": "c1a96a38860aa13111069fa46fe65124",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "284d298b14b1bc9d79515948222bf8ab",
+      "state": "SUCCEEDED",
+      "action": "box_wait_ready",
+      "work_ref": "pr215-p4-py-live-1202-36e6ad8e6dc5",
+      "tracking_id": "8cb4b81d0da4bac4272853d9f4909412",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "5223b8eced7a8e81109ece316cafa8a8",
+      "state": "SUCCEEDED",
+      "action": "box_create",
+      "work_ref": "pr215-p4-py-live-1202-2f08746fa733",
+      "tracking_id": "f06ad0b59642cff083980a07412b187b",
+      "resources": [
+        {
+          "id": "883b8a4e-5310-4911-befc-27fc84a96b9e",
+          "role": "created",
+          "type": "box"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "f102d80e4a7737d57a6c49bf8e126587",
+      "state": "SUCCEEDED",
+      "action": "box_file_apply",
+      "work_ref": "pr215-p4-py-live-1202-2f08746fa733",
+      "tracking_id": "c11c8991c6fc4fbcb19b3d30a0f9b042",
+      "resources": [
+        {
+          "id": "883b8a4e-5310-4911-befc-27fc84a96b9e",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "NOT_RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "0f54d7bada3ff996419c224cff6996b3",
+      "state": "SUCCEEDED",
+      "action": "box_stop",
+      "work_ref": "pr215-p4-py-live-1202-2f08746fa733",
+      "tracking_id": "e4aac40a3a1ce839a48252187811d63d",
+      "resources": [
+        {
+          "id": "883b8a4e-5310-4911-befc-27fc84a96b9e",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "178518635828e802c93fde80cbf2c4a8",
+      "state": "SUCCEEDED",
+      "action": "image_publish",
+      "work_ref": "pr215-p4-py-live-1202-2f08746fa733",
+      "tracking_id": "4cc2d0dafd538ecd36a30f6f425ba994",
+      "resources": [
+        {
+          "id": "883b8a4e-5310-4911-befc-27fc84a96b9e",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "883b8a4e-5310-4911-befc-27fc84a96b9e",
+          "role": "source",
+          "type": "box"
+        },
+        {
+          "id": "178518635828e802c93fde80cbf2c4a8",
+          "role": "created",
+          "type": "image"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "73f458e461f128df1b62a4a082ccc446",
+      "state": "SUCCEEDED",
+      "action": "image_export",
+      "work_ref": "pr215-p4-py-live-1202-2f08746fa733",
+      "tracking_id": "04029c426d7b223a9228a6a39c102d11",
+      "resources": [
+        {
+          "id": "73f458e461f128df1b62a4a082ccc446",
+          "role": "created",
+          "type": "artifact"
+        },
+        {
+          "id": "178518635828e802c93fde80cbf2c4a8",
+          "role": "source",
+          "type": "image"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "NOT_RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "1a826f247fbcac016a4ed6b356265096",
+      "state": "SUCCEEDED",
+      "action": "image_import",
+      "work_ref": "pr215-p4-py-live-1202-2f08746fa733",
+      "tracking_id": "c28527ecd7b2345b439f7162e31e0665",
+      "resources": [
+        {
+          "id": "1a826f247fbcac016a4ed6b356265096",
+          "role": "created",
+          "type": "image"
+        },
+        {
+          "id": "73f458e461f128df1b62a4a082ccc446",
+          "role": "source",
+          "type": "artifact"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "79721e11a96e0fc190d9af00c2120f2c",
+      "state": "SUCCEEDED",
+      "action": "box_create",
+      "work_ref": "pr215-p4-py-live-1202-2f08746fa733",
+      "tracking_id": "5e2f2d1f2146433450f08a7c6c5c211e",
+      "resources": [
+        {
+          "id": "659721cb-20ef-40bd-b938-932ffb66a0ad",
+          "role": "created",
+          "type": "box"
+        },
+        {
+          "id": "1a826f247fbcac016a4ed6b356265096",
+          "role": "source",
+          "type": "image"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "4614b3156fbf46b19887ff9364b3d9ee",
+      "state": "SUCCEEDED",
+      "action": "box_wait_ready",
+      "work_ref": "pr215-p4-py-live-1202-2f08746fa733",
+      "tracking_id": "037fd93f40f6ee07f05b9ef8c1cd05f2",
+      "resources": [
+        {
+          "id": "659721cb-20ef-40bd-b938-932ffb66a0ad",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "96f1f7f4b76d24ee5a3ef2f0f799ad67",
+      "state": "SUCCEEDED",
+      "action": "box_stop",
+      "work_ref": "pr215-p4-py-live-1202-2f08746fa733",
+      "tracking_id": "43c7f19f66ff8a6176e3f7369948a3dd",
+      "resources": [
+        {
+          "id": "659721cb-20ef-40bd-b938-932ffb66a0ad",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "18c04dab3caf97ce1813a40dc7221606",
+      "state": "SUCCEEDED",
+      "action": "box_delete",
+      "work_ref": "pr215-p4-py-live-1202-2f08746fa733",
+      "tracking_id": "9a6988191d2c19abc2c2368d21ef3f4a",
+      "resources": [
+        {
+          "id": "659721cb-20ef-40bd-b938-932ffb66a0ad",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "597ab1b2b63ebce963348ffcc35c1c74",
+      "state": "SUCCEEDED",
+      "action": "image_delete",
+      "work_ref": "pr215-p4-py-live-1202-2f08746fa733",
+      "tracking_id": "b7ac85e1e109a7ca1ddfc788980d6b5b",
+      "resources": [
+        {
+          "id": "1a826f247fbcac016a4ed6b356265096",
+          "role": "affected",
+          "type": "image"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "848a078757a4eb95cc19645e77bf323a",
+      "state": "SUCCEEDED",
+      "action": "artifact_delete",
+      "work_ref": "pr215-p4-py-live-1202-2f08746fa733",
+      "tracking_id": "7f5266f2eb2117dbcc3bc268cbfcb5fc",
+      "resources": [
+        {
+          "id": "73f458e461f128df1b62a4a082ccc446",
+          "role": "affected",
+          "type": "artifact"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "NOT_RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "a5a0faf2ae1b361200b58ebafd960112",
+      "state": "SUCCEEDED",
+      "action": "image_delete",
+      "work_ref": "pr215-p4-py-live-1202-2f08746fa733",
+      "tracking_id": "a0f5a2ae3ef83877aff998feea4471a2",
+      "resources": [
+        {
+          "id": "178518635828e802c93fde80cbf2c4a8",
+          "role": "affected",
+          "type": "image"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "482311cfb2a5a07bdeddbe3f53622c59",
+      "state": "SUCCEEDED",
+      "action": "box_delete",
+      "work_ref": "pr215-p4-py-live-1202-2f08746fa733",
+      "tracking_id": "6438f36d62e12b872ddb6e0142b0319c",
+      "resources": [
+        {
+          "id": "883b8a4e-5310-4911-befc-27fc84a96b9e",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "ddec0474b3f4a79af55ab49c3bc6795b",
+      "state": "SUCCEEDED",
+      "action": "box_file_apply",
+      "work_ref": "pr215-p4-py-live-1202-9f0cf8a1af88",
+      "tracking_id": "16429d45af602678d599fddc50630932",
+      "resources": [
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "NOT_RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "a9b54348f41233a0d4ea22ec97756bd5",
+      "state": "SUCCEEDED",
+      "action": "box_file_transfer",
+      "work_ref": "pr215-p4-py-live-1202-9f0cf8a1af88",
+      "tracking_id": "25ac8ba32bcb2c60dd4a2f7f1bd25882",
+      "resources": [
+        {
+          "id": "b5013fa2-36bf-44c5-aad3-357662a4d177",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "source",
+          "type": "box"
+        },
+        {
+          "id": "b5013fa2-36bf-44c5-aad3-357662a4d177",
+          "role": "target",
+          "type": "box"
+        },
+        {
+          "box_id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "id": "boxweave://boxes/13bd864d-d402-41c8-a28d-92f99f4a00d0/13bd864d-d402-41c8-a28d-92f99f4a00d0/fs/root/pr215-p4-py-live-1202-9f0cf8a1af88-source",
+          "incarnation": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "path": "/root/pr215-p4-py-live-1202-9f0cf8a1af88-source",
+          "role": "source",
+          "type": "file"
+        },
+        {
+          "box_id": "b5013fa2-36bf-44c5-aad3-357662a4d177",
+          "id": "boxweave://boxes/b5013fa2-36bf-44c5-aad3-357662a4d177/b5013fa2-36bf-44c5-aad3-357662a4d177/fs/root/pr215-p4-py-live-1202-9f0cf8a1af88-destination",
+          "incarnation": "b5013fa2-36bf-44c5-aad3-357662a4d177",
+          "path": "/root/pr215-p4-py-live-1202-9f0cf8a1af88-destination",
+          "role": "target",
+          "type": "file"
+        }
+      ],
+      "diagnostic": {
+        "cause_domain": "NONE_RECORDED",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "NOT_RECORDED",
+        "next_action": {
+          "kind": "NONE"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "TERMINAL",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    },
+    {
+      "operation_id": "73dc15654736cd582140c4fcb5107486",
+      "state": "FAILED",
+      "action": "box_file_transfer",
+      "work_ref": "pr215-p4-py-live-1202-9f0cf8a1af88",
+      "tracking_id": "1534faa5845ea9bc07021b3409c58a10",
+      "resources": [
+        {
+          "id": "b5013fa2-36bf-44c5-aad3-357662a4d177",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "role": "source",
+          "type": "box"
+        },
+        {
+          "id": "b5013fa2-36bf-44c5-aad3-357662a4d177",
+          "role": "target",
+          "type": "box"
+        },
+        {
+          "box_id": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "id": "boxweave://boxes/13bd864d-d402-41c8-a28d-92f99f4a00d0/13bd864d-d402-41c8-a28d-92f99f4a00d0/fs/root/pr215-p4-py-live-1202-9f0cf8a1af88-source",
+          "incarnation": "13bd864d-d402-41c8-a28d-92f99f4a00d0",
+          "path": "/root/pr215-p4-py-live-1202-9f0cf8a1af88-source",
+          "role": "source",
+          "type": "file"
+        },
+        {
+          "box_id": "b5013fa2-36bf-44c5-aad3-357662a4d177",
+          "id": "boxweave://boxes/b5013fa2-36bf-44c5-aad3-357662a4d177/b5013fa2-36bf-44c5-aad3-357662a4d177/fs/root/pr215-p4-py-live-1202-9f0cf8a1af88-destination",
+          "incarnation": "b5013fa2-36bf-44c5-aad3-357662a4d177",
+          "path": "/root/pr215-p4-py-live-1202-9f0cf8a1af88-destination",
+          "role": "target",
+          "type": "file"
+        }
+      ],
+      "error_class": "SFTP_EXCLUSIVE_TARGET_EXISTS",
+      "diagnostic": {
+        "cause_domain": "ADMISSION_PRECONDITION",
+        "evidence_source": "SQLITE_DURABLE",
+        "guest_outcome": "NOT_APPLICABLE",
+        "native_receipt": "NOT_RECORDED",
+        "next_action": {
+          "kind": "READ_EVIDENCE",
+          "operation_id": "73dc15654736cd582140c4fcb5107486",
+          "tool": "box_activity_get",
+          "view": "evidence"
+        },
+        "output_metadata": "NOT_APPLICABLE",
+        "status_class": "FAILED",
+        "stderr_recorded": false,
+        "stdout_recorded": false,
+        "wait_outcome": "TERMINAL"
+      }
+    }
+  ]
+}

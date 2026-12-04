@@ -1,0 +1,42 @@
+package main
+import (
+ "context"
+ "encoding/json"
+ "fmt"
+ "net/http"
+ "net/http/httptest"
+ "strings"
+ "github.com/modelcontextprotocol/go-sdk/mcp"
+)
+const ext = "io.modelcontextprotocol/files"
+func must(b bool, msg string) { if !b { panic(msg) } }
+func main() {
+ ctx := context.Background()
+ caps := &mcp.ServerCapabilities{}
+ caps.AddExtension(ext,map[string]any{"upload":map[string]any{}})
+ s := mcp.NewServer(&mcp.Implementation{Name:"isolated-p5",Version:"0"},&mcp.ServerOptions{Capabilities:caps})
+ s.AddTool(&mcp.Tool{Name:"probe",InputSchema:map[string]any{"type":"object","properties":map[string]any{"file":map[string]any{"type":"object","x-mcp-file":map[string]any{"maxSize":65536}}}}},func(ctx context.Context,r *mcp.CallToolRequest)(*mcp.CallToolResult,error){
+  negotiated:=false
+  if c:=r.ClientCapabilities();c!=nil { _,negotiated=c.Extensions[ext] }
+  fmt.Println("request_extension",negotiated)
+  return &mcp.CallToolResult{Content:[]mcp.Content{&mcp.TextContent{Text:"metadata-only probe"}},Meta:mcp.Meta{ext:map[string]any{"probe":true}}},nil
+ })
+ h:=httptest.NewServer(mcp.NewStreamableHTTPHandler(func(*http.Request)*mcp.Server{return s},&mcp.StreamableHTTPOptions{Stateless:true,JSONResponse:true}));defer h.Close()
+ for _,offer:=range []bool{false,true} {
+  cc:=&mcp.ClientCapabilities{}
+  if offer { cc.AddExtension(ext,map[string]any{"upload":map[string]any{}}) }
+  c:=mcp.NewClient(&mcp.Implementation{Name:"synthetic",Version:"0"},&mcp.ClientOptions{Capabilities:cc})
+  session,e:=c.Connect(ctx,&mcp.StreamableClientTransport{Endpoint:h.URL},nil);if e!=nil{panic(e)}
+  list,e:=session.ListTools(ctx,nil);if e!=nil{panic(e)}
+  raw,_:=json.Marshal(list)
+  fmt.Printf("offered=%v schema_keyword=%v\n",offer,strings.Contains(string(raw),"x-mcp-file"))
+  result,e:=session.CallTool(ctx,&mcp.CallToolParams{Name:"probe",Arguments:map[string]any{}});if e!=nil{panic(e)}
+  must(result.Meta[ext]!=nil,"result metadata lost")
+  session.Close()
+ }
+ var r mcp.CallToolResult
+ e:=json.Unmarshal([]byte(`{"resultType":"upload_required","uploads":[{"fileId":"f","path":"/fixture"}],"requestState":"fixture"}`),&r)
+ if e!=nil {fmt.Println("custom_result_decode_rejected",e);return}
+ b,e:=json.Marshal(&r);if e!=nil{panic(e)}
+ fmt.Printf("custom_result_needs_input=%v uploads_preserved=%v request_state_preserved=%v\n",r.NeedsInput(),strings.Contains(string(b),"\"uploads\""),r.RequestState=="fixture")
+}

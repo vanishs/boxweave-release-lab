@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "id": "peer-ipv6-packet",
+  "inputs": [
+    "box_a",
+    "box_b"
+  ],
+  "tags": [
+    "native",
+    "network",
+    "p4"
+  ],
+  "steps": [
+    {
+      "id": "address",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "${box_b}",
+        "argv": [
+          "sh",
+          "-c",
+          "ip -6 -o addr show dev eth0 scope global | awk 'NR==1 {split($4,a,\"/\");printf \"%s\",a[1]}'"
+        ],
+        "idempotency_key": "${run_id}-address",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "equals": 0
+        }
+      ],
+      "coverage": [
+        "p4-ipv6-address"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      },
+      "capture": {
+        "addr_op": "/operation/operation_id"
+      }
+    },
+    {
+      "id": "address-output",
+      "tool": "operation_output_get",
+      "args": {
+        "operation_id": "${addr_op}",
+        "stream": "stdout",
+        "format": "text"
+      },
+      "assert": [
+        {
+          "path": "/command_success",
+          "equals": true
+        },
+        {
+          "path": "/text",
+          "exists": true
+        }
+      ],
+      "coverage": [
+        "p4-ipv6-address-output"
+      ],
+      "capture": {
+        "target_ip": "/text"
+      }
+    },
+    {
+      "id": "listener",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "${box_b}",
+        "argv": [
+          "sh",
+          "-c",
+          "set -eu; mkdir \"$1\"; printf 'p4-ipv6-marker\\n' > \"$1/index.html\"; nohup python3 -m http.server 18084 --bind :: --directory \"$1\" > \"$1/server.log\" 2>&1 </dev/null & for i in 1 2 3 4 5; do if curl --noproxy '*' -g -6 -fsS --max-time 1 'http://[::1]:18084/'; then exit 0; fi; sleep 1; done; exit 1",
+          "sh",
+          "/tmp/${run_id}"
+        ],
+        "idempotency_key": "${run_id}-listener",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "equals": 0
+        }
+      ],
+      "coverage": [
+        "p4-ipv6-listener"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      },
+      "capture": {
+        "listen_op": "/operation/operation_id"
+      }
+    },
+    {
+      "id": "listener-output",
+      "tool": "operation_output_get",
+      "args": {
+        "operation_id": "${listen_op}",
+        "stream": "stdout",
+        "format": "text"
+      },
+      "assert": [
+        {
+          "path": "/command_success",
+          "equals": true
+        },
+        {
+          "path": "/text",
+          "equals": "p4-ipv6-marker\n"
+        }
+      ],
+      "coverage": [
+        "p4-ipv6-listener-output"
+      ]
+    },
+    {
+      "id": "deny",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "${box_a}",
+        "argv": [
+          "curl",
+          "--noproxy",
+          "*",
+          "-g",
+          "-6",
+          "-fsS",
+          "--connect-timeout",
+          "2",
+          "--max-time",
+          "4",
+          "http://[${target_ip}]:18084/"
+        ],
+        "idempotency_key": "${run_id}-deny",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "equals": 28
+        }
+      ],
+      "coverage": [
+        "p4-ipv6-deny"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "id": "grant",
+      "tool": "box_peer_set",
+      "args": {
+        "source_box_id": "${box_a}",
+        "target_box_id": "${box_b}",
+        "allow": true,
+        "idempotency_key": "${run_id}-grant",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-ipv6-grant"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "id": "request",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "${box_a}",
+        "argv": [
+          "curl",
+          "--noproxy",
+          "*",
+          "-g",
+          "-6",
+          "-fsS",
+          "--connect-timeout",
+          "2",
+          "--max-time",
+          "4",
+          "http://[${target_ip}]:18084/"
+        ],
+        "idempotency_key": "${run_id}-request",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "equals": 0
+        }
+      ],
+      "coverage": [
+        "p4-ipv6-request"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      },
+      "capture": {
+        "request_op": "/operation/operation_id"
+      }
+    },
+    {
+      "id": "request-output",
+      "tool": "operation_output_get",
+      "args": {
+        "operation_id": "${request_op}",
+        "stream": "stdout",
+        "format": "text"
+      },
+      "assert": [
+        {
+          "path": "/command_success",
+          "equals": true
+        },
+        {
+          "path": "/text",
+          "equals": "p4-ipv6-marker\n"
+        }
+      ],
+      "coverage": [
+        "p4-ipv6-request-output"
+      ]
+    },
+    {
+      "id": "revoke",
+      "tool": "box_peer_set",
+      "args": {
+        "source_box_id": "${box_a}",
+        "target_box_id": "${box_b}",
+        "allow": false,
+        "idempotency_key": "${run_id}-revoke",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-ipv6-revoke"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "id": "deny-after",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "${box_a}",
+        "argv": [
+          "curl",
+          "--noproxy",
+          "*",
+          "-g",
+          "-6",
+          "-fsS",
+          "--connect-timeout",
+          "2",
+          "--max-time",
+          "4",
+          "http://[${target_ip}]:18084/"
+        ],
+        "idempotency_key": "${run_id}-deny-after",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "equals": 28
+        }
+      ],
+      "coverage": [
+        "p4-ipv6-deny-after"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 120
+      }
+    }
+  ]
+}

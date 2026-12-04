@@ -1,0 +1,546 @@
+{
+  "run_id": "pr215-p4-filedeep-1202",
+  "environment": "L1 test2 RC21",
+  "box": "9b351049-5980-4356-89de-3434f3368415",
+  "records": [
+    {
+      "step": "batch-create",
+      "tool": "box_file_apply",
+      "args": {
+        "mode": "batch_create",
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "items": [
+          {
+            "mode": "mkdir",
+            "path": "/root/pr215-p4-filedeep-1202"
+          },
+          {
+            "mode": "create",
+            "path": "/root/pr215-p4-filedeep-1202/lines.txt",
+            "content_text": "alpha\nbeta\ngamma\n"
+          },
+          {
+            "mode": "create",
+            "path": "/root/pr215-p4-filedeep-1202/binary",
+            "content_base64": "/wBhYmM="
+          }
+        ],
+        "idempotency_key": "pr215-p4-filedeep-1202-batch-create",
+        "work_ref": "pr215-p4-filedeep-1202"
+      },
+      "receipt": {
+        "action": "box_file_apply",
+        "box_uuid": "9b351049-5980-4356-89de-3434f3368415",
+        "created_at": 1796269433937281800,
+        "created_at_ns": "1796269433937281749",
+        "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+        "next_action": {
+          "kind": "READ_OPERATION",
+          "operation_id": "11ae8e7edfbb6d3174299befedc35d9e",
+          "tool": "operation_get"
+        },
+        "operation_id": "11ae8e7edfbb6d3174299befedc35d9e",
+        "resources": [
+          {
+            "id": "9b351049-5980-4356-89de-3434f3368415",
+            "role": "affected",
+            "type": "box"
+          }
+        ],
+        "state": "ADMITTED",
+        "tracking_id": "9f2febd10050794f68008322134c64cf",
+        "updated_at": 1796269433937281800,
+        "updated_at_ns": "1796269433937281749",
+        "work_ref": "pr215-p4-filedeep-1202"
+      },
+      "response": {
+        "commit": "32bb92b5460313d53e1288cf03b59c53355af745",
+        "diagnostic": {
+          "cause_domain": "NONE_RECORDED",
+          "evidence_source": "SQLITE_DURABLE",
+          "guest_outcome": "NOT_APPLICABLE",
+          "native_receipt": "NOT_RECORDED",
+          "next_action": {
+            "kind": "NONE"
+          },
+          "output_metadata": "NOT_APPLICABLE",
+          "status_class": "TERMINAL",
+          "stderr_recorded": false,
+          "stdout_recorded": false,
+          "wait_outcome": "TERMINAL"
+        },
+        "operation": {
+          "action": "box_file_apply",
+          "box_uuid": "9b351049-5980-4356-89de-3434f3368415",
+          "created_at": 1796269433937281800,
+          "created_at_ns": "1796269433937281749",
+          "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+          "next_action": {
+            "kind": "NONE"
+          },
+          "operation_id": "11ae8e7edfbb6d3174299befedc35d9e",
+          "resources": [
+            {
+              "id": "9b351049-5980-4356-89de-3434f3368415",
+              "role": "affected",
+              "type": "box"
+            }
+          ],
+          "state": "SUCCEEDED",
+          "tracking_id": "9f2febd10050794f68008322134c64cf",
+          "updated_at": 1796269436073262600,
+          "updated_at_ns": "1796269436073262535",
+          "work_ref": "pr215-p4-filedeep-1202"
+        },
+        "recovery_navigation": {
+          "approval_capability": "TRUSTED_CLIENT_APPROVAL_UNAVAILABLE",
+          "as_of_ns": 1796269436248757200,
+          "claim_protection": "NOT_UNKNOWN",
+          "disposition": "NO_RECOVERY_REQUIRED",
+          "legacy_window_bounded": false,
+          "links_truncated": false,
+          "native_live_verified": false,
+          "next_action": {
+            "kind": "NONE"
+          },
+          "operation_state": "SUCCEEDED",
+          "operation_updated_at_ns": 1796269436073262600,
+          "output_availability": "NOT_APPLICABLE",
+          "recent_recoveries": [],
+          "source": "SQLITE_SNAPSHOT"
+        },
+        "recovery_snapshot_matches_operation": true,
+        "tracking_id": "440a69492d6b47930a52d72b9502b9e4",
+        "version": "1.0.0-rc.21"
+      },
+      "checks": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED",
+          "actual": "SUCCEEDED",
+          "pass": true
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "head",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "mode": "head",
+        "path": "/root/pr215-p4-filedeep-1202/lines.txt",
+        "line_count": 2
+      },
+      "response": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "complete": true,
+        "consistent_snapshot": false,
+        "covered_bytes": 11,
+        "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+        "lines": [
+          {
+            "line": 1,
+            "text": "alpha\n"
+          },
+          {
+            "line": 2,
+            "text": "beta\n"
+          }
+        ],
+        "mode": "head",
+        "path": "/root/pr215-p4-filedeep-1202/lines.txt",
+        "scanned_bytes": 17,
+        "size": 17,
+        "source_complete": false,
+        "tracking_id": "fcd5760fdeb08dd177892f670f447ff5"
+      },
+      "checks": [
+        {
+          "path": "/lines/0/text",
+          "equals": "alpha\n",
+          "actual": "alpha\n",
+          "pass": true
+        },
+        {
+          "path": "/lines/1/text",
+          "equals": "beta\n",
+          "actual": "beta\n",
+          "pass": true
+        },
+        {
+          "path": "/source_complete",
+          "equals": false,
+          "actual": false,
+          "pass": true
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "tail",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "mode": "tail",
+        "path": "/root/pr215-p4-filedeep-1202/lines.txt",
+        "line_count": 2
+      },
+      "response": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "complete": true,
+        "consistent_snapshot": false,
+        "covered_bytes": 17,
+        "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+        "lines": [
+          {
+            "line": 2,
+            "text": "beta\n"
+          },
+          {
+            "line": 3,
+            "text": "gamma\n"
+          }
+        ],
+        "mode": "tail",
+        "path": "/root/pr215-p4-filedeep-1202/lines.txt",
+        "scanned_bytes": 17,
+        "size": 17,
+        "source_complete": true,
+        "tracking_id": "1a7a1fac7f3e791eea11b34b7c04cf9b"
+      },
+      "checks": [
+        {
+          "path": "/lines/0/line",
+          "equals": 2,
+          "actual": 2,
+          "pass": true
+        },
+        {
+          "path": "/lines/1/text",
+          "equals": "gamma\n",
+          "actual": "gamma\n",
+          "pass": true
+        },
+        {
+          "path": "/source_complete",
+          "equals": true,
+          "actual": true,
+          "pass": true
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "lines",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "mode": "lines",
+        "path": "/root/pr215-p4-filedeep-1202/lines.txt",
+        "first_line": 2,
+        "line_count": 1
+      },
+      "response": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "complete": true,
+        "consistent_snapshot": false,
+        "covered_bytes": 11,
+        "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+        "lines": [
+          {
+            "line": 2,
+            "text": "beta\n"
+          }
+        ],
+        "mode": "lines",
+        "path": "/root/pr215-p4-filedeep-1202/lines.txt",
+        "scanned_bytes": 17,
+        "size": 17,
+        "source_complete": false,
+        "tracking_id": "8a83a3df51fcaee42f64f2bc941fb8eb"
+      },
+      "checks": [
+        {
+          "path": "/lines/0/line",
+          "equals": 2,
+          "actual": 2,
+          "pass": true
+        },
+        {
+          "path": "/lines/0/text",
+          "equals": "beta\n",
+          "actual": "beta\n",
+          "pass": true
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "partial-bytes",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "mode": "bytes",
+        "path": "/root/pr215-p4-filedeep-1202/binary",
+        "offset": 1,
+        "length": 3
+      },
+      "response": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "complete": false,
+        "consistent_snapshot": false,
+        "covered_bytes": 3,
+        "data_base64": "AGFi",
+        "ended": false,
+        "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+        "incomplete_reason": "paged_read",
+        "mode": "bytes",
+        "offset": 1,
+        "page_sha256": "0bd1da9a5f5b14af2582b166258257e416ea3e6a25dfbf3e809e662e0ffd6542",
+        "path": "/root/pr215-p4-filedeep-1202/binary",
+        "size": 5,
+        "tracking_id": "e94b90616ba2dd5784486bb296e2db32",
+        "whole_file": false
+      },
+      "checks": [
+        {
+          "path": "/data_base64",
+          "equals": "AGFi",
+          "actual": "AGFi",
+          "pass": true
+        },
+        {
+          "path": "/whole_file",
+          "equals": false,
+          "actual": false,
+          "pass": true
+        },
+        {
+          "path": "/covered_bytes",
+          "equals": 3,
+          "actual": 3,
+          "pass": true
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "digest",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "mode": "digest",
+        "path": "/root/pr215-p4-filedeep-1202/binary"
+      },
+      "response": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "complete": true,
+        "consistent_snapshot": false,
+        "covered_bytes": 5,
+        "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+        "mode": "digest",
+        "path": "/root/pr215-p4-filedeep-1202/binary",
+        "sha256": "671c41a0cc12aac8fe94341219eca4d57319f6937d24a02d7613f4d6a9c7bb61",
+        "size": 5,
+        "tracking_id": "d3c86f2885d7079fba57cd156b9a86c7"
+      },
+      "checks": [
+        {
+          "path": "/sha256",
+          "equals": "671c41a0cc12aac8fe94341219eca4d57319f6937d24a02d7613f4d6a9c7bb61",
+          "actual": "671c41a0cc12aac8fe94341219eca4d57319f6937d24a02d7613f4d6a9c7bb61",
+          "pass": true
+        },
+        {
+          "path": "/complete",
+          "equals": true,
+          "actual": true,
+          "pass": true
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "batch",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "mode": "batch",
+        "paths": [
+          "/root/pr215-p4-filedeep-1202/lines.txt",
+          "/root/pr215-p4-filedeep-1202/binary"
+        ]
+      },
+      "response": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "complete": true,
+        "consistent_snapshot": false,
+        "covered_bytes": 22,
+        "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+        "items": [
+          {
+            "complete": true,
+            "covered_bytes": 17,
+            "data_base64": "YWxwaGEKYmV0YQpnYW1tYQo=",
+            "ended": true,
+            "offset": 0,
+            "page_sha256": "4fdbc441ea7b546100e086ac1e4fc5ae6749b7314311c99db05be450eca12996",
+            "path": "/root/pr215-p4-filedeep-1202/lines.txt",
+            "size": 17,
+            "whole_file": true
+          },
+          {
+            "complete": true,
+            "covered_bytes": 5,
+            "data_base64": "/wBhYmM=",
+            "ended": true,
+            "offset": 0,
+            "page_sha256": "671c41a0cc12aac8fe94341219eca4d57319f6937d24a02d7613f4d6a9c7bb61",
+            "path": "/root/pr215-p4-filedeep-1202/binary",
+            "size": 5,
+            "whole_file": true
+          }
+        ],
+        "mode": "batch",
+        "tracking_id": "fe26f9557a5b57671a7822e159fea902"
+      },
+      "checks": [
+        {
+          "path": "/items/0/data_base64",
+          "equals": "YWxwaGEKYmV0YQpnYW1tYQo=",
+          "actual": "YWxwaGEKYmV0YQpnYW1tYQo=",
+          "pass": true
+        },
+        {
+          "path": "/items/1/data_base64",
+          "equals": "/wBhYmM=",
+          "actual": "/wBhYmM=",
+          "pass": true
+        },
+        {
+          "path": "/complete",
+          "equals": true,
+          "actual": true,
+          "pass": true
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "preview",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "mode": "preview",
+        "path": "/root/pr215-p4-filedeep-1202/lines.txt",
+        "hunks": [
+          {
+            "before": "beta",
+            "after": "BETA"
+          }
+        ]
+      },
+      "response": {
+        "applied": false,
+        "base_bytes": 17,
+        "base_sha256": "4fdbc441ea7b546100e086ac1e4fc5ae6749b7314311c99db05be450eca12996",
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "complete": true,
+        "consistent_snapshot": false,
+        "covered_bytes": 17,
+        "diff": [
+          {
+            "after": "BETA",
+            "before": "beta",
+            "offset": 6
+          }
+        ],
+        "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+        "mode": "preview",
+        "path": "/root/pr215-p4-filedeep-1202/lines.txt",
+        "proposed_bytes": 17,
+        "proposed_sha256": "b0d5fcac7492427d0767380786c6d7843c342299a8a447ac2ccc8deaa78ca153",
+        "tracking_id": "91a1d2e5dbf477caf5c6f776d3465d63"
+      },
+      "checks": [
+        {
+          "path": "/applied",
+          "equals": false,
+          "actual": false,
+          "pass": true
+        },
+        {
+          "path": "/base_sha256",
+          "equals": "4fdbc441ea7b546100e086ac1e4fc5ae6749b7314311c99db05be450eca12996",
+          "actual": "4fdbc441ea7b546100e086ac1e4fc5ae6749b7314311c99db05be450eca12996",
+          "pass": true
+        },
+        {
+          "path": "/proposed_sha256",
+          "equals": "b0d5fcac7492427d0767380786c6d7843c342299a8a447ac2ccc8deaa78ca153",
+          "actual": "b0d5fcac7492427d0767380786c6d7843c342299a8a447ac2ccc8deaa78ca153",
+          "pass": true
+        },
+        {
+          "path": "/diff/0/offset",
+          "equals": 6,
+          "actual": 6,
+          "pass": true
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "unchanged",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "mode": "text",
+        "path": "/root/pr215-p4-filedeep-1202/lines.txt"
+      },
+      "response": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "complete": true,
+        "consistent_snapshot": false,
+        "covered_bytes": 17,
+        "ended": true,
+        "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+        "mode": "text",
+        "offset": 0,
+        "page_sha256": "4fdbc441ea7b546100e086ac1e4fc5ae6749b7314311c99db05be450eca12996",
+        "path": "/root/pr215-p4-filedeep-1202/lines.txt",
+        "size": 17,
+        "text": "alpha\nbeta\ngamma\n",
+        "tracking_id": "686340b0c6de7bba23411c01ac67543c",
+        "whole_file": true
+      },
+      "checks": [
+        {
+          "path": "/text",
+          "equals": "alpha\nbeta\ngamma\n",
+          "actual": "alpha\nbeta\ngamma\n",
+          "pass": true
+        },
+        {
+          "path": "/whole_file",
+          "equals": true,
+          "actual": true,
+          "pass": true
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "invalid-text",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "mode": "text",
+        "path": "/root/pr215-p4-filedeep-1202/binary"
+      },
+      "error": "INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: RuntimeException: Error calling MCP tool: [TextContent(type='text', text='{\"code\":\"FILE_TEXT_INVALID\",\"category\":\"CALLER_INPUT\",\"admission\":\"NOT_ADMITTED\",\"message\":\"Selected bytes are not a complete UTF-8 text page; use bytes mode or change the page boundary.\",\"next_action\":{\"kind\":\"CORRECT_INPUT\"}}', annotations=None, meta=None)]",
+      "verdict": "PASS"
+    }
+  ]
+}

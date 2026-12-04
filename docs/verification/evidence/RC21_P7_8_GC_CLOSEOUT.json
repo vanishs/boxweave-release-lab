@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "scope": "P7_8_SCOPED_PRIMARY_MODE_SIGNOFF_AND_P7_9_OPERATOR_PREPARATION",
+  "source": "df2c604242558dc88c93544249a42b11278d837a",
+  "ci": {
+    "workflows": [
+      6,
+      6
+    ],
+    "n2_jobs": [
+      32,
+      32
+    ],
+    "n2_run": 47054973953
+  },
+  "gc": {
+    "job": 144075961723,
+    "artifact": 15695026939,
+    "original_id": "7b5b35cf749466baabd20058ada9f7be",
+    "native_id": "4b4fef56-33a9-4053-9acc-7272e9a74516",
+    "recovery_id": "351619107e3c95d1bb13ef8e8fb73dcf",
+    "verdict": "PASS",
+    "markers": [
+      "S2_GC_REAL_NATIVE_DELETE_ACK_LOSS_REVIEW_REQUIRED_SIBLING_LOCKED=PASS",
+      "S2_GC_INSTALLED_MCP_EXACT_REVIEW=PASS",
+      "S2_GC_INSTALLED_MCP_REVIEWED_RELEASE_NO_NATIVE_RETRY=PASS",
+      "S2_GC_PUBLIC_LOST_ACK_TTL_ELAPSED_NOT_PHYSICAL_EXPIRY=PASS",
+      "S2_GC_INSTALLED_MCP_DURABLE_AUDIT_NO_REPLAY=PASS",
+      "S2_GC_INSTALLED_MCP_SEPARATE_FIXTURE_CLEANUP=PASS",
+      "S2_GC_INSTALLED_ROOT_CLI_REVIEWED_RELEASE_NEVER_RETRIED_DELETE=PASS",
+      "P1B_SCOPED_GC_FIXED_LEDGER_NATIVE_ABSENCE=PASS"
+    ],
+    "selectors": [
+      "operation_recover:gc_release_plan",
+      "operation_recover:gc_release_apply"
+    ]
+  },
+  "coverage": {
+    "portable_expected_outcome": [
+      106,
+      117
+    ],
+    "separate_distinct_witnesses": 11,
+    "cross_scope_expected_outcome": [
+      117,
+      117
+    ],
+    "portable_named_boundaries": [
+      35,
+      47
+    ],
+    "not_single_run": true
+  },
+  "smoke": {
+    "job": 144075961653,
+    "artifact": 15694542987,
+    "artifact_sha256": "602f91cbabf06cabe5d935c2e01f65e6602f2d99cad09c645ccce313a7a2df47",
+    "candidate_sha256": "16055bdca1b14e52ac168ff199f7ee40b8d1de94791b6ff81ac71d3d29bc32d6",
+    "verdict": "PASS",
+    "steps": [
+      4,
+      4
+    ],
+    "assertions": [
+      21,
+      21
+    ],
+    "seconds": 1.327,
+    "credential": "SUPPLIED_NOT_REVOKED"
+  },
+  "operator_preparation": {
+    "target": "L1 test2",
+    "controller_box": "67498cd4-e5da-4d43-a5ac-e269fe7234db",
+    "installed_source": "32bb92b5460313d53e1288cf03b59c53355af745",
+    "project": "user-1001",
+    "owned": 0,
+    "pending_creates": 0,
+    "staged_source": "df2c604242558dc88c93544249a42b11278d837a",
+    "staged_path": "/root/pr215-p79-operator-df2c604",
+    "stage_original": "20d475fa121ece5abc87332d42c39298",
+    "offline_original": "83631cd987df3ca16fb85a962827a740",
+    "guest_exit_code": 0,
+    "plan_steps": 4,
+    "plan_assertions": 21,
+    "scope": "OFFLINE_VALIDATED_NOT_NATIVE",
+    "credential_lifecycle": "PENDING_AUTHORIZED_LOCAL_OPERATOR"
+  },
+  "limits": [
+    "NO_NEW_LIVE_CREDENTIAL_ISSUED_OR_RETRIEVED_BY_AGENT",
+    "NO_STABLE_RELEASE_CERTIFICATION",
+    "NO_MERGE",
+    "NO_EXHAUSTIVE_PARAMETER_COVERAGE"
+  ]
+}

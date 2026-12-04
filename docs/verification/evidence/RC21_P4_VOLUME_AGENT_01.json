@@ -1,0 +1,182 @@
+{
+  "run_id": "pr215-p4-volume-1202",
+  "environment": "L1 test2",
+  "records": [
+    {
+      "step": "volume-create",
+      "tool": "volume_apply",
+      "args": {
+        "action": "create",
+        "name": "pr215-p4-volume-1202",
+        "size_gib": 1,
+        "description": "P4 original",
+        "idempotency_key": "pr215-p4-volume-1202-volume-create",
+        "work_ref": "pr215-p4-volume-1202"
+      },
+      "operation_id": "37a6fb6870df6ac7d05756da46782711",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-attach-rw",
+      "tool": "volume_apply",
+      "args": {
+        "action": "attach",
+        "volume_id": "37a6fb6870df6ac7d05756da46782711",
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "path": "/mnt/pr215-p4-volume-1202",
+        "readonly": false,
+        "idempotency_key": "pr215-p4-volume-1202-volume-attach-rw",
+        "work_ref": "pr215-p4-volume-1202"
+      },
+      "operation_id": "712e5c8b09ed1b5397ef60a6ea2ebca4",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-write-original",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "argv": [
+          "sh",
+          "-c",
+          "mountpoint -q \"$1\" && printf 'original\\n' > \"$1/marker\" && printf 'keep\\n' > \"$1/keep\"",
+          "sh",
+          "/mnt/pr215-p4-volume-1202"
+        ],
+        "idempotency_key": "pr215-p4-volume-1202-volume-write-original",
+        "work_ref": "pr215-p4-volume-1202"
+      },
+      "operation_id": "989aaca42c46a0fac8c58e8c90f00f82",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "expected": 0,
+          "actual": 0
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-read-original",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "path": "/mnt/pr215-p4-volume-1202/marker",
+        "mode": "text"
+      },
+      "checks": [
+        {
+          "path": "/text",
+          "expected": "original\n",
+          "actual": "original\n"
+        },
+        {
+          "path": "/whole_file",
+          "expected": true,
+          "actual": true
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-detach-original",
+      "tool": "volume_apply",
+      "args": {
+        "action": "detach",
+        "volume_id": "37a6fb6870df6ac7d05756da46782711",
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "idempotency_key": "pr215-p4-volume-1202-volume-detach-original",
+        "work_ref": "pr215-p4-volume-1202"
+      },
+      "operation_id": "0b8892f36230710747d1ed4befb4ddc0",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-snapshot-create",
+      "tool": "volume_apply",
+      "args": {
+        "action": "snapshot_create",
+        "volume_id": "37a6fb6870df6ac7d05756da46782711",
+        "idempotency_key": "pr215-p4-volume-1202-volume-snapshot-create",
+        "work_ref": "pr215-p4-volume-1202"
+      },
+      "operation_id": "cfb91c3bf608ea2e0b659c2feb8d2770",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-snapshot-update",
+      "tool": "volume_apply",
+      "args": {
+        "action": "snapshot_update",
+        "volume_id": "37a6fb6870df6ac7d05756da46782711",
+        "snapshot_id": "cfb91c3bf608ea2e0b659c2feb8d2770",
+        "description": "P4 recovery point",
+        "idempotency_key": "pr215-p4-volume-1202-volume-snapshot-update",
+        "work_ref": "pr215-p4-volume-1202"
+      },
+      "operation_id": "69d27cbb3f8ddbab167030436fe055d2",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-snapshot-inspect",
+      "tool": "volume_list",
+      "args": {
+        "mode": "snapshots",
+        "volume_id": "37a6fb6870df6ac7d05756da46782711"
+      },
+      "checks": [
+        {
+          "path": "/snapshots/0/snapshot_id",
+          "expected": "cfb91c3bf608ea2e0b659c2feb8d2770",
+          "actual": "cfb91c3bf608ea2e0b659c2feb8d2770"
+        },
+        {
+          "path": "/snapshots/0/description",
+          "expected": "P4 recovery point",
+          "actual": "P4 recovery point"
+        }
+      ],
+      "verdict": "PASS"
+    }
+  ]
+}

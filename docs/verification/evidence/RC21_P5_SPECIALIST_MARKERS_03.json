@@ -1,0 +1,266 @@
+{
+  "source": "GitHub Actions decoded job logs; selected exact timestamped outcome lines only",
+  "lanes": [
+    {
+      "id": "update-wal-before",
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "run_id": 47006086030,
+      "job_id": 143911476873,
+      "checks": [
+        {
+          "marker": "P1B_SCOPED_UPDATE_NATIVE_ACK_WAL_CUT=PASS before",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:54.2805415Z",
+              "line": "P1B_SCOPED_UPDATE_NATIVE_ACK_WAL_CUT=PASS before b99bc91313ec757e97fad6cfaca32d6d c559505c-407c-4e3f-9e2f-86326e5b5def VERIFYING"
+            }
+          ]
+        },
+        {
+          "marker": "S2_P0_REAL_NATIVE_SQLITE_CRASH_UNKNOWN_REPLAY_AND_CONCURRENT_READS=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:56.8222705Z",
+              "line": "S2_P0_REAL_NATIVE_SQLITE_CRASH_UNKNOWN_REPLAY_AND_CONCURRENT_READS=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_UPDATE_NATIVE_ACK_WAL_RESTART_RETAINED=PASS before",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:56.9466914Z",
+              "line": "P1B_SCOPED_UPDATE_NATIVE_ACK_WAL_RESTART_RETAINED=PASS before b99bc91313ec757e97fad6cfaca32d6d 3fa92552951a51fb14cd2ef8f9c05f6b dbbe248f-4f04-450e-a180-a7ae8e986109"
+            }
+          ]
+        }
+      ],
+      "verdict": "VERIFIED_HISTORICAL_MARKERS"
+    },
+    {
+      "id": "update-wal-after",
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "run_id": 47006086030,
+      "job_id": 143911477409,
+      "checks": [
+        {
+          "marker": "P1B_SCOPED_UPDATE_NATIVE_ACK_WAL_CUT=PASS after",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:53:31.0157507Z",
+              "line": "P1B_SCOPED_UPDATE_NATIVE_ACK_WAL_CUT=PASS after 186983d16b10271bfe92307e4b3d86d8 3defd884-1cc0-4e89-a7f0-2aa10dc53d4e VERIFYING"
+            }
+          ]
+        },
+        {
+          "marker": "S2_P0_REAL_NATIVE_SQLITE_CRASH_UNKNOWN_REPLAY_AND_CONCURRENT_READS=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:53:33.5563162Z",
+              "line": "S2_P0_REAL_NATIVE_SQLITE_CRASH_UNKNOWN_REPLAY_AND_CONCURRENT_READS=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_UPDATE_NATIVE_ACK_WAL_RESTART_RETAINED=PASS after",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:53:33.6842812Z",
+              "line": "P1B_SCOPED_UPDATE_NATIVE_ACK_WAL_RESTART_RETAINED=PASS after 186983d16b10271bfe92307e4b3d86d8 aec66a1776203bc4fbb62ae01c547336 2d880e29-4906-41dd-afa6-408b34bd2af9"
+            }
+          ]
+        }
+      ],
+      "verdict": "VERIFIED_HISTORICAL_MARKERS"
+    },
+    {
+      "id": "update-transport",
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "run_id": 47006086030,
+      "job_id": 143911476846,
+      "checks": [
+        {
+          "marker": "P1B_SCOPED_UPDATE_TRANSPORT=PASS etag",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:52.0401413Z",
+              "line": "P1B_SCOPED_UPDATE_TRANSPORT=PASS etag"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_UPDATE_TRANSPORT=PASS ack",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:50:03.4098735Z",
+              "line": "P1B_SCOPED_UPDATE_TRANSPORT=PASS ack"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_UPDATE_TRANSPORT=PASS postread",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:50:14.8333753Z",
+              "line": "P1B_SCOPED_UPDATE_TRANSPORT=PASS postread"
+            }
+          ]
+        }
+      ],
+      "verdict": "VERIFIED_HISTORICAL_MARKERS"
+    },
+    {
+      "id": "stop-ack",
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "run_id": 47006086030,
+      "job_id": 143911476806,
+      "checks": [
+        {
+          "marker": "S2_P1_NATIVE_STOP_LOST_ACK_BEFORE_RESTART_UNKNOWN=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:38.4759373Z",
+              "line": "S2_P1_NATIVE_STOP_LOST_ACK_BEFORE_RESTART_UNKNOWN=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_STOP_202_NATIVE_STOPPED_EXACT_UUID=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:44.5681987Z",
+              "line": "P1B_SCOPED_STOP_202_NATIVE_STOPPED_EXACT_UUID=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_P1_NATIVE_STOP_LOST_ACK_RESTART_UNKNOWN_NO_REPLAY=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:49.1967106Z",
+              "line": "S2_P1_NATIVE_STOP_LOST_ACK_RESTART_UNKNOWN_NO_REPLAY=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_STOP_ACK_FIXED_LEDGER_RESTART_RETAINED_UNKNOWN=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:49.2910651Z",
+              "line": "P1B_SCOPED_STOP_ACK_FIXED_LEDGER_RESTART_RETAINED_UNKNOWN=PASS"
+            }
+          ]
+        }
+      ],
+      "verdict": "VERIFIED_HISTORICAL_MARKERS"
+    },
+    {
+      "id": "malformed-exec",
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "run_id": 47006086030,
+      "job_id": 143911476642,
+      "checks": [
+        {
+          "marker": "S2_P2_REAL_INCUS_MALFORMED_FINAL_EXEC_RETURN_UNKNOWN_NO_RETRY=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:16.7457811Z",
+              "line": "S2_P2_REAL_INCUS_MALFORMED_FINAL_EXEC_RETURN_UNKNOWN_NO_RETRY=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_P2_REAL_GUEST_MUTATION_EXACTLY_ONCE_AFTER_MALFORMED_RESPONSE=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:22.2514578Z",
+              "line": "S2_P2_REAL_GUEST_MUTATION_EXACTLY_ONCE_AFTER_MALFORMED_RESPONSE=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_P2_REAL_MALFORMED_EXEC_SAME_SQLITE_RESTART_NO_REDISPATCH=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:26.8702241Z",
+              "line": "S2_P2_REAL_MALFORMED_EXEC_SAME_SQLITE_RESTART_NO_REDISPATCH=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_MALFORMED_EXEC_FIXED_LEDGER_RESTART_RETAINED_UNKNOWN=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:49:32.3847311Z",
+              "line": "P1B_SCOPED_MALFORMED_EXEC_FIXED_LEDGER_RESTART_RETAINED_UNKNOWN=PASS"
+            }
+          ]
+        }
+      ],
+      "verdict": "VERIFIED_HISTORICAL_MARKERS"
+    },
+    {
+      "id": "offline-retirement-original",
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "run_id": 47006086030,
+      "job_id": 143911477018,
+      "checks": [
+        {
+          "marker": "P2_R3_SCOPED_OFFLINE_ACTIVE_REFUSED=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:52:09.7944360Z",
+              "line": "P2_R3_SCOPED_OFFLINE_ACTIVE_REFUSED=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "P2_R3_SCOPED_OFFLINE_EXACT_UNKNOWN_REVIEW=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:52:18.7531482Z",
+              "line": "P2_R3_SCOPED_OFFLINE_EXACT_UNKNOWN_REVIEW=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "P2_R3_SCOPED_OFFLINE_ARCHIVED_UNKNOWN_UNCHANGED=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:52:28.3323337Z",
+              "line": "P2_R3_SCOPED_OFFLINE_ARCHIVED_UNKNOWN_UNCHANGED=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "P2_R3_SCOPED_OFFLINE_NATIVE_RETIRED=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:52:28.3323830Z",
+              "line": "P2_R3_SCOPED_OFFLINE_NATIVE_RETIRED=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "P2_R3_SCOPED_OFFLINE_FOREIGN_UNCHANGED=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:52:31.9909223Z",
+              "line": "P2_R3_SCOPED_OFFLINE_FOREIGN_UNCHANGED=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "P2_R3_SCOPED_OFFLINE_POSTNATIVE_RESUMED=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T00:52:31.9909677Z",
+              "line": "P2_R3_SCOPED_OFFLINE_POSTNATIVE_RESUMED=PASS"
+            }
+          ]
+        }
+      ],
+      "verdict": "VERIFIED_HISTORICAL_MARKERS"
+    }
+  ]
+}

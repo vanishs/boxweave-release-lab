@@ -1,0 +1,857 @@
+{
+  "scope": "Fresh original GitHub Actions job records and timestamped markers; no claim that the full workflow had completed at observation.",
+  "head": "e4bbd229f38e574820cca84d4c2f3131296e8b78",
+  "run_id": 47040958989,
+  "total_jobs": 32,
+  "selected_jobs": [
+    {
+      "id": "queued-cancel",
+      "job_id": 144028874272,
+      "name": "installed-lifecycle (scoped-s2-native)",
+      "head": "e4bbd229f38e574820cca84d4c2f3131296e8b78",
+      "conclusion": "success"
+    },
+    {
+      "id": "physical-quota",
+      "job_id": 144028874285,
+      "name": "installed-lifecycle (scoped-physical-quota)",
+      "head": "e4bbd229f38e574820cca84d4c2f3131296e8b78",
+      "conclusion": "success"
+    },
+    {
+      "id": "noquota",
+      "job_id": 144028874218,
+      "name": "installed-lifecycle (scoped-noquota)",
+      "head": "e4bbd229f38e574820cca84d4c2f3131296e8b78",
+      "conclusion": "success"
+    },
+    {
+      "id": "auth-races",
+      "job_id": 144028874257,
+      "name": "installed-lifecycle (scoped-auth-races)",
+      "head": "e4bbd229f38e574820cca84d4c2f3131296e8b78",
+      "conclusion": "success"
+    },
+    {
+      "id": "sdk-oauth",
+      "job_id": 144028874801,
+      "name": "installed-lifecycle (scoped-sdk-compat)",
+      "head": "e4bbd229f38e574820cca84d4c2f3131296e8b78",
+      "conclusion": "success"
+    },
+    {
+      "id": "native-overlap",
+      "job_id": 144028873862,
+      "name": "installed-lifecycle (scoped-overlap)",
+      "head": "e4bbd229f38e574820cca84d4c2f3131296e8b78",
+      "conclusion": "success"
+    },
+    {
+      "id": "exec-crash",
+      "job_id": 144028874214,
+      "name": "installed-lifecycle (scoped-exec-crash)",
+      "head": "e4bbd229f38e574820cca84d4c2f3131296e8b78",
+      "conclusion": "success"
+    },
+    {
+      "id": "create-wal-before",
+      "job_id": 144028874486,
+      "name": "installed-lifecycle (scoped-create-wal-before)",
+      "head": "e4bbd229f38e574820cca84d4c2f3131296e8b78",
+      "conclusion": "success"
+    },
+    {
+      "id": "create-wal-after",
+      "job_id": 144028874235,
+      "name": "installed-lifecycle (scoped-create-wal-after)",
+      "head": "e4bbd229f38e574820cca84d4c2f3131296e8b78",
+      "conclusion": "success"
+    },
+    {
+      "id": "delete-wal-before",
+      "job_id": 144028874870,
+      "name": "installed-lifecycle (scoped-delete-wal-before)",
+      "head": "e4bbd229f38e574820cca84d4c2f3131296e8b78",
+      "conclusion": "success"
+    },
+    {
+      "id": "delete-wal-after",
+      "job_id": 144028874356,
+      "name": "installed-lifecycle (scoped-delete-wal-after)",
+      "head": "e4bbd229f38e574820cca84d4c2f3131296e8b78",
+      "conclusion": "success"
+    },
+    {
+      "id": "exec-wal-before",
+      "job_id": 144028874319,
+      "name": "installed-lifecycle (scoped-exec-wal-before)",
+      "head": "e4bbd229f38e574820cca84d4c2f3131296e8b78",
+      "conclusion": "success"
+    },
+    {
+      "id": "exec-wal-after",
+      "job_id": 144028874164,
+      "name": "installed-lifecycle (scoped-exec-wal-after)",
+      "head": "e4bbd229f38e574820cca84d4c2f3131296e8b78",
+      "conclusion": "success"
+    },
+    {
+      "id": "update-wal-before",
+      "job_id": 144028874318,
+      "name": "installed-lifecycle (scoped-update-ack-wal-before)",
+      "head": "e4bbd229f38e574820cca84d4c2f3131296e8b78",
+      "conclusion": "success"
+    },
+    {
+      "id": "update-wal-after",
+      "job_id": 144028874247,
+      "name": "installed-lifecycle (scoped-update-ack-wal-after)",
+      "head": "e4bbd229f38e574820cca84d4c2f3131296e8b78",
+      "conclusion": "success"
+    },
+    {
+      "id": "update-transport",
+      "job_id": 144028874350,
+      "name": "installed-lifecycle (scoped-update-transport)",
+      "head": "e4bbd229f38e574820cca84d4c2f3131296e8b78",
+      "conclusion": "success"
+    },
+    {
+      "id": "stop-ack",
+      "job_id": 144028874298,
+      "name": "installed-lifecycle (scoped-stop-ack)",
+      "head": "e4bbd229f38e574820cca84d4c2f3131296e8b78",
+      "conclusion": "success"
+    },
+    {
+      "id": "malformed-exec",
+      "job_id": 144028874248,
+      "name": "installed-lifecycle (scoped-malformed-exec)",
+      "head": "e4bbd229f38e574820cca84d4c2f3131296e8b78",
+      "conclusion": "success"
+    },
+    {
+      "id": "offline-retirement-original",
+      "job_id": 144028874825,
+      "name": "installed-lifecycle (scoped-offline-original)",
+      "head": "e4bbd229f38e574820cca84d4c2f3131296e8b78",
+      "conclusion": "success"
+    },
+    {
+      "id": "reviewed-recovery-local",
+      "job_id": 144028874329,
+      "name": "installed-lifecycle (scoped-pr211-local)",
+      "head": "e4bbd229f38e574820cca84d4c2f3131296e8b78",
+      "conclusion": "success"
+    },
+    {
+      "id": "reviewed-recovery-mcp",
+      "job_id": 144028875038,
+      "name": "installed-lifecycle (scoped-pr211-mcp)",
+      "head": "e4bbd229f38e574820cca84d4c2f3131296e8b78",
+      "conclusion": "success"
+    },
+    {
+      "id": "automatic-recovery",
+      "job_id": 144028874682,
+      "name": "installed-lifecycle (scoped-pr211-automatic)",
+      "head": "e4bbd229f38e574820cca84d4c2f3131296e8b78",
+      "conclusion": "success"
+    }
+  ],
+  "fresh_marker_lanes": [
+    {
+      "id": "reviewed-recovery-local",
+      "job_id": 144028874329,
+      "name": "installed-lifecycle (scoped-pr211-local)",
+      "head": "e4bbd229f38e574820cca84d4c2f3131296e8b78",
+      "conclusion": "success",
+      "checks": [
+        {
+          "marker": "PR211_LOCAL_BASELINE=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:15:58.4868733Z",
+              "line": "PR211_LOCAL_BASELINE=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_DISCARD_PRESENT=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:15:26.9465852Z",
+              "line": "PR211_DISCARD_PRESENT=PASS 1f04bbc95d87ca7efadab997b2b06fd7"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_DISCARD_ABSENT=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:15:38.6547409Z",
+              "line": "PR211_DISCARD_ABSENT=PASS f2823aaf4b6e9a32186fafb7e354a765"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_OFFLINE_PROJECT_REPAIR_AND_DISCARD=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:15:48.2159922Z",
+              "line": "PR211_OFFLINE_PROJECT_REPAIR_AND_DISCARD=PASS"
+            },
+            {
+              "timestamp": "2026-12-03T05:15:58.1371588Z",
+              "line": "PR211_OFFLINE_PROJECT_REPAIR_AND_DISCARD=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_DISCARD_INTERRUPTED_COMMIT=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:16:36.0234147Z",
+              "line": "PR211_DISCARD_INTERRUPTED_COMMIT=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_SUITE_LOCAL=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:16:38.0765268Z",
+              "line": "PR211_SUITE_LOCAL=PASS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reviewed-recovery-mcp",
+      "job_id": 144028875038,
+      "name": "installed-lifecycle (scoped-pr211-mcp)",
+      "head": "e4bbd229f38e574820cca84d4c2f3131296e8b78",
+      "conclusion": "success",
+      "checks": [
+        {
+          "marker": "PR211_MCP_BASELINE=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:20:36.1517907Z",
+              "line": "PR211_MCP_BASELINE=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_MCP_PROJECT_STALE_REVIEW=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:20:10.9953450Z",
+              "line": "PR211_MCP_PROJECT_STALE_REVIEW=PASS"
+            },
+            {
+              "timestamp": "2026-12-03T05:20:28.9557347Z",
+              "line": "PR211_MCP_PROJECT_STALE_REVIEW=PASS"
+            },
+            {
+              "timestamp": "2026-12-03T05:20:52.9121403Z",
+              "line": "PR211_MCP_PROJECT_STALE_REVIEW=PASS"
+            },
+            {
+              "timestamp": "2026-12-03T05:21:14.7147757Z",
+              "line": "PR211_MCP_PROJECT_STALE_REVIEW=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_MCP_PROJECT_REPAIR_APPLY=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:20:14.2721597Z",
+              "line": "PR211_MCP_PROJECT_REPAIR_APPLY=PASS"
+            },
+            {
+              "timestamp": "2026-12-03T05:20:32.2547115Z",
+              "line": "PR211_MCP_PROJECT_REPAIR_APPLY=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_MCP_DISCARD_CLIENT_RECONNECT=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:20:21.5866845Z",
+              "line": "PR211_MCP_DISCARD_CLIENT_RECONNECT=PASS"
+            },
+            {
+              "timestamp": "2026-12-03T05:20:36.0343954Z",
+              "line": "PR211_MCP_DISCARD_CLIENT_RECONNECT=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_PROJECT_VERIFIED_BEFORE_SETTLEMENT=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:20:56.8430854Z",
+              "line": "PR211_PROJECT_VERIFIED_BEFORE_SETTLEMENT=PASS"
+            },
+            {
+              "timestamp": "2026-12-03T05:21:18.2546156Z",
+              "line": "PR211_PROJECT_VERIFIED_BEFORE_SETTLEMENT=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_MCP_PROJECT_REPAIR_RESTART_RESUME=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:20:58.4879920Z",
+              "line": "PR211_MCP_PROJECT_REPAIR_RESTART_RESUME=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_DISCARD_INTERRUPTED_COMMIT=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:21:05.8888147Z",
+              "line": "PR211_DISCARD_INTERRUPTED_COMMIT=PASS"
+            },
+            {
+              "timestamp": "2026-12-03T05:21:28.5254475Z",
+              "line": "PR211_DISCARD_INTERRUPTED_COMMIT=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_REVOKED_ACTOR_OFFLINE_PROJECT_POLICY_REPAIRED=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:21:23.0085610Z",
+              "line": "PR211_REVOKED_ACTOR_OFFLINE_PROJECT_POLICY_REPAIRED=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_REVOKED_ACTOR_OFFLINE_DISCARDED=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:21:32.8540564Z",
+              "line": "PR211_REVOKED_ACTOR_OFFLINE_DISCARDED=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_SUITE_MCP=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:21:33.2089291Z",
+              "line": "PR211_SUITE_MCP=PASS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "automatic-recovery",
+      "job_id": 144028874682,
+      "name": "installed-lifecycle (scoped-pr211-automatic)",
+      "head": "e4bbd229f38e574820cca84d4c2f3131296e8b78",
+      "conclusion": "success",
+      "checks": [
+        {
+          "marker": "PR211_AUTOMATIC_EXEC_NO_REPLAY=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:19:51.7738872Z",
+              "line": "PR211_AUTOMATIC_EXEC_NO_REPLAY=PASS 24ec0ea7cc04daabdca78552967abd42"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_INDEPENDENT_MCP_OPERATIONS=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:20:13.7006477Z",
+              "line": "PR211_INDEPENDENT_MCP_OPERATIONS=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_DISCARD_INDEPENDENT=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:20:19.4241011Z",
+              "line": "PR211_DISCARD_INDEPENDENT=PASS b22f3fad3deb91a30c478eb8f08efde6"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_NEW_CREATE_AFTER_DISCARD=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:20:30.1067641Z",
+              "line": "PR211_NEW_CREATE_AFTER_DISCARD=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "PR211_SUITE_AUTOMATIC=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:20:23.5289403Z",
+              "line": "PR211_SUITE_AUTOMATIC=PASS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exec-gc-retention-cli",
+      "job_id": 144028874346,
+      "name": "installed-lifecycle (scoped-exec-retention)",
+      "head": "e4bbd229f38e574820cca84d4c2f3131296e8b78",
+      "conclusion": "success",
+      "checks": [
+        {
+          "marker": "S2_GC_PUBLIC_FRESH_BOTH_STREAMS=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:19:14.7740250Z",
+              "line": "S2_GC_PUBLIC_FRESH_BOTH_STREAMS=PASS"
+            },
+            {
+              "timestamp": "2026-12-03T05:19:17.2692880Z",
+              "line": "S2_GC_PUBLIC_FRESH_BOTH_STREAMS=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_GC_SEVEN_DAYS_NOT_PREMATURELY_EXPIRED=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:19:14.9162756Z",
+              "line": "S2_GC_SEVEN_DAYS_NOT_PREMATURELY_EXPIRED=PASS"
+            },
+            {
+              "timestamp": "2026-12-03T05:19:17.3803510Z",
+              "line": "S2_GC_SEVEN_DAYS_NOT_PREMATURELY_EXPIRED=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_GC_NATIVE_7D_TWO_STREAMS_DELETE_AUDIT_404_NO_REPLAY=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:19:15.5580611Z",
+              "line": "S2_GC_NATIVE_7D_TWO_STREAMS_DELETE_AUDIT_404_NO_REPLAY=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_GC_INDEPENDENT_PHYSICAL_TWO_NATIVE_LOGS_REMOVED=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:19:15.5771602Z",
+              "line": "S2_GC_INDEPENDENT_PHYSICAL_TWO_NATIVE_LOGS_REMOVED=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_GC_PUBLIC_ORIGINAL_TWO_STREAMS_EXPIRED=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:19:16.6355397Z",
+              "line": "S2_GC_PUBLIC_ORIGINAL_TWO_STREAMS_EXPIRED=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_GC_REAL_NATIVE_DELETE_ACK_LOSS_REVIEW_REQUIRED_SIBLING_LOCKED=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:19:18.7067853Z",
+              "line": "S2_GC_REAL_NATIVE_DELETE_ACK_LOSS_REVIEW_REQUIRED_SIBLING_LOCKED=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_GC_INSTALLED_DISPOSABLE_CANONICAL_PATH_PRECHECK=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:19:20.8887205Z",
+              "line": "S2_GC_INSTALLED_DISPOSABLE_CANONICAL_PATH_PRECHECK=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_GC_INSTALLED_ROOT_CLI_EXACT_NATIVE_REOBSERVED=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:19:21.3816123Z",
+              "line": "S2_GC_INSTALLED_ROOT_CLI_EXACT_NATIVE_REOBSERVED=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_GC_INSTALLED_ROOT_CLI_REVIEWED_RELEASE_NEVER_RETRIED_DELETE=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:19:22.9930518Z",
+              "line": "S2_GC_INSTALLED_ROOT_CLI_REVIEWED_RELEASE_NEVER_RETRIED_DELETE=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_GC_INSTALLED_ROOT_CLI_DURABLE_AUDIT_NO_REPLAY=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:19:23.3246809Z",
+              "line": "S2_GC_INSTALLED_ROOT_CLI_DURABLE_AUDIT_NO_REPLAY=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_GC_INSTALLED_ROOT_RECOVER_CYCLE=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:19:23.3287462Z",
+              "line": "P1B_SCOPED_GC_INSTALLED_ROOT_RECOVER_CYCLE=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "S2_GC_PUBLIC_LOST_ACK_TTL_ELAPSED_NOT_PHYSICAL_EXPIRY=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:19:24.3853952Z",
+              "line": "S2_GC_PUBLIC_LOST_ACK_TTL_ELAPSED_NOT_PHYSICAL_EXPIRY=PASS"
+            }
+          ]
+        },
+        {
+          "marker": "P1B_SCOPED_GC_FIXED_LEDGER_NATIVE_ABSENCE=PASS",
+          "observed": [
+            {
+              "timestamp": "2026-12-03T05:19:29.2100584Z",
+              "line": "P1B_SCOPED_GC_FIXED_LEDGER_NATIVE_ABSENCE=PASS"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "original_index_audit": {
+    "lanes": 22,
+    "required_markers": 102,
+    "exact_release_lanes": 19,
+    "prior_source_lanes": 3,
+    "missing": 0
+  },
+  "prior_gc_mcp": {
+    "source": "https://github.com/vanishs/boxweave/pull/213#issuecomment-7362292195",
+    "installed_source": "4fdbc2b",
+    "original_exec": "8464b4008c899892644a8198b3f28c3c",
+    "recovery_receipt": "4f5c293cd241451ef5ff0992017da39a",
+    "scope": "Prior positive authenticated MCP reviewed release, not a fresh RC21 MCP apply."
+  },
+  "fresh_agent": {
+    "layer": "L1_test1",
+    "version": "1.0.0-rc.21",
+    "commit": "32bb92b5460313d53e1288cf03b59c53355af745",
+    "project": "user-1001",
+    "owned": 4,
+    "active_peer_directions": 0,
+    "steps": [
+      {
+        "step": "before",
+        "tool": "host_status",
+        "tracking_id": "1f97c4c14b6c316ad92db6c6ec591621",
+        "checks": [
+          {
+            "path": "/ready",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          },
+          {
+            "path": "/native/ready",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          },
+          {
+            "path": "/mcp_ready",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "verdict": "PASS"
+      },
+      {
+        "step": "review",
+        "tool": "operation_recover",
+        "tracking_id": null,
+        "checks": [
+          {
+            "path": "/project_policy/project",
+            "expected": "user-1001",
+            "actual": "user-1001",
+            "pass": true
+          },
+          {
+            "path": "/project_policy/state",
+            "expected": "MATCH",
+            "actual": "MATCH",
+            "pass": true
+          },
+          {
+            "path": "/project_policy/repairable",
+            "expected": false,
+            "actual": false,
+            "pass": true
+          },
+          {
+            "path": "/diagnosis/claim_protection",
+            "expected": "UNCHANGED",
+            "actual": "UNCHANGED",
+            "pass": true
+          },
+          {
+            "path": "/diagnosis/disposition",
+            "expected": "REVIEWED_PLAN",
+            "actual": "REVIEWED_PLAN",
+            "pass": true
+          },
+          {
+            "path": "/native_retried",
+            "expected": false,
+            "actual": false,
+            "pass": true
+          }
+        ],
+        "verdict": "PASS"
+      },
+      {
+        "step": "repeat",
+        "tool": "operation_recover",
+        "tracking_id": null,
+        "checks": [
+          {
+            "path": "/project_policy/project",
+            "expected": "user-1001",
+            "actual": "user-1001",
+            "pass": true
+          },
+          {
+            "path": "/project_policy/state",
+            "expected": "MATCH",
+            "actual": "MATCH",
+            "pass": true
+          },
+          {
+            "path": "/project_policy/repairable",
+            "expected": false,
+            "actual": false,
+            "pass": true
+          },
+          {
+            "path": "/project_policy/settings",
+            "expected": [
+              {
+                "actual": "false",
+                "expected": "false",
+                "key": "features.networks",
+                "present": true,
+                "repairable": false
+              },
+              {
+                "actual": "true",
+                "expected": "true",
+                "key": "restricted",
+                "present": true,
+                "repairable": false
+              },
+              {
+                "actual": "allow",
+                "expected": "allow",
+                "key": "restricted.backups",
+                "present": true,
+                "repairable": false
+              },
+              {
+                "actual": "allow",
+                "expected": "allow",
+                "key": "restricted.containers.nesting",
+                "present": true,
+                "repairable": false
+              },
+              {
+                "actual": "managed",
+                "expected": "managed",
+                "key": "restricted.devices.disk",
+                "present": true,
+                "repairable": false
+              },
+              {
+                "actual": "block",
+                "expected": "block",
+                "key": "restricted.devices.gpu",
+                "present": true,
+                "repairable": false
+              },
+              {
+                "actual": "allow",
+                "expected": "allow",
+                "key": "restricted.devices.proxy",
+                "present": true,
+                "repairable": false
+              },
+              {
+                "actual": "incusbr-1001",
+                "expected": "incusbr-1001",
+                "key": "restricted.networks.access",
+                "present": true,
+                "repairable": false
+              },
+              {
+                "actual": "allow",
+                "expected": "allow",
+                "key": "restricted.snapshots",
+                "present": true,
+                "repairable": false
+              }
+            ],
+            "actual": [
+              {
+                "actual": "false",
+                "expected": "false",
+                "key": "features.networks",
+                "present": true,
+                "repairable": false
+              },
+              {
+                "actual": "true",
+                "expected": "true",
+                "key": "restricted",
+                "present": true,
+                "repairable": false
+              },
+              {
+                "actual": "allow",
+                "expected": "allow",
+                "key": "restricted.backups",
+                "present": true,
+                "repairable": false
+              },
+              {
+                "actual": "allow",
+                "expected": "allow",
+                "key": "restricted.containers.nesting",
+                "present": true,
+                "repairable": false
+              },
+              {
+                "actual": "managed",
+                "expected": "managed",
+                "key": "restricted.devices.disk",
+                "present": true,
+                "repairable": false
+              },
+              {
+                "actual": "block",
+                "expected": "block",
+                "key": "restricted.devices.gpu",
+                "present": true,
+                "repairable": false
+              },
+              {
+                "actual": "allow",
+                "expected": "allow",
+                "key": "restricted.devices.proxy",
+                "present": true,
+                "repairable": false
+              },
+              {
+                "actual": "incusbr-1001",
+                "expected": "incusbr-1001",
+                "key": "restricted.networks.access",
+                "present": true,
+                "repairable": false
+              },
+              {
+                "actual": "allow",
+                "expected": "allow",
+                "key": "restricted.snapshots",
+                "present": true,
+                "repairable": false
+              }
+            ],
+            "pass": true
+          },
+          {
+            "path": "/diagnosis/claim_protection",
+            "expected": "UNCHANGED",
+            "actual": "UNCHANGED",
+            "pass": true
+          },
+          {
+            "path": "/native_retried",
+            "expected": false,
+            "actual": false,
+            "pass": true
+          }
+        ],
+        "verdict": "PASS"
+      },
+      {
+        "step": "after",
+        "tool": "host_status",
+        "tracking_id": "ea7d381a2530dd782f8a5de9e72df3d3",
+        "checks": [
+          {
+            "path": "/native/project",
+            "expected": "user-1001",
+            "actual": "user-1001",
+            "pass": true
+          },
+          {
+            "path": "/version",
+            "expected": "1.0.0-rc.21",
+            "actual": "1.0.0-rc.21",
+            "pass": true
+          },
+          {
+            "path": "/commit",
+            "expected": "32bb92b5460313d53e1288cf03b59c53355af745",
+            "actual": "32bb92b5460313d53e1288cf03b59c53355af745",
+            "pass": true
+          },
+          {
+            "path": "/project_capacity/owned",
+            "expected": 4,
+            "actual": 4,
+            "pass": true
+          },
+          {
+            "path": "/scoped_peer_capacity/active_directions",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "path": "/ready",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "verdict": "PASS"
+      }
+    ],
+    "verdict": "PASS"
+  }
+}

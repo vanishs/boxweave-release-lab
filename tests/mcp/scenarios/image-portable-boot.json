@@ -1,0 +1,634 @@
+{
+  "schema_version": 1,
+  "id": "image-portable-boot",
+  "inputs": [],
+  "tags": [
+    "native",
+    "image",
+    "archive",
+    "p4"
+  ],
+  "steps": [
+    {
+      "id": "create",
+      "tool": "box_create",
+      "args": {
+        "name": "${run_id}-source",
+        "cpu": 1,
+        "memory_mib": 512,
+        "disk_gib": 4,
+        "internet": false,
+        "start": true,
+        "idempotency_key": "${run_id}-create",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-image-create"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 600
+      },
+      "capture": {
+        "source": "/operation/box_id"
+      }
+    },
+    {
+      "id": "seed",
+      "tool": "box_file_apply",
+      "args": {
+        "mode": "create",
+        "box_id": "${source}",
+        "path": "/root/${run_id}.txt",
+        "content_text": "p4-persistent-image-marker\n",
+        "idempotency_key": "${run_id}-seed",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-image-seed"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 600
+      }
+    },
+    {
+      "id": "source-marker",
+      "tool": "box_file_read",
+      "args": {
+        "mode": "text",
+        "box_id": "${source}",
+        "path": "/root/${run_id}.txt"
+      },
+      "assert": [
+        {
+          "path": "/text",
+          "equals": "p4-persistent-image-marker\n"
+        },
+        {
+          "path": "/page_sha256",
+          "equals": "e2adb5336872ac95f84c5b9a2fe5e21333b2f6936fb95cb35495340c2d91a97b"
+        },
+        {
+          "path": "/whole_file",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "p4-image-source-marker"
+      ]
+    },
+    {
+      "id": "stop-source",
+      "tool": "box_stop",
+      "args": {
+        "box_id": "${source}",
+        "idempotency_key": "${run_id}-stop-source",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-image-stop-source"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 600
+      }
+    },
+    {
+      "id": "publish",
+      "tool": "image_apply",
+      "args": {
+        "action": "publish",
+        "source_box_id": "${source}",
+        "description": "P4 persistent synthetic image",
+        "compression_algorithm": "gzip",
+        "idempotency_key": "${run_id}-publish",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-image-publish"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 600
+      },
+      "capture": {
+        "published": "/operation/image_id"
+      }
+    },
+    {
+      "id": "published-detail",
+      "tool": "image_list",
+      "args": {
+        "mode": "detail",
+        "image_id": "${published}"
+      },
+      "assert": [
+        {
+          "path": "/images/0/image_id",
+          "equals": "${published}"
+        },
+        {
+          "path": "/images/0/public",
+          "equals": false
+        },
+        {
+          "path": "/images/0/available",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "p4-image-published-detail"
+      ],
+      "capture": {
+        "fingerprint": "/images/0/fingerprint"
+      }
+    },
+    {
+      "id": "export",
+      "tool": "image_apply",
+      "args": {
+        "action": "export",
+        "image_id": "${published}",
+        "idempotency_key": "${run_id}-export",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-image-export"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 600
+      },
+      "capture": {
+        "artifact": "/operation/artifact_id"
+      }
+    },
+    {
+      "id": "artifact-detail",
+      "tool": "artifact_read",
+      "args": {
+        "mode": "detail",
+        "artifact_id": "${artifact}"
+      },
+      "assert": [
+        {
+          "path": "/artifacts/0/artifact_id",
+          "equals": "${artifact}"
+        },
+        {
+          "path": "/artifacts/0/state",
+          "equals": "SEALED"
+        },
+        {
+          "path": "/artifacts/0/kind",
+          "equals": "image"
+        },
+        {
+          "path": "/artifacts/0/format",
+          "equals": "incus_unified_gzip"
+        },
+        {
+          "path": "/artifacts/0/source_image_id",
+          "equals": "${published}"
+        },
+        {
+          "path": "/artifacts/0/sha256",
+          "equals": "${fingerprint}"
+        },
+        {
+          "path": "/artifacts/0/source_fingerprint",
+          "equals": "${fingerprint}"
+        }
+      ],
+      "coverage": [
+        "p4-image-artifact-detail"
+      ],
+      "capture": {
+        "size": "/artifacts/0/size"
+      }
+    },
+    {
+      "id": "range-first",
+      "tool": "artifact_read",
+      "args": {
+        "mode": "read",
+        "artifact_id": "${artifact}",
+        "offset": 0,
+        "length": 8
+      },
+      "assert": [
+        {
+          "path": "/range/offset",
+          "equals": 0
+        },
+        {
+          "path": "/range/next_offset",
+          "equals": 8
+        },
+        {
+          "path": "/range/eof",
+          "equals": false
+        },
+        {
+          "path": "/range/sha256",
+          "exists": true
+        },
+        {
+          "path": "/range/content_base64",
+          "exists": true
+        }
+      ],
+      "coverage": [
+        "p4-image-range-first"
+      ],
+      "capture": {
+        "next": "/range/next_offset"
+      }
+    },
+    {
+      "id": "range-next",
+      "tool": "artifact_read",
+      "args": {
+        "mode": "read",
+        "artifact_id": "${artifact}",
+        "offset": "${next}",
+        "length": 8
+      },
+      "assert": [
+        {
+          "path": "/range/offset",
+          "equals": 8
+        },
+        {
+          "path": "/range/next_offset",
+          "equals": 16
+        },
+        {
+          "path": "/range/eof",
+          "equals": false
+        },
+        {
+          "path": "/range/sha256",
+          "exists": true
+        }
+      ],
+      "coverage": [
+        "p4-image-range-next"
+      ]
+    },
+    {
+      "id": "range-eof",
+      "tool": "artifact_read",
+      "args": {
+        "mode": "read",
+        "artifact_id": "${artifact}",
+        "offset": "${size}",
+        "length": 1
+      },
+      "assert": [
+        {
+          "path": "/range/offset",
+          "equals": "${size}"
+        },
+        {
+          "path": "/range/next_offset",
+          "equals": "${size}"
+        },
+        {
+          "path": "/range/eof",
+          "equals": true
+        },
+        {
+          "path": "/range/content_base64",
+          "equals": ""
+        },
+        {
+          "path": "/range/sha256",
+          "equals": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "coverage": [
+        "p4-image-range-eof"
+      ]
+    },
+    {
+      "id": "import",
+      "tool": "image_apply",
+      "args": {
+        "action": "import",
+        "artifact_id": "${artifact}",
+        "idempotency_key": "${run_id}-import",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-image-import"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 600
+      },
+      "capture": {
+        "imported": "/operation/image_id"
+      }
+    },
+    {
+      "id": "import-detail",
+      "tool": "image_list",
+      "args": {
+        "mode": "detail",
+        "image_id": "${imported}"
+      },
+      "assert": [
+        {
+          "path": "/images/0/image_id",
+          "equals": "${imported}"
+        },
+        {
+          "path": "/images/0/public",
+          "equals": false
+        },
+        {
+          "path": "/images/0/available",
+          "equals": true
+        },
+        {
+          "path": "/images/0/source_artifact_id",
+          "equals": "${artifact}"
+        }
+      ],
+      "coverage": [
+        "p4-image-import-detail"
+      ]
+    },
+    {
+      "id": "boot",
+      "tool": "box_create",
+      "args": {
+        "name": "${run_id}-boot",
+        "image_id": "${imported}",
+        "cpu": 1,
+        "memory_mib": 512,
+        "disk_gib": 4,
+        "internet": false,
+        "start": true,
+        "idempotency_key": "${run_id}-boot",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-image-boot"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 600
+      },
+      "capture": {
+        "boot": "/operation/box_id"
+      }
+    },
+    {
+      "id": "boot-ready",
+      "tool": "box_wait_ready",
+      "args": {
+        "box_id": "${boot}",
+        "checks": [
+          "running",
+          "exec",
+          "ipv4",
+          "ipv6"
+        ],
+        "timeout_seconds": 60,
+        "idempotency_key": "${run_id}-boot-ready",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/readiness/ready",
+          "equals": true
+        },
+        {
+          "path": "/readiness/ipv4_assigned",
+          "equals": "ready"
+        },
+        {
+          "path": "/readiness/ipv6_assigned",
+          "equals": "ready"
+        }
+      ],
+      "coverage": [
+        "p4-image-boot-ready"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 600
+      }
+    },
+    {
+      "id": "boot-marker",
+      "tool": "box_file_read",
+      "args": {
+        "mode": "text",
+        "box_id": "${boot}",
+        "path": "/root/${run_id}.txt"
+      },
+      "assert": [
+        {
+          "path": "/text",
+          "equals": "p4-persistent-image-marker\n"
+        },
+        {
+          "path": "/page_sha256",
+          "equals": "e2adb5336872ac95f84c5b9a2fe5e21333b2f6936fb95cb35495340c2d91a97b"
+        },
+        {
+          "path": "/whole_file",
+          "equals": true
+        }
+      ],
+      "coverage": [
+        "p4-image-boot-marker"
+      ]
+    },
+    {
+      "id": "stop-boot",
+      "tool": "box_stop",
+      "args": {
+        "box_id": "${boot}",
+        "idempotency_key": "${run_id}-stop-boot",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-image-stop-boot"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 600
+      }
+    },
+    {
+      "id": "delete-boot",
+      "tool": "box_delete",
+      "args": {
+        "box_id": "${boot}",
+        "idempotency_key": "${run_id}-delete-boot",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-image-delete-boot"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 600
+      }
+    },
+    {
+      "id": "delete-import-image",
+      "tool": "image_apply",
+      "args": {
+        "action": "delete",
+        "image_id": "${imported}",
+        "idempotency_key": "${run_id}-delete-import-image",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-image-delete-import-image"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 600
+      }
+    },
+    {
+      "id": "delete-export-artifact",
+      "tool": "artifact_apply",
+      "args": {
+        "action": "delete",
+        "artifact_id": "${artifact}",
+        "idempotency_key": "${run_id}-delete-export-artifact",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-image-delete-export-artifact"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 600
+      }
+    },
+    {
+      "id": "delete-source-image",
+      "tool": "image_apply",
+      "args": {
+        "action": "delete",
+        "image_id": "${published}",
+        "idempotency_key": "${run_id}-delete-source-image",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-image-delete-source-image"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 600
+      }
+    },
+    {
+      "id": "delete-source-box",
+      "tool": "box_delete",
+      "args": {
+        "box_id": "${source}",
+        "idempotency_key": "${run_id}-delete-source-box",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-image-delete-source-box"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 600
+      }
+    }
+  ]
+}

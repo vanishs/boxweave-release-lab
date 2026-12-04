@@ -1,0 +1,253 @@
+{
+  "suite": "filesystem-browse",
+  "environment": "L1 test2",
+  "run_id": "pr215-p3-browse-1202",
+  "records": [
+    {
+      "step": "mkdir",
+      "tool": "box_file_apply",
+      "args": {
+        "mode": "mkdir",
+        "box_id": "a7060ea2-32c5-48e4-aca8-6d2be8cdcf54",
+        "path": "/root/pr215-p3-browse-1202-files",
+        "idempotency_key": "pr215-p3-browse-1202-mkdir",
+        "work_ref": "pr215-p3-browse-1202"
+      },
+      "operation_id": "13cc92552a96e01120aee6e172320477",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "create-marker",
+      "tool": "box_file_apply",
+      "args": {
+        "mode": "create",
+        "box_id": "a7060ea2-32c5-48e4-aca8-6d2be8cdcf54",
+        "path": "/root/pr215-p3-browse-1202-files/marker.txt",
+        "content_text": "p3-file-marker\n",
+        "idempotency_key": "pr215-p3-browse-1202-create-marker",
+        "work_ref": "pr215-p3-browse-1202"
+      },
+      "operation_id": "f25b9586b55143aa70bf77f863c4f19c",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "stat",
+      "tool": "box_file_list",
+      "args": {
+        "mode": "stat",
+        "box_id": "a7060ea2-32c5-48e4-aca8-6d2be8cdcf54",
+        "path": "/root/pr215-p3-browse-1202-files/marker.txt"
+      },
+      "checks": [
+        {
+          "path": "/metadata/type",
+          "expected": "file",
+          "actual": "file"
+        },
+        {
+          "path": "/metadata/size",
+          "expected": 15,
+          "actual": 15
+        },
+        {
+          "path": "/complete",
+          "expected": true,
+          "actual": true
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "list",
+      "tool": "box_file_list",
+      "args": {
+        "mode": "list",
+        "box_id": "a7060ea2-32c5-48e4-aca8-6d2be8cdcf54",
+        "path": "/root/pr215-p3-browse-1202-files",
+        "limit": 10
+      },
+      "checks": [
+        {
+          "path": "/entries/0/name",
+          "expected": "marker.txt",
+          "actual": "marker.txt"
+        },
+        {
+          "path": "/complete",
+          "expected": true,
+          "actual": true
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "tree",
+      "tool": "box_file_list",
+      "args": {
+        "mode": "tree",
+        "box_id": "a7060ea2-32c5-48e4-aca8-6d2be8cdcf54",
+        "path": "/root/pr215-p3-browse-1202-files",
+        "depth": 2,
+        "limit": 10
+      },
+      "checks": [
+        {
+          "path": "/entries/0/path",
+          "expected": "marker.txt",
+          "actual": "marker.txt"
+        },
+        {
+          "path": "/entries/0/metadata/type",
+          "expected": "file",
+          "actual": "file"
+        },
+        {
+          "path": "/complete",
+          "expected": true,
+          "actual": true
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "filename",
+      "tool": "box_file_search",
+      "args": {
+        "mode": "filename",
+        "box_id": "a7060ea2-32c5-48e4-aca8-6d2be8cdcf54",
+        "path": "/root/pr215-p3-browse-1202-files",
+        "query": "marker.txt",
+        "depth": 2
+      },
+      "checks": [
+        {
+          "path": "/matches/0/path",
+          "expected": "marker.txt",
+          "actual": "marker.txt"
+        },
+        {
+          "path": "/complete",
+          "expected": true,
+          "actual": true
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "text",
+      "tool": "box_file_search",
+      "args": {
+        "mode": "text",
+        "box_id": "a7060ea2-32c5-48e4-aca8-6d2be8cdcf54",
+        "path": "/root/pr215-p3-browse-1202-files",
+        "query": "p3-file-marker",
+        "depth": 2
+      },
+      "checks": [
+        {
+          "path": "/matches/0/path",
+          "expected": "marker.txt",
+          "actual": "marker.txt"
+        },
+        {
+          "path": "/matches/0/text",
+          "expected": "p3-file-marker\n",
+          "actual": "p3-file-marker\n"
+        },
+        {
+          "path": "/matches/0/line",
+          "expected": 1,
+          "actual": 1
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "regex",
+      "tool": "box_file_search",
+      "args": {
+        "mode": "regex",
+        "box_id": "a7060ea2-32c5-48e4-aca8-6d2be8cdcf54",
+        "path": "/root/pr215-p3-browse-1202-files",
+        "query": "p3-file-[a-z]+",
+        "depth": 2
+      },
+      "checks": [
+        {
+          "path": "/matches/0/path",
+          "expected": "marker.txt",
+          "actual": "marker.txt"
+        },
+        {
+          "path": "/matches/0/text",
+          "expected": "p3-file-marker\n",
+          "actual": "p3-file-marker\n"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "read-text",
+      "tool": "box_file_read",
+      "args": {
+        "mode": "text",
+        "box_id": "a7060ea2-32c5-48e4-aca8-6d2be8cdcf54",
+        "path": "/root/pr215-p3-browse-1202-files/marker.txt"
+      },
+      "checks": [
+        {
+          "path": "/text",
+          "expected": "p3-file-marker\n",
+          "actual": "p3-file-marker\n"
+        },
+        {
+          "path": "/whole_file",
+          "expected": true,
+          "actual": true
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "read-bytes",
+      "tool": "box_file_read",
+      "args": {
+        "mode": "bytes",
+        "box_id": "a7060ea2-32c5-48e4-aca8-6d2be8cdcf54",
+        "path": "/root/pr215-p3-browse-1202-files/marker.txt"
+      },
+      "checks": [
+        {
+          "path": "/data_base64",
+          "expected": "cDMtZmlsZS1tYXJrZXIK",
+          "actual": "cDMtZmlsZS1tYXJrZXIK"
+        },
+        {
+          "path": "/whole_file",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "path": "/page_sha256",
+          "expected": "dfdef8fa32f4dea4383668b7b7d0fc270d3bd7d13781683845f2bfe442c44269",
+          "actual": "dfdef8fa32f4dea4383668b7b7d0fc270d3bd7d13781683845f2bfe442c44269"
+        }
+      ],
+      "verdict": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "id": "filesystem-cross-box-copy",
+  "inputs": [
+    "box_a",
+    "box_b"
+  ],
+  "tags": [
+    "native",
+    "file",
+    "p4"
+  ],
+  "steps": [
+    {
+      "id": "seed",
+      "tool": "box_file_apply",
+      "args": {
+        "mode": "create",
+        "box_id": "${box_a}",
+        "path": "/root/${run_id}-source",
+        "content_base64": "/wBhYmM=",
+        "idempotency_key": "${run_id}-seed",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-cross-box-seed"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 60
+      }
+    },
+    {
+      "id": "source",
+      "tool": "box_file_read",
+      "args": {
+        "mode": "bytes",
+        "box_id": "${box_a}",
+        "path": "/root/${run_id}-source"
+      },
+      "assert": [
+        {
+          "path": "/whole_file",
+          "equals": true
+        },
+        {
+          "path": "/data_base64",
+          "equals": "/wBhYmM="
+        },
+        {
+          "path": "/page_sha256",
+          "equals": "671c41a0cc12aac8fe94341219eca4d57319f6937d24a02d7613f4d6a9c7bb61"
+        }
+      ],
+      "coverage": [
+        "p4-cross-box-source"
+      ]
+    },
+    {
+      "id": "copy",
+      "tool": "box_file_transfer",
+      "args": {
+        "mode": "copy",
+        "source": {
+          "box_id": "${box_a}",
+          "path": "/root/${run_id}-source"
+        },
+        "destination": {
+          "box_id": "${box_b}",
+          "path": "/root/${run_id}-destination"
+        },
+        "idempotency_key": "${run_id}-copy",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "SUCCEEDED"
+        }
+      ],
+      "coverage": [
+        "p4-cross-box-copy"
+      ],
+      "wait": {
+        "state": "SUCCEEDED",
+        "timeout_seconds": 60
+      },
+      "capture": {
+        "original": "/operation/operation_id"
+      }
+    },
+    {
+      "id": "copy-read",
+      "tool": "box_file_read",
+      "args": {
+        "mode": "bytes",
+        "box_id": "${box_b}",
+        "path": "/root/${run_id}-destination"
+      },
+      "assert": [
+        {
+          "path": "/whole_file",
+          "equals": true
+        },
+        {
+          "path": "/data_base64",
+          "equals": "/wBhYmM="
+        },
+        {
+          "path": "/page_sha256",
+          "equals": "671c41a0cc12aac8fe94341219eca4d57319f6937d24a02d7613f4d6a9c7bb61"
+        }
+      ],
+      "coverage": [
+        "p4-cross-box-copy-read"
+      ]
+    },
+    {
+      "id": "duplicate",
+      "tool": "box_file_transfer",
+      "args": {
+        "mode": "copy",
+        "source": {
+          "box_id": "${box_a}",
+          "path": "/root/${run_id}-source"
+        },
+        "destination": {
+          "box_id": "${box_b}",
+          "path": "/root/${run_id}-destination"
+        },
+        "idempotency_key": "${run_id}-copy",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/duplicate",
+          "equals": true
+        },
+        {
+          "path": "/state",
+          "equals": "SUCCEEDED"
+        },
+        {
+          "path": "/operation_id",
+          "equals": "${original}"
+        }
+      ],
+      "coverage": [
+        "p4-cross-box-duplicate"
+      ]
+    },
+    {
+      "id": "exclusive",
+      "tool": "box_file_transfer",
+      "args": {
+        "mode": "copy",
+        "source": {
+          "box_id": "${box_a}",
+          "path": "/root/${run_id}-source"
+        },
+        "destination": {
+          "box_id": "${box_b}",
+          "path": "/root/${run_id}-destination"
+        },
+        "idempotency_key": "${run_id}-exclusive",
+        "work_ref": "${run_id}"
+      },
+      "assert": [
+        {
+          "path": "/operation/state",
+          "equals": "FAILED"
+        },
+        {
+          "path": "/operation/error_class",
+          "equals": "SFTP_EXCLUSIVE_TARGET_EXISTS"
+        }
+      ],
+      "coverage": [
+        "p4-cross-box-exclusive"
+      ],
+      "wait": {
+        "state": "FAILED",
+        "timeout_seconds": 60
+      }
+    },
+    {
+      "id": "preserved",
+      "tool": "box_file_read",
+      "args": {
+        "mode": "bytes",
+        "box_id": "${box_b}",
+        "path": "/root/${run_id}-destination"
+      },
+      "assert": [
+        {
+          "path": "/whole_file",
+          "equals": true
+        },
+        {
+          "path": "/data_base64",
+          "equals": "/wBhYmM="
+        },
+        {
+          "path": "/page_sha256",
+          "equals": "671c41a0cc12aac8fe94341219eca4d57319f6937d24a02d7613f4d6a9c7bb61"
+        }
+      ],
+      "coverage": [
+        "p4-cross-box-preserved"
+      ]
+    }
+  ]
+}

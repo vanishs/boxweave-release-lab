@@ -1,0 +1,699 @@
+{
+  "work_ref": "pr215-p4-volume-1202",
+  "operations": [
+    {
+      "action": "volume_create",
+      "created_at": 1796268756068312300,
+      "created_at_ns": "1796268756068312442",
+      "next_action": {
+        "kind": "NONE"
+      },
+      "operation_id": "37a6fb6870df6ac7d05756da46782711",
+      "resources": [
+        {
+          "id": "37a6fb6870df6ac7d05756da46782711",
+          "role": "created",
+          "type": "volume"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "4b699b18ed4cc24c9e8cb1046d656b08",
+      "updated_at": 1796268756604065300,
+      "updated_at_ns": "1796268756604065184",
+      "volume_id": "37a6fb6870df6ac7d05756da46782711",
+      "work_ref": "pr215-p4-volume-1202"
+    },
+    {
+      "action": "volume_attach",
+      "box_uuid": "9b351049-5980-4356-89de-3434f3368415",
+      "created_at": 1796268757961895400,
+      "created_at_ns": "1796268757961895484",
+      "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+      "native_operation_id": "c7e7488f-a330-4801-88e8-35fc99c2d98e",
+      "next_action": {
+        "kind": "NONE"
+      },
+      "operation_id": "712e5c8b09ed1b5397ef60a6ea2ebca4",
+      "resources": [
+        {
+          "id": "9b351049-5980-4356-89de-3434f3368415",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "37a6fb6870df6ac7d05756da46782711",
+          "role": "affected",
+          "type": "volume"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "6b8f4a3dd25a081ef1e4f8e34b4f1883",
+      "updated_at": 1796268758643621600,
+      "updated_at_ns": "1796268758643621727",
+      "work_ref": "pr215-p4-volume-1202"
+    },
+    {
+      "action": "box_exec",
+      "box_uuid": "9b351049-5980-4356-89de-3434f3368415",
+      "created_at": 1796268760038104300,
+      "created_at_ns": "1796268760038104230",
+      "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+      "native_operation_id": "7129bf4b-2554-4e6f-9623-5aae441fa9b4",
+      "next_action": {
+        "kind": "READ_OUTPUT",
+        "operation_id": "989aaca42c46a0fac8c58e8c90f00f82",
+        "stream": "both",
+        "tool": "operation_output_get"
+      },
+      "operation_id": "989aaca42c46a0fac8c58e8c90f00f82",
+      "resources": [
+        {
+          "id": "9b351049-5980-4356-89de-3434f3368415",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "d5a4a54ef763c4fd3a941e858b2c9907",
+      "updated_at": 1796268760344332800,
+      "updated_at_ns": "1796268760344332911",
+      "work_ref": "pr215-p4-volume-1202"
+    },
+    {
+      "action": "volume_detach",
+      "box_uuid": "9b351049-5980-4356-89de-3434f3368415",
+      "created_at": 1796268762273887000,
+      "created_at_ns": "1796268762273887014",
+      "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+      "native_operation_id": "806510c9-07cf-4748-ac92-240cd17bc00b",
+      "next_action": {
+        "kind": "NONE"
+      },
+      "operation_id": "0b8892f36230710747d1ed4befb4ddc0",
+      "resources": [
+        {
+          "id": "9b351049-5980-4356-89de-3434f3368415",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "37a6fb6870df6ac7d05756da46782711",
+          "role": "affected",
+          "type": "volume"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "9f5fb1d501af4380b50f0240661c2e3c",
+      "updated_at": 1796268763201940500,
+      "updated_at_ns": "1796268763201940545",
+      "work_ref": "pr215-p4-volume-1202"
+    },
+    {
+      "action": "volume_snapshot_create",
+      "created_at": 1796268764666638600,
+      "created_at_ns": "1796268764666638664",
+      "native_operation_id": "f11dd6a2-2bcd-4a33-b431-94facbc48982",
+      "next_action": {
+        "kind": "NONE"
+      },
+      "operation_id": "cfb91c3bf608ea2e0b659c2feb8d2770",
+      "resources": [
+        {
+          "id": "37a6fb6870df6ac7d05756da46782711",
+          "role": "source",
+          "type": "volume"
+        },
+        {
+          "id": "cfb91c3bf608ea2e0b659c2feb8d2770",
+          "role": "created",
+          "type": "volume_snapshot"
+        }
+      ],
+      "snapshot_id": "cfb91c3bf608ea2e0b659c2feb8d2770",
+      "state": "SUCCEEDED",
+      "tracking_id": "40ff60a2dddd06a452731ed0a714c886",
+      "updated_at": 1796268765558304000,
+      "updated_at_ns": "1796268765558304076",
+      "work_ref": "pr215-p4-volume-1202"
+    },
+    {
+      "action": "volume_snapshot_update",
+      "created_at": 1796268767355323600,
+      "created_at_ns": "1796268767355323618",
+      "next_action": {
+        "kind": "NONE"
+      },
+      "operation_id": "69d27cbb3f8ddbab167030436fe055d2",
+      "resources": [
+        {
+          "id": "37a6fb6870df6ac7d05756da46782711",
+          "role": "affected",
+          "type": "volume"
+        },
+        {
+          "id": "cfb91c3bf608ea2e0b659c2feb8d2770",
+          "role": "affected",
+          "type": "volume_snapshot"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "944986865f3078d18c54ea1528b318d0",
+      "updated_at": 1796268767911157500,
+      "updated_at_ns": "1796268767911157382",
+      "work_ref": "pr215-p4-volume-1202"
+    },
+    {
+      "action": "volume_attach",
+      "box_uuid": "9b351049-5980-4356-89de-3434f3368415",
+      "created_at": 1796268784431952400,
+      "created_at_ns": "1796268784431952307",
+      "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+      "native_operation_id": "01418368-3665-4c90-88ec-fab54518bbf2",
+      "next_action": {
+        "kind": "NONE"
+      },
+      "operation_id": "c9da82f9cd1ad549d069d5502057fd03",
+      "resources": [
+        {
+          "id": "9b351049-5980-4356-89de-3434f3368415",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "37a6fb6870df6ac7d05756da46782711",
+          "role": "affected",
+          "type": "volume"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "a1e502e1157c1198cce0e60b95bfb99e",
+      "updated_at": 1796268785325485000,
+      "updated_at_ns": "1796268785325484974",
+      "work_ref": "pr215-p4-volume-1202"
+    },
+    {
+      "action": "box_exec",
+      "box_uuid": "9b351049-5980-4356-89de-3434f3368415",
+      "created_at": 1796268786714189300,
+      "created_at_ns": "1796268786714189339",
+      "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+      "native_operation_id": "00fa1e04-9b22-4658-847d-064431bd81fd",
+      "next_action": {
+        "kind": "READ_OUTPUT",
+        "operation_id": "7ee101b02750c62f7767d645aca2cb47",
+        "stream": "both",
+        "tool": "operation_output_get"
+      },
+      "operation_id": "7ee101b02750c62f7767d645aca2cb47",
+      "resources": [
+        {
+          "id": "9b351049-5980-4356-89de-3434f3368415",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "4356f2c5e5d3f92df77da5a626950a41",
+      "updated_at": 1796268787143456300,
+      "updated_at_ns": "1796268787143456230",
+      "work_ref": "pr215-p4-volume-1202"
+    },
+    {
+      "action": "box_exec",
+      "box_uuid": "9b351049-5980-4356-89de-3434f3368415",
+      "created_at": 1796268789326882600,
+      "created_at_ns": "1796268789326882677",
+      "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+      "native_operation_id": "e01efe52-7384-4d72-836f-6bf22727717c",
+      "next_action": {
+        "kind": "READ_OUTPUT",
+        "operation_id": "09fe60fce2bc68f7b101210887ffb805",
+        "stream": "both",
+        "tool": "operation_output_get"
+      },
+      "operation_id": "09fe60fce2bc68f7b101210887ffb805",
+      "resources": [
+        {
+          "id": "9b351049-5980-4356-89de-3434f3368415",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "3f0437efa90369921a8779d22541ba53",
+      "updated_at": 1796268789915294200,
+      "updated_at_ns": "1796268789915294199",
+      "work_ref": "pr215-p4-volume-1202"
+    },
+    {
+      "action": "volume_detach",
+      "box_uuid": "9b351049-5980-4356-89de-3434f3368415",
+      "created_at": 1796268791168240000,
+      "created_at_ns": "1796268791168240256",
+      "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+      "native_operation_id": "89a06d8a-0797-4cd1-a04d-39c6ab41151c",
+      "next_action": {
+        "kind": "NONE"
+      },
+      "operation_id": "35cafb1f2304648ace09592e47eddced",
+      "resources": [
+        {
+          "id": "9b351049-5980-4356-89de-3434f3368415",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "37a6fb6870df6ac7d05756da46782711",
+          "role": "affected",
+          "type": "volume"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "91b1d63cec5d1fd78bda11e3830d6c4c",
+      "updated_at": 1796268791671143400,
+      "updated_at_ns": "1796268791671143402",
+      "work_ref": "pr215-p4-volume-1202"
+    },
+    {
+      "action": "volume_snapshot_restore",
+      "created_at": 1796268792974642400,
+      "created_at_ns": "1796268792974642382",
+      "next_action": {
+        "kind": "NONE"
+      },
+      "operation_id": "7290383c76b9a6ce5e01bcc0752da664",
+      "resources": [
+        {
+          "id": "37a6fb6870df6ac7d05756da46782711",
+          "role": "affected",
+          "type": "volume"
+        },
+        {
+          "id": "cfb91c3bf608ea2e0b659c2feb8d2770",
+          "role": "source",
+          "type": "volume_snapshot"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "d34529789f5d07e8d8227ce84914fe54",
+      "updated_at": 1796268793293713400,
+      "updated_at_ns": "1796268793293713501",
+      "work_ref": "pr215-p4-volume-1202"
+    },
+    {
+      "action": "volume_attach",
+      "box_uuid": "9b351049-5980-4356-89de-3434f3368415",
+      "created_at": 1796268794739689500,
+      "created_at_ns": "1796268794739689367",
+      "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+      "native_operation_id": "6e5e6535-ed93-4a0a-8ce4-c6f10ad85799",
+      "next_action": {
+        "kind": "NONE"
+      },
+      "operation_id": "6544d909cc2f48613068f2b15bc88757",
+      "resources": [
+        {
+          "id": "9b351049-5980-4356-89de-3434f3368415",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "37a6fb6870df6ac7d05756da46782711",
+          "role": "affected",
+          "type": "volume"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "5f5b8a647d5fa7b191a327471d914d25",
+      "updated_at": 1796268795524295200,
+      "updated_at_ns": "1796268795524295198",
+      "work_ref": "pr215-p4-volume-1202"
+    },
+    {
+      "action": "box_exec",
+      "box_uuid": "9b351049-5980-4356-89de-3434f3368415",
+      "created_at": 1796268797874102000,
+      "created_at_ns": "1796268797874102040",
+      "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+      "native_operation_id": "e490008f-d03e-4a7f-9270-4fe434726c2b",
+      "next_action": {
+        "kind": "READ_OUTPUT",
+        "operation_id": "37f1c802417d1f652738cbd0e8a63d7a",
+        "stream": "both",
+        "tool": "operation_output_get"
+      },
+      "operation_id": "37f1c802417d1f652738cbd0e8a63d7a",
+      "resources": [
+        {
+          "id": "9b351049-5980-4356-89de-3434f3368415",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "27fbe98b6334e72e55f9158d8fa728b6",
+      "updated_at": 1796268798303092500,
+      "updated_at_ns": "1796268798303092485",
+      "work_ref": "pr215-p4-volume-1202"
+    },
+    {
+      "action": "volume_detach",
+      "box_uuid": "9b351049-5980-4356-89de-3434f3368415",
+      "created_at": 1796268816917535200,
+      "created_at_ns": "1796268816917535189",
+      "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+      "native_operation_id": "3567dc0f-91b5-4ffe-9bbf-20e588a3ad4e",
+      "next_action": {
+        "kind": "NONE"
+      },
+      "operation_id": "2d19cd419e5be47e8c8fd59921e5c663",
+      "resources": [
+        {
+          "id": "9b351049-5980-4356-89de-3434f3368415",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "37a6fb6870df6ac7d05756da46782711",
+          "role": "affected",
+          "type": "volume"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "827f0d6689af376031af2df3b1a3cc36",
+      "updated_at": 1796268818400488200,
+      "updated_at_ns": "1796268818400488287",
+      "work_ref": "pr215-p4-volume-1202"
+    },
+    {
+      "action": "volume_snapshot_delete",
+      "created_at": 1796268819730748200,
+      "created_at_ns": "1796268819730748090",
+      "native_operation_id": "9308c5d9-a245-4078-ad14-6d013e7f5142",
+      "next_action": {
+        "kind": "NONE"
+      },
+      "operation_id": "09c0b9b7a4b5eb08112803e94928cd35",
+      "resources": [
+        {
+          "id": "37a6fb6870df6ac7d05756da46782711",
+          "role": "affected",
+          "type": "volume"
+        },
+        {
+          "id": "cfb91c3bf608ea2e0b659c2feb8d2770",
+          "role": "affected",
+          "type": "volume_snapshot"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "4590a75ebe75a6a282f7b9a52f0c07ee",
+      "updated_at": 1796268819998626800,
+      "updated_at_ns": "1796268819998626881",
+      "work_ref": "pr215-p4-volume-1202"
+    },
+    {
+      "action": "volume_update",
+      "created_at": 1796268821261827300,
+      "created_at_ns": "1796268821261827293",
+      "next_action": {
+        "kind": "NONE"
+      },
+      "operation_id": "68dc3c2318d2f6c360fa5033350e7f52",
+      "resources": [
+        {
+          "id": "37a6fb6870df6ac7d05756da46782711",
+          "role": "affected",
+          "type": "volume"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "f486786024402ec14ff2dc55b0836435",
+      "updated_at": 1796268821456807700,
+      "updated_at_ns": "1796268821456807623",
+      "work_ref": "pr215-p4-volume-1202"
+    },
+    {
+      "action": "volume_resize",
+      "created_at": 1796268823799198200,
+      "created_at_ns": "1796268823799198155",
+      "next_action": {
+        "kind": "NONE"
+      },
+      "operation_id": "657f2cbb14e6fa2ee761963728522309",
+      "resources": [
+        {
+          "id": "37a6fb6870df6ac7d05756da46782711",
+          "role": "affected",
+          "type": "volume"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "5bf321437e93e99293821fa9b24f9070",
+      "updated_at": 1796268824164517600,
+      "updated_at_ns": "1796268824164517732",
+      "work_ref": "pr215-p4-volume-1202"
+    },
+    {
+      "action": "volume_copy",
+      "created_at": 1796268825980641000,
+      "created_at_ns": "1796268825980640903",
+      "native_operation_id": "6656ebd2-c392-412e-84c4-604c5f97df1b",
+      "next_action": {
+        "kind": "NONE"
+      },
+      "operation_id": "fb9c33509a202c880b4da25668988d7d",
+      "resources": [
+        {
+          "id": "fb9c33509a202c880b4da25668988d7d",
+          "role": "created",
+          "type": "volume"
+        },
+        {
+          "id": "37a6fb6870df6ac7d05756da46782711",
+          "role": "source",
+          "type": "volume"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "da57dd428f35423df927f06acbbff43a",
+      "updated_at": 1796268827196433000,
+      "updated_at_ns": "1796268827196432796",
+      "volume_id": "fb9c33509a202c880b4da25668988d7d",
+      "work_ref": "pr215-p4-volume-1202"
+    },
+    {
+      "action": "volume_attach",
+      "box_uuid": "9b351049-5980-4356-89de-3434f3368415",
+      "created_at": 1796268843725595100,
+      "created_at_ns": "1796268843725595146",
+      "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+      "native_operation_id": "69d0e3e3-df93-4cce-970c-76e9b4fa52fa",
+      "next_action": {
+        "kind": "NONE"
+      },
+      "operation_id": "9ce5afda353670281a233260a5ce6ff8",
+      "resources": [
+        {
+          "id": "9b351049-5980-4356-89de-3434f3368415",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "fb9c33509a202c880b4da25668988d7d",
+          "role": "affected",
+          "type": "volume"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "010f9ef7d13501aa14c17962d9166b76",
+      "updated_at": 1796268844431504600,
+      "updated_at_ns": "1796268844431504683",
+      "work_ref": "pr215-p4-volume-1202"
+    },
+    {
+      "action": "box_exec",
+      "box_uuid": "9b351049-5980-4356-89de-3434f3368415",
+      "created_at": 1796268846647645400,
+      "created_at_ns": "1796268846647645545",
+      "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+      "native_operation_id": "903cb398-0dd4-484b-adc1-58c673726143",
+      "next_action": {
+        "kind": "READ_OUTPUT",
+        "operation_id": "d8755a4e2214f962782e255bf544bb8c",
+        "stream": "both",
+        "tool": "operation_output_get"
+      },
+      "operation_id": "d8755a4e2214f962782e255bf544bb8c",
+      "resources": [
+        {
+          "id": "9b351049-5980-4356-89de-3434f3368415",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "51a6cca672cd3bdd9be1943365520460",
+      "updated_at": 1796268847082921000,
+      "updated_at_ns": "1796268847082921043",
+      "work_ref": "pr215-p4-volume-1202"
+    },
+    {
+      "action": "volume_detach",
+      "box_uuid": "9b351049-5980-4356-89de-3434f3368415",
+      "created_at": 1796268849595287600,
+      "created_at_ns": "1796268849595287659",
+      "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+      "native_operation_id": "53d3ad2d-6a2b-460f-a70d-40b98ba97ca3",
+      "next_action": {
+        "kind": "NONE"
+      },
+      "operation_id": "63c574b4e0d0e1232d44fb66bf2177c0",
+      "resources": [
+        {
+          "id": "9b351049-5980-4356-89de-3434f3368415",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "fb9c33509a202c880b4da25668988d7d",
+          "role": "affected",
+          "type": "volume"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "d5cd2ed4fb1b7d2a56c6ac0c848f81f0",
+      "updated_at": 1796268850770266600,
+      "updated_at_ns": "1796268850770266732",
+      "work_ref": "pr215-p4-volume-1202"
+    },
+    {
+      "action": "volume_attach",
+      "box_uuid": "9b351049-5980-4356-89de-3434f3368415",
+      "created_at": 1796268852012062000,
+      "created_at_ns": "1796268852012061955",
+      "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+      "native_operation_id": "7fb79faf-7bf5-4e70-b201-e0c7e6887b0b",
+      "next_action": {
+        "kind": "NONE"
+      },
+      "operation_id": "1f86db6c64e4e9b1f2023a038be3ce5e",
+      "resources": [
+        {
+          "id": "9b351049-5980-4356-89de-3434f3368415",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "37a6fb6870df6ac7d05756da46782711",
+          "role": "affected",
+          "type": "volume"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "395a81ff76e0b8338aa0f45ca7cbf1ef",
+      "updated_at": 1796268852826983200,
+      "updated_at_ns": "1796268852826983220",
+      "work_ref": "pr215-p4-volume-1202"
+    },
+    {
+      "action": "box_exec",
+      "box_uuid": "9b351049-5980-4356-89de-3434f3368415",
+      "created_at": 1796268870982845400,
+      "created_at_ns": "1796268870982845315",
+      "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+      "native_operation_id": "c352d362-6459-45a2-a20a-17c12526547e",
+      "next_action": {
+        "kind": "READ_OUTPUT",
+        "operation_id": "2747f02a80a58ba8e50e3e749a89f5e8",
+        "stream": "both",
+        "tool": "operation_output_get"
+      },
+      "operation_id": "2747f02a80a58ba8e50e3e749a89f5e8",
+      "resources": [
+        {
+          "id": "9b351049-5980-4356-89de-3434f3368415",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "a9372052cfea7d85272c7a88414a699a",
+      "updated_at": 1796268871556222000,
+      "updated_at_ns": "1796268871556221986",
+      "work_ref": "pr215-p4-volume-1202"
+    },
+    {
+      "action": "volume_detach",
+      "box_uuid": "9b351049-5980-4356-89de-3434f3368415",
+      "created_at": 1796268872938182000,
+      "created_at_ns": "1796268872938182010",
+      "incarnation": "9b351049-5980-4356-89de-3434f3368415",
+      "native_operation_id": "81e287d9-394d-4357-9307-c3d10eef71c9",
+      "next_action": {
+        "kind": "NONE"
+      },
+      "operation_id": "1cbd868320a6812a953711b0b1c766f3",
+      "resources": [
+        {
+          "id": "9b351049-5980-4356-89de-3434f3368415",
+          "role": "affected",
+          "type": "box"
+        },
+        {
+          "id": "37a6fb6870df6ac7d05756da46782711",
+          "role": "affected",
+          "type": "volume"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "a6d3a7f8bd887230d95f8c775ee619f6",
+      "updated_at": 1796268873746080500,
+      "updated_at_ns": "1796268873746080388",
+      "work_ref": "pr215-p4-volume-1202"
+    },
+    {
+      "action": "volume_delete",
+      "created_at": 1796268874936556300,
+      "created_at_ns": "1796268874936556319",
+      "next_action": {
+        "kind": "NONE"
+      },
+      "operation_id": "6533b9af09bf7b18f807a0783ad371d3",
+      "resources": [
+        {
+          "id": "fb9c33509a202c880b4da25668988d7d",
+          "role": "affected",
+          "type": "volume"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "0bb5feccd3591eb07329010afe217750",
+      "updated_at": 1796268875239347200,
+      "updated_at_ns": "1796268875239347086",
+      "work_ref": "pr215-p4-volume-1202"
+    },
+    {
+      "action": "volume_delete",
+      "created_at": 1796268876336842800,
+      "created_at_ns": "1796268876336842699",
+      "next_action": {
+        "kind": "NONE"
+      },
+      "operation_id": "82bb538dc8e907b7570cd4424dff5247",
+      "resources": [
+        {
+          "id": "37a6fb6870df6ac7d05756da46782711",
+          "role": "affected",
+          "type": "volume"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "760d64274ca4925c880b9bb263188ce5",
+      "updated_at": 1796268876882398500,
+      "updated_at_ns": "1796268876882398488",
+      "work_ref": "pr215-p4-volume-1202"
+    }
+  ],
+  "complete": true
+}

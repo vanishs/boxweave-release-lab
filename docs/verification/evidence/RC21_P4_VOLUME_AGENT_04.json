@@ -1,0 +1,166 @@
+{
+  "run_id": "pr215-p4-volume-1202",
+  "environment": "L1 test2",
+  "records": [
+    {
+      "step": "volume-copy-attach",
+      "tool": "volume_apply",
+      "args": {
+        "action": "attach",
+        "volume_id": "fb9c33509a202c880b4da25668988d7d",
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "path": "/mnt/pr215-p4-volume-1202",
+        "readonly": false,
+        "idempotency_key": "pr215-p4-volume-1202-volume-copy-attach",
+        "work_ref": "pr215-p4-volume-1202"
+      },
+      "operation_id": "9ce5afda353670281a233260a5ce6ff8",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-copy-read",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "path": "/mnt/pr215-p4-volume-1202/marker",
+        "mode": "text"
+      },
+      "checks": [
+        {
+          "path": "/text",
+          "expected": "original\n",
+          "actual": "original\n"
+        },
+        {
+          "path": "/whole_file",
+          "expected": true,
+          "actual": true
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-copy-change",
+      "tool": "box_exec",
+      "args": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "argv": [
+          "sh",
+          "-c",
+          "mountpoint -q \"$1\" && printf 'copy-only\\n' > \"$1/marker\"",
+          "sh",
+          "/mnt/pr215-p4-volume-1202"
+        ],
+        "idempotency_key": "pr215-p4-volume-1202-volume-copy-change",
+        "work_ref": "pr215-p4-volume-1202"
+      },
+      "operation_id": "d8755a4e2214f962782e255bf544bb8c",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        },
+        {
+          "path": "/diagnostic/guest_exit_code",
+          "expected": 0,
+          "actual": 0
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-copy-read-changed",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "path": "/mnt/pr215-p4-volume-1202/marker",
+        "mode": "text"
+      },
+      "checks": [
+        {
+          "path": "/text",
+          "expected": "copy-only\n",
+          "actual": "copy-only\n"
+        },
+        {
+          "path": "/whole_file",
+          "expected": true,
+          "actual": true
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-copy-detach",
+      "tool": "volume_apply",
+      "args": {
+        "action": "detach",
+        "volume_id": "fb9c33509a202c880b4da25668988d7d",
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "idempotency_key": "pr215-p4-volume-1202-volume-copy-detach",
+        "work_ref": "pr215-p4-volume-1202"
+      },
+      "operation_id": "63c574b4e0d0e1232d44fb66bf2177c0",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-source-reattach",
+      "tool": "volume_apply",
+      "args": {
+        "action": "attach",
+        "volume_id": "37a6fb6870df6ac7d05756da46782711",
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "path": "/mnt/pr215-p4-volume-1202",
+        "readonly": true,
+        "idempotency_key": "pr215-p4-volume-1202-volume-source-reattach",
+        "work_ref": "pr215-p4-volume-1202"
+      },
+      "operation_id": "1f86db6c64e4e9b1f2023a038be3ce5e",
+      "checks": [
+        {
+          "path": "/operation/state",
+          "expected": "SUCCEEDED",
+          "actual": "SUCCEEDED"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "step": "volume-source-independent",
+      "tool": "box_file_read",
+      "args": {
+        "box_id": "9b351049-5980-4356-89de-3434f3368415",
+        "path": "/mnt/pr215-p4-volume-1202/marker",
+        "mode": "text"
+      },
+      "checks": [
+        {
+          "path": "/text",
+          "expected": "original\n",
+          "actual": "original\n"
+        },
+        {
+          "path": "/whole_file",
+          "expected": true,
+          "actual": true
+        }
+      ],
+      "verdict": "PASS"
+    }
+  ]
+}

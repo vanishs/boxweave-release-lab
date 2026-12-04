@@ -1,0 +1,468 @@
+{
+  "schema_version": 1,
+  "scope": "REVIEWED_PRIMARY_SELECTORS_AND_SELECTED_BOUNDARIES_NOT_EXHAUSTIVE_PARAMETER_CARTESIAN_PRODUCT",
+  "sources": [
+    "docs/design/MCP_TOOLS.md",
+    "docs/design/MCP_TOOL_CONTRACTS.md",
+    "internal/control"
+  ],
+  "tools": {
+    "artifact_apply": [
+      "begin",
+      "chunk",
+      "commit",
+      "abort",
+      "delete",
+      "from_file"
+    ],
+    "artifact_read": [
+      "list",
+      "detail",
+      "read"
+    ],
+    "box_activity_get": [
+      "overview",
+      "issues",
+      "evidence",
+      "native_network"
+    ],
+    "box_backup_apply": [
+      "create",
+      "export",
+      "delete"
+    ],
+    "box_clone": [
+      "default"
+    ],
+    "box_create": [
+      "default"
+    ],
+    "box_delete": [
+      "default"
+    ],
+    "box_exec": [
+      "default"
+    ],
+    "box_file_apply": [
+      "create",
+      "mkdir",
+      "batch_create",
+      "replace",
+      "delete"
+    ],
+    "box_file_list": [
+      "list",
+      "stat",
+      "tree",
+      "batch_stat"
+    ],
+    "box_file_read": [
+      "bytes",
+      "text",
+      "lines",
+      "head",
+      "tail",
+      "digest",
+      "batch",
+      "preview"
+    ],
+    "box_file_search": [
+      "filename",
+      "text",
+      "regex"
+    ],
+    "box_file_transfer": [
+      "copy",
+      "from_artifact",
+      "begin",
+      "chunk",
+      "commit",
+      "abort"
+    ],
+    "box_get": [
+      "basic",
+      "detail",
+      "include",
+      "metrics",
+      "snapshots",
+      "backups"
+    ],
+    "box_import": [
+      "default"
+    ],
+    "box_list": [
+      "page",
+      "name",
+      "status",
+      "ids"
+    ],
+    "box_log_read": [
+      "list",
+      "instance",
+      "console"
+    ],
+    "box_peer_set": [
+      "allow",
+      "revoke"
+    ],
+    "box_rebuild": [
+      "default"
+    ],
+    "box_snapshot_apply": [
+      "create",
+      "update",
+      "restore",
+      "delete"
+    ],
+    "box_start": [
+      "start",
+      "restart"
+    ],
+    "box_stop": [
+      "default"
+    ],
+    "box_update": [
+      "default"
+    ],
+    "box_wait_ready": [
+      "default"
+    ],
+    "host_status": [
+      "default"
+    ],
+    "image_apply": [
+      "publish",
+      "promote",
+      "export",
+      "import",
+      "delete",
+      "alias"
+    ],
+    "image_list": [
+      "catalog",
+      "owned",
+      "detail"
+    ],
+    "operation_cancel": [
+      "default"
+    ],
+    "operation_get": [
+      "single",
+      "batch"
+    ],
+    "operation_list": [
+      "default"
+    ],
+    "operation_output_get": [
+      "stdout",
+      "stderr",
+      "both"
+    ],
+    "operation_recover": [
+      "inspect",
+      "reconcile",
+      "gc_release_plan",
+      "gc_release_apply",
+      "project_repair_plan",
+      "project_repair_apply",
+      "discard_create_plan",
+      "discard_create_apply"
+    ],
+    "port_forward_create": [
+      "tcp",
+      "udp"
+    ],
+    "port_forward_delete": [
+      "default"
+    ],
+    "port_forward_list": [
+      "default"
+    ],
+    "volume_apply": [
+      "create",
+      "copy",
+      "resize",
+      "update",
+      "attach",
+      "detach",
+      "delete",
+      "snapshot_create",
+      "snapshot_update",
+      "snapshot_restore",
+      "snapshot_delete"
+    ],
+    "volume_list": [
+      "list",
+      "detail",
+      "attachments",
+      "usage",
+      "snapshots"
+    ]
+  },
+  "negative_only": [
+    "box_file_apply:replace",
+    "box_file_apply:delete"
+  ],
+  "boundaries": [
+    {
+      "id": "idempotency-exact-replay",
+      "witness_steps": [
+        "exec-idempotency#duplicate"
+      ]
+    },
+    {
+      "id": "idempotency-conflict",
+      "witness_steps": [
+        "exec-idempotency#conflict"
+      ]
+    },
+    {
+      "id": "terminal-cancel-refusal",
+      "witness_steps": [
+        "lifecycle-observation#cancel-terminal"
+      ]
+    },
+    {
+      "id": "readonly-volume-attach",
+      "witness_steps": [
+        "volume-deep#volume-attach-restored-ro",
+        "volume-baseline#attach-ro"
+      ]
+    },
+    {
+      "id": "volume-grow",
+      "witness_steps": [
+        "volume-deep#volume-resize-grow"
+      ]
+    },
+    {
+      "id": "volume-copy-independence",
+      "witness_steps": [
+        "volume-deep#volume-source-independent"
+      ]
+    },
+    {
+      "id": "file-batch-create",
+      "witness_steps": [
+        "filesystem-deep#batch-create"
+      ]
+    },
+    {
+      "id": "file-partial-byte-range",
+      "witness_steps": [
+        "filesystem-deep#partial-bytes"
+      ]
+    },
+    {
+      "id": "file-invalid-utf8-refusal",
+      "witness_steps": [
+        "filesystem-deep#invalid-text"
+      ]
+    },
+    {
+      "id": "file-preview-no-effect",
+      "witness_steps": [
+        "filesystem-deep#unchanged"
+      ]
+    },
+    {
+      "id": "staged-transfer-prefix",
+      "witness_steps": [
+        "filesystem-staged-transfer#prefix3"
+      ]
+    },
+    {
+      "id": "staged-transfer-abort",
+      "witness_steps": [
+        "filesystem-staged-transfer#aborted-state"
+      ]
+    },
+    {
+      "id": "file-exclusive-copy-refusal",
+      "witness_steps": [
+        "filesystem-cross-box-copy#exclusive"
+      ]
+    },
+    {
+      "id": "exec-both-stream-offsets",
+      "witness_steps": [
+        "operation-restart-streams#both-offsets"
+      ]
+    },
+    {
+      "id": "exec-stderr-tail",
+      "witness_steps": [
+        "operation-restart-streams#stderr-tail"
+      ]
+    },
+    {
+      "id": "exec-binary-fallback",
+      "witness_steps": [
+        "operation-restart-streams#binary-fallback"
+      ]
+    },
+    {
+      "id": "restart-data-persistence",
+      "witness_steps": [
+        "operation-restart-streams#persist"
+      ]
+    },
+    {
+      "id": "box-explicit-id-read",
+      "witness_steps": [
+        "lifecycle-observation#list-exact"
+      ]
+    },
+    {
+      "id": "box-selected-sections",
+      "witness_steps": [
+        "lifecycle-observation#sections"
+      ]
+    },
+    {
+      "id": "ipv4-default-deny",
+      "witness_steps": [
+        "peer-forward-baseline#deny"
+      ]
+    },
+    {
+      "id": "ipv4-grant-packet",
+      "witness_steps": [
+        "peer-forward-baseline#request-output"
+      ]
+    },
+    {
+      "id": "ipv4-revoke-denial",
+      "witness_steps": [
+        "peer-forward-baseline#deny-after"
+      ]
+    },
+    {
+      "id": "ipv6-default-deny",
+      "witness_steps": [
+        "peer-ipv6-packet#deny"
+      ]
+    },
+    {
+      "id": "ipv6-grant-packet",
+      "witness_steps": [
+        "peer-ipv6-packet#request-output"
+      ]
+    },
+    {
+      "id": "ipv6-revoke-denial",
+      "witness_steps": [
+        "peer-ipv6-packet#deny-after"
+      ]
+    },
+    {
+      "id": "artifact-full-digest",
+      "witness_steps": [
+        "artifact-staging-lifecycle#stage-bytes"
+      ]
+    },
+    {
+      "id": "artifact-prefix",
+      "witness_steps": [
+        "artifact-staging-lifecycle#stage-prefix"
+      ]
+    },
+    {
+      "id": "artifact-abort",
+      "witness_steps": [
+        "artifact-staging-lifecycle#stage-abort"
+      ]
+    },
+    {
+      "id": "project-review-no-observed-change",
+      "witness_steps": [
+        "project-review-clean#after"
+      ]
+    },
+    {
+      "id": "native-inventory-nonatomic",
+      "witness_steps": [
+        "inventory-readonly#inventory-network"
+      ]
+    },
+    {
+      "id": "file-64k-boundary",
+      "witness_steps": []
+    },
+    {
+      "id": "file-conditional-replace-delete-refusal",
+      "witness_steps": []
+    },
+    {
+      "id": "exec-max-argv-env-boundaries",
+      "witness_steps": []
+    },
+    {
+      "id": "resource-link-wire-omitted-false-true",
+      "witness_steps": []
+    },
+    {
+      "id": "box-list-cursor-status-filter",
+      "witness_steps": []
+    },
+    {
+      "id": "operation-batch-found-absent",
+      "witness_steps": [
+        "artifact-staging-lifecycle#stage-operation-batch"
+      ]
+    },
+    {
+      "id": "udp-external-packet",
+      "witness_steps": []
+    },
+    {
+      "id": "queued-cancel-no-dispatch",
+      "witness_steps": []
+    },
+    {
+      "id": "physical-storage-quota",
+      "witness_steps": []
+    },
+    {
+      "id": "oauth-refresh-revocation",
+      "witness_steps": []
+    },
+    {
+      "id": "crash-unknown-no-replay",
+      "witness_steps": []
+    },
+    {
+      "id": "reviewed-recovery-apply",
+      "witness_steps": []
+    },
+    {
+      "id": "artifact-max-size-and-range-boundaries",
+      "witness_steps": []
+    },
+    {
+      "id": "box-native-full-and-point-metrics",
+      "witness_steps": [
+        "fixture-observations#fixture-detail",
+        "fixture-observations#fixture-metrics"
+      ]
+    },
+    {
+      "id": "batch-stat-ordered",
+      "witness_steps": [
+        "fixture-observations#fixture-batch-stat"
+      ]
+    },
+    {
+      "id": "volume-observed-usage-not-quota",
+      "witness_steps": [
+        "fixture-observations#fixture-volume-usage"
+      ]
+    },
+    {
+      "id": "snapshot-expiry-update-readback",
+      "witness_steps": [
+        "snapshot-expiry#expiry-readback"
+      ]
+    }
+  ]
+}

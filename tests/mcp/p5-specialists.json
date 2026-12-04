@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "id": "p5-specialist-evidence",
+  "purpose": "Index historical native CI witnesses for the P5 capability crosswalk; not a run-many scenario or release gate. Exact candidate and prior-source evidence are separate.",
+  "lanes": [
+    {
+      "id": "queued-cancel",
+      "job_id": 143911476502,
+      "run_id": 47006086030,
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "job_name": "installed-lifecycle (scoped-s2-native)",
+      "kind": "HOSTED_NATIVE_MCP",
+      "requirements": [
+        "S2_NATIVE_QUEUED_UNDISPATCHED_CANCEL_NO_NATIVE_EFFECT=PASS",
+        "S2_NATIVE_EXEC_UNSUPPORTED_CANCEL_TRUTHFUL=PASS",
+        "S2_NATIVE_CANCELLED_LONG_POLL_IS_READ_ONLY=PASS"
+      ]
+    },
+    {
+      "id": "physical-quota",
+      "job_id": 143911476767,
+      "run_id": 47006086030,
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "job_name": "installed-lifecycle (scoped-physical-quota)",
+      "kind": "HOSTED_NATIVE_MCP_AND_KERNEL",
+      "requirements": [
+        "S2_MCP_QUOTA_NEAR_LIMIT_SAFE_MOUNT=PASS",
+        "S2_MCP_REAL_GUEST_QUOTA_ORIGINAL_RECEIPT_OUTPUT_EXIT_ONE=PASS",
+        "S2_MCP_NATIVE_OUTPUT_404_TYPED_WITHOUT_FALSE_EXPIRY=PASS",
+        "P1B_SCOPED_QUOTA_FIXED_LEDGER_AND_NATIVE_ABSENCE=PASS",
+        "P1B_SCOPED_INDEPENDENT_EDQUOT_REAL_KERNEL_REFUSAL=PASS",
+        "P1B_SCOPED_DIRECT_QUOTA_FIXED_LEDGER_AND_NATIVE_ABSENCE=PASS",
+        "S2_NATIVE_GUEST_QUOTA_SPACE_RECOVERED_AND_FIXTURE_REMOVED=PASS"
+      ]
+    },
+    {
+      "id": "noquota",
+      "job_id": 143911477282,
+      "run_id": 47006086030,
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "job_name": "installed-lifecycle (scoped-noquota)",
+      "kind": "HOSTED_NATIVE_MCP",
+      "requirements": [
+        "P1B_SCOPED_NOQUOTA_SEPARATE_EXT4_NO_PROJECT_QUOTA=PASS",
+        "P1B_SCOPED_NOQUOTA_INSTALLED_ROOT_AND_RESTRICTED_WARNING=PASS",
+        "P1B_SCOPED_NOQUOTA_INSTALLED_LIFECYCLE_NATIVE_ABSENCE=PASS"
+      ]
+    },
+    {
+      "id": "auth-races",
+      "job_id": 143911477121,
+      "run_id": 47006086030,
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "job_name": "installed-lifecycle (scoped-auth-races)",
+      "kind": "HOSTED_NATIVE_MCP",
+      "requirements": [
+        "S2_P1_INSTALLED_OPERATION_LIST_POST_QUERY_PRE_RESPONSE_REVOKED_NO_LEAK=PASS",
+        "S2_P1_INSTALLED_OPERATION_LIST_POST_QUERY_PRE_RESPONSE_EXPIRED_NO_LEAK=PASS",
+        "S2_P1_FOUR_REAL_MCP_NATIVE_PRIVATE_READ_BEARER_REVOKE_NO_LEAK=PASS",
+        "S2_P1_FOUR_REAL_MCP_NATIVE_PRIVATE_READ_BEARER_EXPIRY_NO_LEAK=PASS",
+        "S2_P2_REAL_NATIVE_RECORDED_STDOUT_STALLED_CLIENT_DISCONNECT_RECOVER=PASS",
+        "S2_P2_STALLED_NATIVE_OUTPUT_CANCEL_NO_NATIVE_CHANGE=PASS",
+        "P1B_SCOPED_AUTH_FIXED_LEDGER_NATIVE_ABSENCE=PASS",
+        "S2_P1_REAL_INSTALLED_MCP_STATUS_CHANGED_DURING_SIGNED_CURSOR=PASS",
+        "S2_P1_INSTALLED_INFLIGHT_BEARER_REVOCATION_AND_EXPIRY=PASS"
+      ]
+    },
+    {
+      "id": "sdk-oauth",
+      "job_id": 143911476843,
+      "run_id": 47006086030,
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "job_name": "installed-lifecycle (scoped-sdk-compat)",
+      "kind": "HOSTED_NATIVE_MCP",
+      "requirements": [
+        "P1B_SCOPED_OLD_SDK_PINNED_1_6_1=PASS",
+        "S2_P1_PREVIOUS_OFFICIAL_MCP_SDK_LEGACY_PROTOCOL_16_TOOLS_NO_NATIVE_EFFECT=PASS",
+        "S2_P1_PREVIOUS_OFFICIAL_MCP_SDK_NATIVE_CREATE_UPDATE_EXEC_DELETE=PASS",
+        "P1B_SCOPED_OLD_SDK_FIXED_LEDGER_NATIVE_ABSENCE=PASS",
+        "S4_A_REAL_INSTALLED_OAUTH_REFRESH_GRANT_REPLAY_ONCE=PASS",
+        "S4_A_INSTALLED_OAUTH_REVOKED_GRANT_MANUAL_NO_ADMISSION=PASS",
+        "S4_A_INDEPENDENT_GUEST_ONE_EFFECT=PASS",
+        "P1B_SCOPED_OAUTH_FIXED_LEDGER=PASS"
+      ]
+    },
+    {
+      "id": "native-overlap",
+      "job_id": 143911476763,
+      "run_id": 47006086030,
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "job_name": "installed-lifecycle (scoped-overlap)",
+      "kind": "HOSTED_NATIVE_FAULT",
+      "requirements": [
+        "S4_A_NATIVE_UUID_PREATOMIC_INDEPENDENT_INCUS_CONFIRM=PASS",
+        "S4_A_REAL_NATIVE_PREATOMIC_TWELVE_SDK_DELETE_REFUSED=PASS",
+        "S4_A_REAL_NATIVE_OVERLAP_ATOMIC_CREATE_DELETE_TOMBSTONE=PASS",
+        "S4_A_REAL_NATIVE_PREATOMIC_CONCURRENT_DELETE_FULL_LIFECYCLE=PASS",
+        "P1B_SCOPED_PREATOMIC_OVERLAP_FIXED_LEDGER=PASS"
+      ]
+    },
+    {
+      "id": "exec-crash",
+      "job_id": 143911476894,
+      "run_id": 47006086030,
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "job_name": "installed-lifecycle (scoped-exec-crash)",
+      "kind": "HOSTED_NATIVE_FAULT",
+      "requirements": [
+        "S2_NATIVE_CRASH_DISPATCHED_ORIGINAL_RECEIPT=PASS",
+        "S2_NATIVE_EXACT_SERVICE_PROCESS_KILLED=PASS",
+        "S2_NATIVE_COMPLETED_OUTPUT_AFTER_SQLITE_RESTART=PASS",
+        "S2_NATIVE_PROCESS_KILL_UNKNOWN_REPLAY_DENIED=PASS",
+        "S2_NATIVE_CRASH_ORIGINAL_GUEST_EFFECT_EXACTLY_ONCE=PASS"
+      ]
+    },
+    {
+      "id": "create-wal-before",
+      "job_id": 143911477223,
+      "run_id": 47006086030,
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "job_name": "installed-lifecycle (scoped-create-wal-before)",
+      "kind": "HOSTED_NATIVE_FAULT",
+      "requirements": [
+        "P1B_SCOPED_WAL_EXACT_CONTROLLER_CUT=PASS create-before",
+        "P1B_SCOPED_WAL_SQLITE_NATIVE_CROSSCHECK=PASS create-before SUCCEEDED",
+        "P1B_SCOPED_INSTALLED_WAL_CUT=PASS create-before"
+      ]
+    },
+    {
+      "id": "create-wal-after",
+      "job_id": 143911476811,
+      "run_id": 47006086030,
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "job_name": "installed-lifecycle (scoped-create-wal-after)",
+      "kind": "HOSTED_NATIVE_FAULT",
+      "requirements": [
+        "P1B_SCOPED_WAL_EXACT_CONTROLLER_CUT=PASS create-after",
+        "P1B_SCOPED_WAL_SQLITE_NATIVE_CROSSCHECK=PASS create-after SUCCEEDED",
+        "P1B_SCOPED_INSTALLED_WAL_CUT=PASS create-after"
+      ]
+    },
+    {
+      "id": "delete-wal-before",
+      "job_id": 143911477115,
+      "run_id": 47006086030,
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "job_name": "installed-lifecycle (scoped-delete-wal-before)",
+      "kind": "HOSTED_NATIVE_FAULT",
+      "requirements": [
+        "P1B_SCOPED_WAL_EXACT_CONTROLLER_CUT=PASS delete-before",
+        "P1B_SCOPED_WAL_SQLITE_NATIVE_CROSSCHECK=PASS delete-before SUCCEEDED",
+        "P1B_SCOPED_INSTALLED_WAL_CUT=PASS delete-before"
+      ]
+    },
+    {
+      "id": "delete-wal-after",
+      "job_id": 143911476826,
+      "run_id": 47006086030,
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "job_name": "installed-lifecycle (scoped-delete-wal-after)",
+      "kind": "HOSTED_NATIVE_FAULT",
+      "requirements": [
+        "P1B_SCOPED_WAL_EXACT_CONTROLLER_CUT=PASS delete-after",
+        "P1B_SCOPED_WAL_SQLITE_NATIVE_CROSSCHECK=PASS delete-after SUCCEEDED",
+        "P1B_SCOPED_INSTALLED_WAL_CUT=PASS delete-after"
+      ]
+    },
+    {
+      "id": "exec-wal-before",
+      "job_id": 143911477001,
+      "run_id": 47006086030,
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "job_name": "installed-lifecycle (scoped-exec-wal-before)",
+      "kind": "HOSTED_NATIVE_FAULT",
+      "requirements": [
+        "P1B_SCOPED_WAL_EXACT_CONTROLLER_CUT=PASS exec-before",
+        "P1B_SCOPED_WAL_SQLITE_NATIVE_CROSSCHECK=PASS exec-before SUCCEEDED",
+        "P1B_SCOPED_INSTALLED_WAL_CUT=PASS exec-before"
+      ]
+    },
+    {
+      "id": "exec-wal-after",
+      "job_id": 143911476778,
+      "run_id": 47006086030,
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "job_name": "installed-lifecycle (scoped-exec-wal-after)",
+      "kind": "HOSTED_NATIVE_FAULT",
+      "requirements": [
+        "P1B_SCOPED_WAL_EXACT_CONTROLLER_CUT=PASS exec-after",
+        "P1B_SCOPED_WAL_SQLITE_NATIVE_CROSSCHECK=PASS exec-after SUCCEEDED",
+        "P1B_SCOPED_INSTALLED_WAL_CUT=PASS exec-after"
+      ]
+    },
+    {
+      "id": "update-wal-before",
+      "job_id": 143911476873,
+      "run_id": 47006086030,
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "job_name": "installed-lifecycle (scoped-update-ack-wal-before)",
+      "kind": "HOSTED_NATIVE_FAULT",
+      "requirements": [
+        "P1B_SCOPED_UPDATE_NATIVE_ACK_WAL_CUT=PASS before",
+        "S2_P0_REAL_NATIVE_SQLITE_CRASH_UNKNOWN_REPLAY_AND_CONCURRENT_READS=PASS",
+        "P1B_SCOPED_UPDATE_NATIVE_ACK_WAL_RESTART_RETAINED=PASS before"
+      ]
+    },
+    {
+      "id": "update-wal-after",
+      "job_id": 143911477409,
+      "run_id": 47006086030,
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "job_name": "installed-lifecycle (scoped-update-ack-wal-after)",
+      "kind": "HOSTED_NATIVE_FAULT",
+      "requirements": [
+        "P1B_SCOPED_UPDATE_NATIVE_ACK_WAL_CUT=PASS after",
+        "S2_P0_REAL_NATIVE_SQLITE_CRASH_UNKNOWN_REPLAY_AND_CONCURRENT_READS=PASS",
+        "P1B_SCOPED_UPDATE_NATIVE_ACK_WAL_RESTART_RETAINED=PASS after"
+      ]
+    },
+    {
+      "id": "update-transport",
+      "job_id": 143911476846,
+      "run_id": 47006086030,
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "job_name": "installed-lifecycle (scoped-update-transport)",
+      "kind": "HOSTED_NATIVE_FAULT",
+      "requirements": [
+        "P1B_SCOPED_UPDATE_TRANSPORT=PASS etag",
+        "P1B_SCOPED_UPDATE_TRANSPORT=PASS ack",
+        "P1B_SCOPED_UPDATE_TRANSPORT=PASS postread"
+      ]
+    },
+    {
+      "id": "stop-ack",
+      "job_id": 143911476806,
+      "run_id": 47006086030,
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "job_name": "installed-lifecycle (scoped-stop-ack)",
+      "kind": "HOSTED_NATIVE_FAULT",
+      "requirements": [
+        "S2_P1_NATIVE_STOP_LOST_ACK_BEFORE_RESTART_UNKNOWN=PASS",
+        "P1B_SCOPED_STOP_202_NATIVE_STOPPED_EXACT_UUID=PASS",
+        "S2_P1_NATIVE_STOP_LOST_ACK_RESTART_UNKNOWN_NO_REPLAY=PASS",
+        "P1B_SCOPED_STOP_ACK_FIXED_LEDGER_RESTART_RETAINED_UNKNOWN=PASS"
+      ]
+    },
+    {
+      "id": "malformed-exec",
+      "job_id": 143911476642,
+      "run_id": 47006086030,
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "job_name": "installed-lifecycle (scoped-malformed-exec)",
+      "kind": "HOSTED_NATIVE_FAULT",
+      "requirements": [
+        "S2_P2_REAL_INCUS_MALFORMED_FINAL_EXEC_RETURN_UNKNOWN_NO_RETRY=PASS",
+        "S2_P2_REAL_GUEST_MUTATION_EXACTLY_ONCE_AFTER_MALFORMED_RESPONSE=PASS",
+        "S2_P2_REAL_MALFORMED_EXEC_SAME_SQLITE_RESTART_NO_REDISPATCH=PASS",
+        "P1B_SCOPED_MALFORMED_EXEC_FIXED_LEDGER_RESTART_RETAINED_UNKNOWN=PASS"
+      ]
+    },
+    {
+      "id": "offline-retirement-original",
+      "job_id": 143911477018,
+      "run_id": 47006086030,
+      "head": "32bb92b5460313d53e1288cf03b59c53355af745",
+      "job_name": "installed-lifecycle (scoped-offline-original)",
+      "kind": "HOSTED_NATIVE_CLI",
+      "requirements": [
+        "P2_R3_SCOPED_OFFLINE_ACTIVE_REFUSED=PASS",
+        "P2_R3_SCOPED_OFFLINE_EXACT_UNKNOWN_REVIEW=PASS",
+        "P2_R3_SCOPED_OFFLINE_ARCHIVED_UNKNOWN_UNCHANGED=PASS",
+        "P2_R3_SCOPED_OFFLINE_NATIVE_RETIRED=PASS",
+        "P2_R3_SCOPED_OFFLINE_FOREIGN_UNCHANGED=PASS",
+        "P2_R3_SCOPED_OFFLINE_POSTNATIVE_RESUMED=PASS"
+      ]
+    },
+    {
+      "id": "reviewed-recovery-local",
+      "job_id": 143854021859,
+      "run_id": 46989983293,
+      "head": "a07eae3a2074f7ab70eadc62bf1c7757adf0147f",
+      "job_name": "installed-lifecycle (scoped-pr211-local)",
+      "kind": "PRIOR_HOSTED_NATIVE_CLI",
+      "requirements": [
+        "PR211_LOCAL_BASELINE=PASS",
+        "PR211_DISCARD_PRESENT=PASS",
+        "PR211_DISCARD_ABSENT=PASS",
+        "PR211_OFFLINE_PROJECT_REPAIR_AND_DISCARD=PASS",
+        "PR211_DISCARD_INTERRUPTED_COMMIT=PASS",
+        "PR211_SUITE_LOCAL=PASS"
+      ]
+    },
+    {
+      "id": "reviewed-recovery-mcp",
+      "job_id": 143854021951,
+      "run_id": 46989983293,
+      "head": "a07eae3a2074f7ab70eadc62bf1c7757adf0147f",
+      "job_name": "installed-lifecycle (scoped-pr211-mcp)",
+      "kind": "PRIOR_HOSTED_NATIVE_MCP_FAULT",
+      "requirements": [
+        "PR211_MCP_BASELINE=PASS",
+        "PR211_MCP_PROJECT_STALE_REVIEW=PASS",
+        "PR211_MCP_PROJECT_REPAIR_APPLY=PASS",
+        "PR211_MCP_DISCARD_CLIENT_RECONNECT=PASS",
+        "PR211_PROJECT_VERIFIED_BEFORE_SETTLEMENT=PASS",
+        "PR211_MCP_PROJECT_REPAIR_RESTART_RESUME=PASS",
+        "PR211_DISCARD_INTERRUPTED_COMMIT=PASS",
+        "PR211_REVOKED_ACTOR_OFFLINE_PROJECT_POLICY_REPAIRED=PASS",
+        "PR211_REVOKED_ACTOR_OFFLINE_DISCARDED=PASS",
+        "PR211_SUITE_MCP=PASS"
+      ]
+    },
+    {
+      "id": "automatic-recovery",
+      "job_id": 143854021978,
+      "run_id": 46989983293,
+      "head": "a07eae3a2074f7ab70eadc62bf1c7757adf0147f",
+      "job_name": "installed-lifecycle (scoped-pr211-automatic)",
+      "kind": "PRIOR_HOSTED_NATIVE_MCP",
+      "requirements": [
+        "PR211_AUTOMATIC_EXEC_NO_REPLAY=PASS",
+        "PR211_INDEPENDENT_MCP_OPERATIONS=PASS",
+        "PR211_DISCARD_INDEPENDENT=PASS",
+        "PR211_NEW_CREATE_AFTER_DISCARD=PASS",
+        "PR211_SUITE_AUTOMATIC=PASS"
+      ]
+    }
+  ]
+}

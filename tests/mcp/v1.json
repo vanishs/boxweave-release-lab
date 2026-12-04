@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "scenarios": [
+    {
+      "id": "filesystem-artifact-roundtrip",
+      "path": "scenarios/filesystem-artifact.json",
+      "tags": [
+        "native",
+        "file",
+        "artifact"
+      ]
+    },
+    {
+      "id": "exec-idempotency",
+      "path": "scenarios/exec-idempotency.json",
+      "tags": [
+        "native",
+        "exec",
+        "negative"
+      ]
+    },
+    {
+      "id": "lifecycle-observation",
+      "path": "scenarios/lifecycle-observation.json",
+      "tags": [
+        "native",
+        "lifecycle",
+        "operations"
+      ]
+    },
+    {
+      "id": "filesystem-browse",
+      "path": "scenarios/filesystem-browse.json",
+      "tags": [
+        "native",
+        "file"
+      ]
+    },
+    {
+      "id": "volume-baseline",
+      "path": "scenarios/volume-baseline.json",
+      "tags": [
+        "native",
+        "volume"
+      ]
+    },
+    {
+      "id": "peer-forward-baseline",
+      "path": "scenarios/peer-forward-baseline.json",
+      "tags": [
+        "native",
+        "network"
+      ]
+    },
+    {
+      "id": "archive-baseline",
+      "path": "scenarios/archive-baseline.json",
+      "tags": [
+        "native",
+        "archive",
+        "image"
+      ]
+    }
+  ]
+}

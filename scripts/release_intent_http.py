@@ -32,23 +32,24 @@ class RequestFailed(RuntimeError):
 
 
 class Transport:
-    def __init__(self, token, *, repository=PRODUCTION):
+    def __init__(self, token, *, repository=PRODUCTION, installation=False):
         policy.require(isinstance(token, str) and bool(token) and not any(c.isspace() for c in token),
                        "missing scoped GitHub credential")
         policy.require(isinstance(repository,Repository),"invalid repository adapter")
         self.repository=repository
+        self.installation=repository.isolated or installation is True
         self._write_verified=False
         self._token = token
         self._opener = urllib.request.build_opener(NoRedirect)
 
     def _request(self, method, path, data=None, query=None):
-        allowed = ((method == "GET" and (path == "" or READ.fullmatch(path) or (self.repository.isolated and path == "@installation/repositories")))
+        allowed = ((method == "GET" and (path == "" or READ.fullmatch(path) or (self.installation and path == "@installation/repositories")))
                    or (method == "POST" and path in POST)
                    or (method == "PUT" and PUT.fullmatch(path))
                    or (method == "PATCH" and path == "git/refs/heads/release-intent-journal"))
         policy.require(allowed, "unsupported release preparation endpoint")
-        if method!="GET" and self.repository.isolated:
-            policy.require(self._write_verified,"isolated scoped write access not established")
+        if method!="GET" and self.installation:
+            policy.require(self._write_verified,"installation scoped write access not established")
         url = ("https://api.github.com/installation/repositories" if path == "@installation/repositories"
                else self.repository.api + path if path else self.repository.api.rstrip("/"))
         if query:
@@ -74,23 +75,23 @@ class Transport:
         return self._request("GET", path)
 
     def verify_installation_scope(self):
-        policy.require(self.repository.isolated,"isolated installation scope only")
+        policy.require(self.installation,"installation scope only")
         repo=self.get("")
         self.repository.verify(repo)
         permissions=repo.get("permissions",{})
         policy.require(isinstance(permissions,dict),"invalid repository permissions metadata")
-        print("FIXTURE_REPO_PREFLIGHT identity_matches=True",
+        print("APP_REPO_PREFLIGHT identity_matches=True",
               "push_field="+("absent" if "push" not in permissions else str(permissions["push"] is True)))
         scope=self._request("GET","@installation/repositories",query={"per_page":100,"page":1})
         repos=scope.get("repositories")
         policy.require(scope.get("total_count")==1 and isinstance(repos,list) and len(repos)==1,
-                       "fixture token must be scoped to exactly one repository")
+                       "installation token must be scoped to exactly one repository")
         self.repository.verify(repos[0])
-        print("FIXTURE_INSTALLATION_SCOPE_VERIFIED")
+        print("APP_INSTALLATION_SCOPE_VERIFIED")
 
     def require_write_access(self):
         self._write_verified=False
-        if not self.repository.isolated:
+        if not self.installation:
             self.repository.verify(self.get(""),write=True)
         else:
             # Generic repository permissions.push describes a different
@@ -104,11 +105,15 @@ class Transport:
             self._write_verified=True
             try:
                 result=self.post("git/blobs",{"content":content,"encoding":"utf-8"})
-                policy.require(result.get("sha")==expected,"fixture Contents write proof mismatch")
+                policy.require(result.get("sha")==expected,"installation Contents write proof mismatch")
             finally:
                 self._write_verified=False
-            print("FIXTURE_CONTENTS_WRITE_VERIFIED; PR authorization still to be tested")
+            print("APP_CONTENTS_WRITE_VERIFIED; PR authorization still to be tested")
         self._write_verified=True
+
+    def require_installation_proof(self):
+        policy.require(self.installation and self._write_verified,
+                       "scoped installation Contents write proof unavailable")
 
     def pages(self, path, collection=None, **query):
         result = []

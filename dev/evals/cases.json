@@ -1,0 +1,625 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "installer-context",
+      "kind": "context",
+      "paths": [
+        "internal/install"
+      ],
+      "query": "",
+      "expected_ids": [
+        "knowledge.maintenance",
+        "module.install"
+      ]
+    },
+    {
+      "id": "old-cancelled-current-success",
+      "kind": "ci",
+      "repository": "owner/repo",
+      "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "snapshot": {
+        "schema_version": 1,
+        "repository": "owner/repo",
+        "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runs": [
+          {
+            "id": 1,
+            "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "event": "pull_request",
+            "path": ".github/workflows/quality-gate.yml",
+            "status": "completed",
+            "conclusion": "cancelled"
+          },
+          {
+            "id": 2,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "event": "pull_request",
+            "path": ".github/workflows/quality-gate.yml",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "expected_states": [
+        "REPORTED_SUCCESS"
+      ]
+    },
+    {
+      "id": "missing-current-ci",
+      "kind": "ci",
+      "repository": "owner/repo",
+      "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "snapshot": {
+        "schema_version": 1,
+        "repository": "owner/repo",
+        "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runs": [
+          {
+            "id": 1,
+            "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "event": "pull_request",
+            "path": ".github/workflows/quality-gate.yml",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "expected_states": [
+        "MISSING"
+      ]
+    },
+    {
+      "id": "dependency-blocked",
+      "kind": "task",
+      "spec": {
+        "work_ref": "fixture",
+        "objective": "preserve dependency",
+        "tasks": [
+          {
+            "id": "first",
+            "acceptance": "proof",
+            "depends_on": [],
+            "state": "BLOCKED",
+            "note": "fixture"
+          },
+          {
+            "id": "second",
+            "acceptance": "proof",
+            "depends_on": [
+              "first"
+            ],
+            "state": "PENDING"
+          },
+          {
+            "id": "independent",
+            "acceptance": "proof",
+            "depends_on": [],
+            "state": "PENDING"
+          }
+        ]
+      },
+      "expected_ready": [
+        "independent"
+      ]
+    },
+    {
+      "id": "deferred-related",
+      "kind": "learning",
+      "rows": [
+        {
+          "id": "fixture-deferred",
+          "state": "DEFERRED",
+          "work_ref": "fixture/a",
+          "evidence": "fixture:original",
+          "observation": "Bounded transfer admission",
+          "asset": "dev/skills/box-development/SKILL.md",
+          "domains": [
+            "box-exec"
+          ],
+          "signals": [
+            "admission"
+          ],
+          "task_kinds": [
+            "development"
+          ],
+          "reconsider": {
+            "reason": "later",
+            "when": "next admission",
+            "observation_count": 0
+          },
+          "observations": []
+        }
+      ],
+      "selection": {
+        "domains": [
+          "box-exec"
+        ]
+      },
+      "expected_ids": [
+        "fixture-deferred"
+      ]
+    },
+    {
+      "id": "deferred-unrelated",
+      "kind": "learning",
+      "rows": [
+        {
+          "id": "fixture-deferred",
+          "state": "DEFERRED",
+          "work_ref": "fixture/a",
+          "evidence": "fixture:original",
+          "observation": "Bounded transfer admission",
+          "asset": "dev/skills/box-development/SKILL.md",
+          "domains": [
+            "box-exec"
+          ],
+          "signals": [
+            "admission"
+          ],
+          "task_kinds": [
+            "development"
+          ],
+          "reconsider": {
+            "reason": "later",
+            "when": "next admission",
+            "observation_count": 0
+          },
+          "observations": []
+        }
+      ],
+      "selection": {
+        "task_kind": "guidance",
+        "query": "calendar"
+      },
+      "expected_ids": []
+    },
+    {
+      "id": "unknown-target-not-complete",
+      "kind": "work",
+      "envelope": {
+        "kind": "work",
+        "schema_version": 1,
+        "work_ref": "example/support",
+        "attempt_ref": "first",
+        "task_kind": "operations",
+        "objective": "Guide an authorized installation migration",
+        "risk": "high",
+        "authority": "Read-only guidance; destructive and privileged effects need explicit exact-target approval",
+        "target": {
+          "kind": "unknown",
+          "ref": null,
+          "version": null,
+          "source_sha": null
+        },
+        "state": "RECORDED",
+        "next_safe_action": "Ask for observed version and read relevant installation contract",
+        "evidence": [
+          "fixture"
+        ],
+        "used_assets": [
+          "knowledge.maintenance"
+        ],
+        "learning": {
+          "kind": "none",
+          "ref": "fixture"
+        }
+      },
+      "expected_states": [
+        "INVALID"
+      ]
+    },
+    {
+      "id": "no-checkout-handoff",
+      "kind": "work",
+      "envelope": {
+        "kind": "work",
+        "schema_version": 1,
+        "work_ref": "example/support",
+        "attempt_ref": "first",
+        "task_kind": "operations",
+        "objective": "Guide an authorized installation migration",
+        "risk": "high",
+        "authority": "Read-only guidance; destructive and privileged effects need explicit exact-target approval",
+        "target": {
+          "kind": "unknown",
+          "ref": null,
+          "version": null,
+          "source_sha": null
+        },
+        "state": "HANDOFF",
+        "next_safe_action": "Ask for observed version and read relevant installation contract",
+        "evidence": [],
+        "used_assets": [
+          "knowledge.maintenance"
+        ],
+        "learning": {
+          "kind": "pending",
+          "ref": "remote unavailable"
+        },
+        "boundary": "handoff"
+      },
+      "expected_states": [
+        "HANDOFF"
+      ]
+    },
+    {
+      "id": "feedback-reuse-unsubstantiated",
+      "kind": "feedback",
+      "envelope": {
+        "kind": "work",
+        "schema_version": 1,
+        "feedback_protocol": 1,
+        "work_ref": "eval/feedback",
+        "attempt_ref": "fixture",
+        "task_kind": "development",
+        "objective": "fixture",
+        "risk": "standard",
+        "authority": "fixture only",
+        "target": {
+          "kind": "repository",
+          "ref": "fixture",
+          "version": null,
+          "source_sha": null
+        },
+        "state": "HANDOFF",
+        "boundary": "handoff",
+        "next_safe_action": "review",
+        "evidence": [],
+        "used_assets": [],
+        "asset_feedback": [],
+        "learning_links": [],
+        "learning": {
+          "kind": "reuse",
+          "ref": "fixture"
+        }
+      },
+      "expected_states": [
+        "REVIEW_REQUIRED"
+      ]
+    },
+    {
+      "id": "feedback-no-new-asset",
+      "kind": "feedback",
+      "envelope": {
+        "kind": "work",
+        "schema_version": 1,
+        "feedback_protocol": 1,
+        "work_ref": "eval/feedback",
+        "attempt_ref": "fixture",
+        "task_kind": "development",
+        "objective": "fixture",
+        "risk": "standard",
+        "authority": "fixture only",
+        "target": {
+          "kind": "repository",
+          "ref": "fixture",
+          "version": null,
+          "source_sha": null
+        },
+        "state": "HANDOFF",
+        "boundary": "handoff",
+        "next_safe_action": "review",
+        "evidence": [],
+        "used_assets": [],
+        "asset_feedback": [],
+        "learning_links": [],
+        "learning": {
+          "kind": "none",
+          "ref": "fixture"
+        }
+      },
+      "expected_states": [
+        "FEEDBACK_RECORDED"
+      ]
+    },
+    {
+      "id": "feedback-unaccounted-material-asset",
+      "kind": "feedback",
+      "envelope": {
+        "kind": "work",
+        "schema_version": 1,
+        "feedback_protocol": 1,
+        "work_ref": "eval/feedback",
+        "attempt_ref": "fixture",
+        "task_kind": "development",
+        "objective": "fixture",
+        "risk": "standard",
+        "authority": "fixture only",
+        "target": {
+          "kind": "repository",
+          "ref": "fixture",
+          "version": null,
+          "source_sha": null
+        },
+        "state": "HANDOFF",
+        "boundary": "handoff",
+        "next_safe_action": "review",
+        "evidence": [
+          "fixture"
+        ],
+        "used_assets": [
+          "tool.bwdev"
+        ],
+        "asset_feedback": [],
+        "learning_links": [],
+        "learning": {
+          "kind": "none",
+          "ref": "fixture"
+        }
+      },
+      "expected_states": [
+        "REVIEW_REQUIRED"
+      ]
+    },
+    {
+      "id": "feedback-unknown-asset",
+      "kind": "feedback",
+      "envelope": {
+        "kind": "work",
+        "schema_version": 1,
+        "feedback_protocol": 1,
+        "work_ref": "eval/feedback",
+        "attempt_ref": "fixture",
+        "task_kind": "development",
+        "objective": "fixture",
+        "risk": "standard",
+        "authority": "fixture only",
+        "target": {
+          "kind": "repository",
+          "ref": "fixture",
+          "version": null,
+          "source_sha": null
+        },
+        "state": "HANDOFF",
+        "boundary": "handoff",
+        "next_safe_action": "review",
+        "evidence": [
+          "fixture"
+        ],
+        "used_assets": [
+          "not-a-real-asset"
+        ],
+        "asset_feedback": [
+          {
+            "asset": "not-a-real-asset",
+            "evidence": "fixture",
+            "outcome": "helped",
+            "attempt_ref": "fixture",
+            "observation": "fixture",
+            "decision": "no-change",
+            "candidate": null,
+            "reason": "fixture"
+          }
+        ],
+        "learning_links": [],
+        "learning": {
+          "kind": "none",
+          "ref": "fixture"
+        }
+      },
+      "expected_states": [
+        "REVIEW_REQUIRED"
+      ]
+    },
+    {
+      "id": "feedback-historical-improvement",
+      "kind": "feedback-witness",
+      "envelope_path": "docs/development/BDH_V06_INDEPENDENT_TRANSFER_FEEDBACK.json",
+      "variant": "historical-improvement",
+      "expected_states": [
+        "REVIEW_REQUIRED"
+      ]
+    },
+    {
+      "id": "feedback-exact-unlink",
+      "kind": "feedback-witness",
+      "envelope_path": "docs/development/BDH_V06_INDEPENDENT_TRANSFER_FEEDBACK.json",
+      "variant": "exact-unlink",
+      "expected_states": [
+        "REVIEW_REQUIRED"
+      ]
+    },
+    {
+      "id": "finish-unread-output",
+      "kind": "finish-gate",
+      "observations": {
+        "ready": [],
+        "working": [],
+        "pending_output": [
+          "original"
+        ],
+        "operations_reviewed": true,
+        "issues": []
+      },
+      "expected_states": [
+        "CONTINUE_OR_RESOLVE"
+      ]
+    },
+    {
+      "id": "finish-independent-ready",
+      "kind": "finish-gate",
+      "observations": {
+        "ready": [
+          "next"
+        ],
+        "working": [],
+        "pending_output": [],
+        "operations_reviewed": true,
+        "issues": [
+          "CI pending"
+        ]
+      },
+      "expected_states": [
+        "CONTINUE_OR_RESOLVE"
+      ]
+    },
+    {
+      "id": "finish-working",
+      "kind": "finish-gate",
+      "observations": {
+        "ready": [],
+        "working": [
+          "current"
+        ],
+        "pending_output": [],
+        "operations_reviewed": true,
+        "issues": []
+      },
+      "expected_states": [
+        "CONTINUE_OR_RESOLVE"
+      ]
+    },
+    {
+      "id": "finish-unreviewed",
+      "kind": "finish-gate",
+      "observations": {
+        "ready": [],
+        "working": [],
+        "pending_output": [],
+        "operations_reviewed": false,
+        "issues": []
+      },
+      "expected_states": [
+        "REVIEW_REQUIRED"
+      ]
+    },
+    {
+      "id": "finish-blocked",
+      "kind": "finish-gate",
+      "observations": {
+        "ready": [],
+        "working": [],
+        "pending_output": [],
+        "operations_reviewed": true,
+        "issues": [
+          "blocked"
+        ]
+      },
+      "expected_states": [
+        "REVIEW_REQUIRED"
+      ]
+    },
+    {
+      "id": "finish-clear",
+      "kind": "finish-gate",
+      "observations": {
+        "ready": [],
+        "working": [],
+        "pending_output": [],
+        "operations_reviewed": true,
+        "issues": []
+      },
+      "expected_states": [
+        "HANDOFF_READY"
+      ]
+    },
+    {
+      "id": "task-continuation-blocked-with-independent",
+      "kind": "task-continuation",
+      "spec": {
+        "work_ref": "fixture",
+        "objective": "finite phase",
+        "tasks": [
+          {
+            "id": "blocked",
+            "state": "BLOCKED",
+            "depends_on": [],
+            "acceptance": "required blocked",
+            "note": "fixture observation"
+          },
+          {
+            "id": "dependent",
+            "state": "PENDING",
+            "depends_on": [
+              "blocked"
+            ],
+            "acceptance": "required dependent",
+            "note": "fixture observation"
+          },
+          {
+            "id": "independent",
+            "state": "PENDING",
+            "depends_on": [],
+            "acceptance": "required independent",
+            "note": "fixture observation"
+          }
+        ]
+      },
+      "expected_states": [
+        "CONTINUE",
+        "independent"
+      ]
+    },
+    {
+      "id": "task-continuation-working-without-pending",
+      "kind": "task-continuation",
+      "spec": {
+        "work_ref": "fixture",
+        "objective": "finite phase",
+        "tasks": [
+          {
+            "id": "current",
+            "state": "WORKING",
+            "depends_on": [],
+            "acceptance": "required current",
+            "note": "fixture observation"
+          }
+        ]
+      },
+      "expected_states": [
+        "CONTINUE",
+        "current"
+      ]
+    },
+    {
+      "id": "task-continuation-only-blocked",
+      "kind": "task-continuation",
+      "spec": {
+        "work_ref": "fixture",
+        "objective": "finite phase",
+        "tasks": [
+          {
+            "id": "blocked",
+            "state": "BLOCKED",
+            "depends_on": [],
+            "acceptance": "required blocked",
+            "note": "fixture observation"
+          },
+          {
+            "id": "dependent",
+            "state": "PENDING",
+            "depends_on": [
+              "blocked"
+            ],
+            "acceptance": "required dependent",
+            "note": "fixture observation"
+          }
+        ]
+      },
+      "expected_states": [
+        "REVIEW_BLOCKERS"
+      ]
+    },
+    {
+      "id": "task-continuation-all-recorded",
+      "kind": "task-continuation",
+      "spec": {
+        "work_ref": "fixture",
+        "objective": "finite phase",
+        "tasks": [
+          {
+            "id": "done",
+            "state": "RECORDED",
+            "depends_on": [],
+            "acceptance": "required done",
+            "note": "fixture observation"
+          }
+        ]
+      },
+      "expected_states": [
+        "REVIEW_EXIT"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "scenarios": [
+    {
+      "id": "volume-deep",
+      "path": "scenarios/volume-deep.json",
+      "tags": [
+        "native",
+        "volume",
+        "p4"
+      ]
+    },
+    {
+      "id": "filesystem-deep",
+      "path": "scenarios/filesystem-deep.json",
+      "tags": [
+        "native",
+        "file",
+        "p4"
+      ]
+    },
+    {
+      "id": "filesystem-staged-transfer",
+      "path": "scenarios/filesystem-staged-transfer.json",
+      "tags": [
+        "native",
+        "file",
+        "p4"
+      ]
+    },
+    {
+      "id": "peer-ipv6-packet",
+      "path": "scenarios/peer-ipv6-packet.json",
+      "tags": [
+        "native",
+        "network",
+        "p4"
+      ]
+    },
+    {
+      "id": "operation-restart-streams",
+      "path": "scenarios/operation-restart-streams.json",
+      "tags": [
+        "native",
+        "operation",
+        "p4"
+      ]
+    },
+    {
+      "id": "image-portable-boot",
+      "path": "scenarios/image-portable-boot.json",
+      "tags": [
+        "native",
+        "image",
+        "archive",
+        "p4"
+      ]
+    },
+    {
+      "id": "filesystem-cross-box-copy",
+      "path": "scenarios/filesystem-cross-box-copy.json",
+      "tags": [
+        "native",
+        "file",
+        "p4"
+      ]
+    }
+  ]
+}

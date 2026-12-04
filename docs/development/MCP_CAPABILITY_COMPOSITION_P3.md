@@ -1,0 +1,67 @@
+# P3 — Resource references, Operation continuity and composition
+
+**Research complete; not product acceptance.** Baseline 2d2def562a14b5710a69a9f3338b2aeb696dd485, Go 1.26.10. [P0](MCP_CAPABILITY_COMPOSITION_P0.md), [P2](MCP_CAPABILITY_COMPOSITION_P2.md), [actual exploratory patches and tests](MCP_CAPABILITY_COMPOSITION_P3_PROBES.md). Keep 37 tools; reconcile implementation after P8.
+
+## Findings and proposed priorities
+
+| Proposal | Benefit / effort | Evidence |
+|---|---|---|
+| operation_list box_id and typed resource_type/resource_id | High / small–medium | actual patched Go HTTP MCP filter prototype |
+| operation_get bounded operation_ids batch and include | High / small–medium | actual patched Go HTTP MCP batch prototype, not deployed |
+| consistent typed historical IDs and relation roles | High / small–medium | existing withResourceIDs; missing forward/transfer and source relations |
+| complete machine-callable next_action | High / small | current stream omission reproduced |
+| stdout/stderr combined read | High / medium | actual single-stream handlers and archive evidence; combined endpoint design only |
+| tail | Medium / medium | bounded prefix vs complete tail tested; actual native tail not implemented |
+| narrower receipt projection | Medium / small | existing separate diagnostic/readiness/recovery/progress; batch fixture |
+| new immutable indexed relation table | Conditional / medium | only if query cost and completeness warrant; do not create another Operation system |
+
+## Identity and history
+
+internal/state/store.go Receipt already carries original operation_id, tracking_id, box_uuid, incarnation, native_operation_id, timestamps and next_action. internal/control/mcp_ux.go withResourceIDs at successful top-level mutation boundary and operation_get/list derives box_id for box_create (including clone/import), image_id for image_publish/import, volume_id for volume_create/copy, snapshot_id/backup_id for corresponding create, artifact_id for backup_export/artifact_begin. These are historical identifiers, not live availability. Do not assign created IDs from pending/UNKNOWN/FAILED; do not confuse native UUID/fingerprint/name or tracking_id with controller resource ID. Preserve all existing scalar fields. Suggested related_refs entries have type, id, role (created/source/target/affected), and evidence kind; references are navigation hints, not credentials.
+
+| Resource | Existing identity/consumer | Improvement |
+|---|---|---|
+| Box | native UUID bound to incarnation; box_get, box_* | expose target box_id consistently; clone/import source refs distinct |
+| Image | successful original ID; image_list/detail, create/rebuild image_id | distinguish controller alias and native fingerprint; retained intermediate image under create original when verified (not all creates) |
+| Snapshot/Backup | original ID; managed archive row generic id and box_id | typed IDs in rows, parent link; observed availability separate |
+| Volume | original ID; volume_list/apply | created/affected/source refs, exact attachment Box |
+| Artifact | begin/export original ID; artifact_read/apply | distinguish open stage from sealed; source backup and Box |
+| Transfer | begin ID; transfer_progress and subsequent chunk/commit/abort | transfer_id at verified begin, final operation link; copy has no stage |
+| Forward | forward_claims.forward_id = create original ID | expose verified forward_id; delete has different original; claim's operation_id can change |
+| Peer | directional source/target UUID tuple | no invented independent ID; both roles |
+| Guest file | exact box UUID/incarnation and authorized path/Resource URI | use existing resource template, never make path a global ID |
+| Recovery/cancel | separate original and recovery/cancel operation IDs | preserve original link, never equate separate receipt to original success |
+
+All mutations keep original key identity; no automatic replay or effect inference. Source/target links may exist on admitted original as intended references, separate from verified created IDs. Existing action-specific canonical intents (ScopedCreateIntent, VolumeIntent, ArchiveChildIntent, ArtifactIntent, transferOriginal, environmentImageIntent, forward delete and recovery/cancel intent) are authoritative sources for historical relationships, not arbitrary raw request JSON.
+
+## Query and paging
+
+operation_list now supports layer + optional actor/work/agent/action/state/time, ascending created_at,id, limit 1..50, HMAC cursor bound to normalized query/requester and first page rowid ceiling. Same-layer authorized Actors can inspect historical originals, actor filter is not auth. Cross-layer rows excluded. Current cursor excludes later inserts but does not freeze mutable state or relation bindings; don't promise transactional cross-page snapshot. Activity overview is descending, already supports box_id via box_uuid OR exact box UUID claim; issues intentionally include project barriers. Keep these views distinct.
+
+Prototype adds box_id and resource_type/resource_id to actual OperationQuery and Control input, validates UUID/hex, scopes SQL using layer, direct box_uuid or matching typed claims, volume original/action or resource_key or exact claim. It passed real HTTP MCP with same-layer separate viewer, foreign excluded, two pages, changed filter cursor rejected. No schema migration. Source review identifies limitations: resource_key is concurrency protection, not complete lineage. Scoped clone may record source name claim rather than UUID; snapshot/backup actions use box-name key; create source snapshot/artifact/image in typed safe_intent, transfer source box and final ID in typed intent; create pin claims can be deleted; forward current claim can change. Volume create uses volume-name key and no box; successful original ID resolves creation. Do not treat all string locks as resource references or infer old name ownership. Add exact source/target extraction by action, then parameterized query predicates or a compact immutable relation index if measured query plans show need. Include source IDs, created IDs, target IDs, resource kind, not raw paths/locks; no new authority. Use layer-first filtering, guard malformed JSON, typed action discrimination. Existing schema indexes layer/time, actor/work/agent/state/time, layer/resource_key/state and claim key. Consider box_uuid and relation indexes only after representative EXPLAIN/scale measurements (P7). Cursor scope must bind new filters and sort direction if added; old pagination cursor can be invalidated explicitly across upgrade if structure changes. No scale/index improvement measured.
+
+## Batch and includes
+
+operation_get polls scoped receipt every <=200ms within 0..20000ms, then reads readiness, diagnostic, recovery navigation (750ms bounded) and transfer progress if relevant, rechecks active token before private reply. Recovery/transfer snapshots have match indicators; don't combine inconsistent revisions as a single truth. Batch prototype uses operation_ids (max 8 for experiment), exclusive with operation_id, no waiting, unique valid IDs, same-layer per-item GetScopedOperation, indistinguishable not_found_or_not_owned for missing/foreign, final active-token check. Actual MCP response one call four requested items (two observed, two missing), 1752 JSON bytes. Current prototype has zero-valued legacy singular fields; production should use clean conditional shape, optional include selection (receipt, diagnostic, recovery, readiness, transfer), preserve single default and avoid empty fake receipt. Batch has independent snapshots; shared transaction or bounded parallelism only if worthwhile. Shared wait budget, not N*wait_ms, if batch waiting later desired. No mutation batch or implicit cancel. Return per-item read failures only when appropriate; invalid input/auth/system failures remain whole-call failure.
+
+## Navigation and output
+
+NextAction currently kind/tool/operation_id/wait_ms/mode/view. READ_OUTPUT missing mandatory stream; baseline real handler rejects missing stream. Recovery inspect complete for generic original; stream-specific Exec GC must retain stream; reconcile needs new caller-chosen idempotency key and is not a blindly executable read. Proposed preserve existing flat fields, add typed args (or narrow fields) and separate read actions for stdout/stderr, annotate actions requiring caller input/mutation. If a safe read link is directly executable it should satisfy discovered schema. Never manufacture mutation keys or authorize effects via links. Explicit NONE/local review have no tool. Use operation_get diagnostic/recovery precedence when snapshots mismatch, rather than three conflicting next actions. Tool failure ORIGINAL_RECEIPT_RECHECK_REQUIRED remains authoritative read hint. Recovery inspect read-only, reconcile separate journal, original UNKNOWN stays fenced unless actual proof; no replay. Existing RecoveryNavigation links limit five and bounded 128 legacy window, token and layer checks; retain explicit truncation and no raw intent.
+
+operation_output_get currently requires one stream, byte offset/limit up to 65536, native per-stream read cap 16MiB, private archive cap 1MiB, retention 7d. Native Reader.ReadRecordedOutput uses verified recorded path/project via official SDK DoHTTP, discards offset bytes then reads limit+1, no proven HTTP Range/seek. Archive reader exact path derived from original and stream, checked file + ReadAt. Combined stream option should use same original/exit evidence, separate offsets, per-stream availability/ended/truncated/format and explicit total output budget. One MCP read can still require two native stream reads; share exact ownership/receipt read when safe (P7), no claim of native reduction. Include in operation_get only when explicitly requested and bounded; no automatic log bytes on every poll. UTF-8 may split at byte boundaries, lossless fallback already exists, never replacement chars. Tail of archive prefix is not tail of original if truncated; tail of native stream requires bounded scan/ring or proven size/range behavior. Report scan coverage/complete vs prefix tail; no fake EOF. Tests confirmed stdout split UTF-8 page and binary stderr fallback, nonzero guest exit independently of Operation, and illustrative bounded tail complete vs prefix. Actual combined endpoint and native tail unimplemented.
+
+## Workflow comparison
+
+Measured older L1 build 1.0.0-dev.pr204-p4, Incus 7.6 (not baseline). Reused P2 original history only, no new L1 mutation. Work_ref=PR208-P2 two pages limit 3 returned six originals (create, volume create, exec, stop, snapshot, backup), 1574+1355 compact JSON characters. Reuse first cursor with changed action rejected. box_activity_get overview box_id returned five Box operations, 2689 chars, coverage BOUNDED, SQLite-only, not cross-page snapshot stable. Evidence for volume create 1932 chars (claim volume-name only), exec 2130 chars (box-name claim, exit 7), backup 1963 chars (box-name claim). P2 actual exec SUCCEEDED exit7, stdout 8 bytes and stderr 2 binary bytes; current navigation lacks stream.
+
+| Workflow (known original IDs / filters) | Current calls | Candidate | Interpretation |
+|---|---:|---:|---|
+| Read four original receipts | 4 operation_get | 1 batch | tested 4 item shape; no latency claim |
+| Find five Box operations from six known work originals at page size 3 | 2 list + filter client side | 1 filtered list at limit >=5 | existing activity overview already 1 call; benefit consistent receipt/filter API, not unique new capability |
+| Completed Exec get + both first pages | 3 reads | 2 with both streams, or 1 opt-in include | proposed, not tested combined |
+| Backup create → export → import | 3 mutations + at least 3 terminal reads | same minimum effects; typed links avoid extra discovery/guessing | P4 tests composition, no implicit transaction |
+| Recover UNKNOWN after reconnect | list → get → inspect → reconcile if proved → original get | preserve effect sequence; batch/links reduce redundant lookups | no unsafe shortcut |
+
+## Verification
+
+Dedicated L0 Go lab 08e95578-f550-4f7a-be7e-4d0041eb720b exact baseline. Source inventory originals f5ba5bc5c0ab6383d79797aa7bc79d51, 95b646eb3e7f1608132a3cc184f2b12a, e0512e4a6dc7cd6bb66d84019b925a88, 887a578df830f346219818578d5d2fbb; guest exit 0. Baseline regression 94a5179c8706ead684cde514aaa60a88 guest exit 0: 15 Control and 16 State top-level tests passed, including actual HTTP reply loss/controller reopen, OAuth refresh, same-layer history, revocation during poll, queued cancellation, deleted Box archive, exact recovery atomicity/rollback/concurrency, signed cursor watermark/status changes, transfer prefix/recovery. Control 9.501s, State 5.171s. Three additional tests: TestPR208P3Filter 576e9f344db8a788d2580699e1451f92 (0.186s); TestPR208P3Batch c32935192431347da962d585508c9407 (0.164s); TestPR208P3Streams 6477ae5fafb1bd2471dca7fd506ec7c3 (0.140s); each guest exit 0, logs read. **34 total**. Temporary source patches restored and git diff checked in export original 8eebb9bbf0d394ef76950d7bd6d90a4e. Probe source committed separately. Initial overlong command refused, split and succeeded. No routine CI, no product implementation committed. Missing actual full resource relation coverage, installed candidate, batch wait/includes, combined stream and native tail proof explicitly deferred to C/P6/P7/P8. No new process constraints.

@@ -1,0 +1,251 @@
+{
+  "work_ref": "pr215-p3-python-lab-1202",
+  "version": "1.0.0-rc.21",
+  "commit": "32bb92b5460313d53e1288cf03b59c53355af745",
+  "operations": [
+    {
+      "action": "box_create",
+      "box_id": "61f69aeb-bad9-4788-a2f0-e843cf76f2bf",
+      "box_uuid": "61f69aeb-bad9-4788-a2f0-e843cf76f2bf",
+      "created_at": 1796267754193194500,
+      "created_at_ns": "1796267754193194520",
+      "incarnation": "61f69aeb-bad9-4788-a2f0-e843cf76f2bf",
+      "native_operation_id": "8c19a192-9728-418a-86b8-b8f1aa4b9ce1",
+      "next_action": {
+        "kind": "NONE"
+      },
+      "operation_id": "1af134060e6be4f5abed22790679b97b",
+      "resources": [
+        {
+          "id": "61f69aeb-bad9-4788-a2f0-e843cf76f2bf",
+          "role": "created",
+          "type": "box"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "8e761e5498fce5df2ef3bbf92eacec83",
+      "updated_at": 1796267758386432800,
+      "updated_at_ns": "1796267758386432642",
+      "work_ref": "pr215-p3-python-lab-1202"
+    },
+    {
+      "action": "box_exec",
+      "box_uuid": "61f69aeb-bad9-4788-a2f0-e843cf76f2bf",
+      "created_at": 1796267779744312600,
+      "created_at_ns": "1796267779744312500",
+      "incarnation": "61f69aeb-bad9-4788-a2f0-e843cf76f2bf",
+      "native_operation_id": "c4150242-3cb3-4d7a-9326-87014cafcdd2",
+      "next_action": {
+        "kind": "READ_OUTPUT",
+        "operation_id": "2e4962342b504e84d1e4e927feb258f3",
+        "stream": "both",
+        "tool": "operation_output_get"
+      },
+      "operation_id": "2e4962342b504e84d1e4e927feb258f3",
+      "resources": [
+        {
+          "id": "61f69aeb-bad9-4788-a2f0-e843cf76f2bf",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "231d45b72fe137d9cfbbf2ae3d6f7588",
+      "updated_at": 1796267802093693200,
+      "updated_at_ns": "1796267802093693163",
+      "work_ref": "pr215-p3-python-lab-1202"
+    },
+    {
+      "action": "box_exec",
+      "box_uuid": "61f69aeb-bad9-4788-a2f0-e843cf76f2bf",
+      "created_at": 1796267839491283700,
+      "created_at_ns": "1796267839491283702",
+      "incarnation": "61f69aeb-bad9-4788-a2f0-e843cf76f2bf",
+      "native_operation_id": "b8dc51d9-f080-42cf-a4ca-3cd13a1c8746",
+      "next_action": {
+        "kind": "READ_OUTPUT",
+        "operation_id": "ba66f771b6e7cdc92181d9c04ad102a9",
+        "stream": "both",
+        "tool": "operation_output_get"
+      },
+      "operation_id": "ba66f771b6e7cdc92181d9c04ad102a9",
+      "resources": [
+        {
+          "id": "61f69aeb-bad9-4788-a2f0-e843cf76f2bf",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "d5781282a6092d3ecc52a23ef3315573",
+      "updated_at": 1796267900809394200,
+      "updated_at_ns": "1796267900809394254",
+      "work_ref": "pr215-p3-python-lab-1202"
+    },
+    {
+      "action": "box_exec",
+      "box_uuid": "61f69aeb-bad9-4788-a2f0-e843cf76f2bf",
+      "created_at": 1796267917730064100,
+      "created_at_ns": "1796267917730064169",
+      "incarnation": "61f69aeb-bad9-4788-a2f0-e843cf76f2bf",
+      "native_operation_id": "f60eccef-21fe-4b39-83d4-7b896e86e2b9",
+      "next_action": {
+        "kind": "READ_OUTPUT",
+        "operation_id": "ccbdd86fb0df4cb5076b877eb8431131",
+        "stream": "both",
+        "tool": "operation_output_get"
+      },
+      "operation_id": "ccbdd86fb0df4cb5076b877eb8431131",
+      "resources": [
+        {
+          "id": "61f69aeb-bad9-4788-a2f0-e843cf76f2bf",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "a06a60bcaffb0ea963690ec931ce9a4c",
+      "updated_at": 1796267925073160200,
+      "updated_at_ns": "1796267925073160269",
+      "work_ref": "pr215-p3-python-lab-1202"
+    },
+    {
+      "action": "box_exec",
+      "box_uuid": "61f69aeb-bad9-4788-a2f0-e843cf76f2bf",
+      "created_at": 1796267981555058700,
+      "created_at_ns": "1796267981555058717",
+      "incarnation": "61f69aeb-bad9-4788-a2f0-e843cf76f2bf",
+      "native_operation_id": "58da2283-dd5e-4aab-815a-5d019e56494f",
+      "next_action": {
+        "kind": "READ_OUTPUT",
+        "operation_id": "574d750a7cbd3139258066251ca04195",
+        "stream": "both",
+        "tool": "operation_output_get"
+      },
+      "operation_id": "574d750a7cbd3139258066251ca04195",
+      "resources": [
+        {
+          "id": "61f69aeb-bad9-4788-a2f0-e843cf76f2bf",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "4bb018bd1521de145ae81b04a958035a",
+      "updated_at": 1796268048691249700,
+      "updated_at_ns": "1796268048691249617",
+      "work_ref": "pr215-p3-python-lab-1202"
+    },
+    {
+      "action": "box_exec",
+      "box_uuid": "61f69aeb-bad9-4788-a2f0-e843cf76f2bf",
+      "created_at": 1796268090892570000,
+      "created_at_ns": "1796268090892570078",
+      "incarnation": "61f69aeb-bad9-4788-a2f0-e843cf76f2bf",
+      "native_operation_id": "8d0243ff-4f2f-4147-a2e9-87761a4ac0c7",
+      "next_action": {
+        "kind": "READ_OUTPUT",
+        "operation_id": "52e0f597cc3d7dcf3568642bf9a882c5",
+        "stream": "both",
+        "tool": "operation_output_get"
+      },
+      "operation_id": "52e0f597cc3d7dcf3568642bf9a882c5",
+      "resources": [
+        {
+          "id": "61f69aeb-bad9-4788-a2f0-e843cf76f2bf",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "30ccc7d6b96e9dd2fbcefe09e3315ffa",
+      "updated_at": 1796268092071314700,
+      "updated_at_ns": "1796268092071314743",
+      "work_ref": "pr215-p3-python-lab-1202"
+    },
+    {
+      "action": "box_exec",
+      "box_uuid": "61f69aeb-bad9-4788-a2f0-e843cf76f2bf",
+      "created_at": 1796268202204695600,
+      "created_at_ns": "1796268202204695674",
+      "incarnation": "61f69aeb-bad9-4788-a2f0-e843cf76f2bf",
+      "native_operation_id": "c8d736c0-1a11-40ec-8cba-d03f766610e6",
+      "next_action": {
+        "kind": "READ_OUTPUT",
+        "operation_id": "aac0768ac369413166bdea2aa710d3e8",
+        "stream": "both",
+        "tool": "operation_output_get"
+      },
+      "operation_id": "aac0768ac369413166bdea2aa710d3e8",
+      "resources": [
+        {
+          "id": "61f69aeb-bad9-4788-a2f0-e843cf76f2bf",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "7328f34af9478d82ae9027e7026a6659",
+      "updated_at": 1796268507939949300,
+      "updated_at_ns": "1796268507939949200",
+      "work_ref": "pr215-p3-python-lab-1202"
+    },
+    {
+      "action": "box_stop",
+      "box_uuid": "61f69aeb-bad9-4788-a2f0-e843cf76f2bf",
+      "created_at": 1796268554025312300,
+      "created_at_ns": "1796268554025312156",
+      "incarnation": "61f69aeb-bad9-4788-a2f0-e843cf76f2bf",
+      "native_operation_id": "4b51a7ec-aa99-4c0a-a1c0-aabec70360d2",
+      "next_action": {
+        "kind": "NONE"
+      },
+      "operation_id": "2c249343d51a2c272dd294aab52c8f21",
+      "resources": [
+        {
+          "id": "61f69aeb-bad9-4788-a2f0-e843cf76f2bf",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "64a725411b11d7af7ff84fb9655e7d0c",
+      "updated_at": 1796268556888153000,
+      "updated_at_ns": "1796268556888153090",
+      "work_ref": "pr215-p3-python-lab-1202"
+    },
+    {
+      "action": "box_delete",
+      "box_uuid": "61f69aeb-bad9-4788-a2f0-e843cf76f2bf",
+      "created_at": 1796268558566028800,
+      "created_at_ns": "1796268558566028749",
+      "incarnation": "61f69aeb-bad9-4788-a2f0-e843cf76f2bf",
+      "native_operation_id": "3faebeac-a512-49fc-824f-2df76f82c20f",
+      "next_action": {
+        "kind": "NONE"
+      },
+      "operation_id": "61215ad99e4b9a3cb0492eed5b1fa5b5",
+      "resources": [
+        {
+          "id": "61f69aeb-bad9-4788-a2f0-e843cf76f2bf",
+          "role": "affected",
+          "type": "box"
+        }
+      ],
+      "state": "SUCCEEDED",
+      "tracking_id": "d17c6e6d7aee2d18939af8c7cc2ca0c4",
+      "updated_at": 1796268562151174100,
+      "updated_at_ns": "1796268562151174253",
+      "work_ref": "pr215-p3-python-lab-1202"
+    }
+  ],
+  "final_lab_listing": [],
+  "project_capacity": {
+    "level": "AVAILABLE",
+    "limit": 1024,
+    "owned": 18,
+    "pending_creates": 0,
+    "remaining": 1006
+  },
+  "attention_sample": []
+}
