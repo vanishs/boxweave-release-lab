@@ -89,7 +89,10 @@ def validate_receipt(receipt,claim,seal,lane,run,attempt):
                        "missing original crosswalk assertions")
 
 
-def collect(api,claim,seal,run_id,attempt,dispatch_source,*,cached=None,repository=PRODUCTION,workflow=WORKFLOW,head_branch="v1"):
+def collect(api,claim,seal,run_id,attempt,dispatch_source,*,cached=None,repository=PRODUCTION,workflow=WORKFLOW,head_branch="v1",lanes=None):
+    selected=required_lanes() if lanes is None else sorted(lanes)
+    policy.require(bool(selected) and len(set(selected))==len(selected) and set(selected)<=set(required_lanes()),"invalid native lane subset")
+    policy.require(lanes is None or (repository.isolated and cached is None),"partial collection restricted to isolated recovery")
     policy.require(isinstance(repository,Repository),"invalid native repository")
     if repository.isolated:
         policy.require(api.repository==repository,"native Actions repository mismatch")
@@ -111,7 +114,7 @@ def collect(api,claim,seal,run_id,attempt,dispatch_source,*,cached=None,reposito
         policy.require(isinstance(cached,dict) and sorted(p["lane"] for p in cached["lanes"])==required_lanes(),
                        "cached original lane set incomplete")
         retained={p["lane"]:p for p in cached["lanes"]}
-    for lane in required_lanes():
+    for lane in selected:
         name="prepared-native-s25" if lane=="s25" else f"prepared-native-n2-{lane}"
         matching=[j for j in jobs if j.get("name")==name]
         policy.require(len(matching)==1,"missing or ambiguous original native job: "+lane)
@@ -144,6 +147,14 @@ def collect(api,claim,seal,run_id,attempt,dispatch_source,*,cached=None,reposito
             receipt=entry["receipt"]
         validate_receipt(receipt,claim,seal,lane,run,attempt)
         proofs.append({"lane":lane,"original":original,"receipt":receipt})
+    if lanes is not None:
+        return proofs
+    return complete_crosswalk(claim,seal,proofs,cached=cached)
+
+
+def complete_crosswalk(claim,seal,proofs,*,cached=None):
+    proofs=sorted(proofs,key=lambda p:p["lane"])
+    policy.require([p["lane"] for p in proofs]==required_lanes(),"mandatory native lane set incomplete")
     for key in ("artifact_id","job_id"):
         policy.require(len({p["original"][key] for p in proofs})==30,"reused native "+key)
     policy.require(len({p["receipt"]["report"]["transcript_sha256"] for p in proofs})==30,
