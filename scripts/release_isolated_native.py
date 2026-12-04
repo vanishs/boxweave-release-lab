@@ -3,8 +3,8 @@
 The test workflow is deliberately on a separate lab topic branch so the
 protected product v1 head and original candidate are not advanced. No App
 token, journal write, publication authority or production proof is granted.
-Only the native input context adapter is overlaid on the exact source checkout;
-all original product code, native scripts, assertions and binary bytes remain.
+The native shell scripts use a narrow external Python launcher for only the
+native input context adapter; the exact product checkout stays clean.
 """
 from __future__ import annotations
 import argparse
@@ -37,7 +37,7 @@ SEAL = "4a1c24cb72f9400ee4b49d5ea1a492af707aaa2f061d19d52f6b7a5f66e29bc4"
 CLAIM = {"format":1,"intent_id":KEY,"plan_sha256":"d244ef7566c719fd4858d3eb4e62316aee34c5d62ae58c9cbf1989614ffb7c9d",
          "source":SOURCE,"dispatch_source":"dba083994bb1e277d1116e3c7d1baddea0b61071",
          "tag":"v1.0.3","run_id":47257436558,"attempt":1}
-OVERLAY = "scripts/release_native_input.py"
+ADAPTER = "scripts/release_native_input.py"
 
 
 def context(env, jobs):
@@ -77,13 +77,8 @@ def checkout(root,harness,env):
                    "exact candidate checkout is not clean")
 
 
-def overlay(root,harness):
-    src=harness/OVERLAY
-    dst=root/OVERLAY
-    dst.write_bytes(src.read_bytes())
-    policy.require(policy.git(root,"diff","--name-only","HEAD").decode().splitlines()==[OVERLAY]
-                   and dst.read_bytes()==src.read_bytes(),"unexpected native harness overlay")
-    print("ISOLATED_NATIVE_INPUT_ADAPTER_SHA256="+candidate.file_hash(dst,candidate.MAX_METADATA))
+def adapter_identity(harness):
+    print("ISOLATED_NATIVE_INPUT_ADAPTER_SHA256="+candidate.file_hash(harness/ADAPTER,candidate.MAX_METADATA))
 
 
 def main():
@@ -113,7 +108,7 @@ def main():
         seal=fetch.acquire_prepared(api,CLAIM,root,a.directory,bound_digest=SEAL,repository=TARGET)
         with a.seal.open("x",encoding="utf-8") as out:
             json.dump(seal,out,sort_keys=True)
-        overlay(root,harness)
+        adapter_identity(harness)
         print("ORIGINAL_ISOLATED_CANDIDATE_ACQUIRED",seal["original"]["artifact_id"],SEAL)
         return
     policy.require(a.output is not None,"missing native report output")
