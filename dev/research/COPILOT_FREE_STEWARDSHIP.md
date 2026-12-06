@@ -1,0 +1,40 @@
+# Copilot Free stewardship experiment — P0
+
+## Goal and selection
+Use native Copilot Auto in GitHub Actions within the existing Free allowance. Reuse an existing tested maintenance system rather than implement another agent harness. This is an isolated research branch; no release workflow, production repository, or default branch changes.
+
+| Candidate | Evidence | Decision |
+| --- | --- | --- |
+| Copilot Triage | v0.20.1; independent maintainer deployment on Spotifast and ZapFast; upstream fixture evaluation, scoped read-only tools, deterministic publishing, dry run | First runtime candidate; test native Auto explicitly |
+| StewardOS | Its own documented deployment uses agent sessions, independent Codex/Fable reviewers and human gates; scheduled mechanical jobs are not running there | Reuse policy/playbooks where useful, not an execution framework |
+| Repo Steward | Claude-first Linux/systemd daemon, custom engine support, non-Claude mechanical deny layer and usage capture gaps | Defer; larger deployment/adapter cost |
+| gh-aw | BoxWeave v1.2.2 strict compilation succeeded but proxy-selected model inference failed with HTTP 502 | Keep as future option; native Auto remains essential |
+
+## Sources and actual examples
+- [GitHub official CLI automation](https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions)
+- [Free and Student native Auto selection](https://blog.github.com/changelog/2026-06-24-changes-to-model-selection-for-free-and-student-plans/)
+- [Copilot Triage v0.20.1](https://github.com/crmne/copilot-triage/tree/da40025ec5ef48aecd6080893734b526a24e8850) (immutable commit)
+- [Maintainer case study, October 23, 2026](https://paolino.me/copilot-triage/), including a video, operational failures, evaluation and cost lessons.
+- Real automated comments: [Spotifast #711](https://github.com/crmne/spotifast/issues/711), [#753](https://github.com/crmne/spotifast/issues/753), [ZapFast #407](https://github.com/crmne/zapfast/issues/407); [cached discussion answer](https://github.com/crmne/spotifast/discussions/497).
+- [Steward on Steward](https://github.com/nesquena/steward-os/blob/main/docs/reference/steward-on-steward.md) and [Repo Steward](https://github.com/AlexsJones/repo-steward).
+
+These public examples establish real deployment, not Copilot Free compatibility. They use named models and sometimes external API fallback. The author reports 29/30 passes for GPT-5.6 Luna in the October 1 model comparison; this is not an Auto baseline.
+
+## Reuse existing BoxWeave evidence
+- [Native Auto comparison](https://github.com/vanishs/boxweave/actions/runs/47513342360): CLI 1.0.103 and 1.0.115 both succeeded (0.13 / 0.10 reported AI Credits).
+- [Native read-only issue analysis](https://github.com/vanishs/boxweave/actions/runs/47513667490): validated report structure for issues #150 and #231; CLI reported 0.06 AI Credits. This does not prove substantive report accuracy.
+- [gh-aw failure](https://github.com/vanishs/boxweave/actions/runs/47512143841): proxy selected Claude Sonnet 5.5; inference and detection failed with 502. Native CLI was working.
+
+## Exact upstream compatibility points
+Copilot Triage v0.20.1 invokes native CLI 1.0.83, takes a model input (default gpt-5.6-luna) and passes a reasoning effort (default low). For Free, evaluate model=auto and reasoning-effort=default (no explicit effort flag). Its agent is given scoped MCP tools and returns a decision into an evidence ledger; the Ruby layer validates before publication. Do not inherit secrets or grant write access in this trial. No review token, board token, fallback API key, or automated Copilot review.
+
+The upstream fixture corpus can run offline, exercising validation and replay without AI credits. Its live evaluator uses fixture GitHub data and does not publish. Start with a single positive documentation case and a negative silence/stop case after verifying the exact case IDs and audit of the live path. Use native Auto, no external fallback, record actual usage and missing decisions. Never equate replay success with live model quality. The default upstream action checks out default branch policy; avoid merging a policy solely to make a lab run possible.
+
+## Lab phases
+- P0: compare candidates and reuse upstream case study and code. Done as research; compatibility not yet signed off.
+- P1: immutable upstream offline evaluation and isolated official CLI 1.0.83 native Auto smoke. Test secret availability without disclosing it. This checks the older CLI and its budget/usage switches; missing lab secret is BLOCKED.
+- P2: selected upstream live fixture evaluation with Auto and no explicit reasoning effort; bound runs, inspect results and cost, then repeat representative cases. Audit exact transitive runtime before exposing the Copilot-only token.
+- P3: dry-run real lab Issue and PR assessment with read-only GitHub access, version-aware evidence, prompt-injection and duplicate-event cases. No contributor code checkout.
+- P4: assess whether to adopt the upstream action unchanged, a minimal adapter, or only its reusable patterns; selectively reuse StewardOS governance. Any publication/labels/close/merge/schedule needs a separate rollout decision.
+
+The branch is an experiment, not a release or acceptance claim. No unattended schedules, write tokens, model API fallback, or overage enablement.
