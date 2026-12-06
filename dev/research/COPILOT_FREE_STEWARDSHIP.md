@@ -38,3 +38,17 @@ The upstream fixture corpus can run offline, exercising validation and replay wi
 - P4: assess whether to adopt the upstream action unchanged, a minimal adapter, or only its reusable patterns; selectively reuse StewardOS governance. Any publication/labels/close/merge/schedule needs a separate rollout decision.
 
 The branch is an experiment, not a release or acceptance claim. No unattended schedules, write tokens, model API fallback, or overage enablement.
+
+## Recorded lab evidence — December 5, 2026 (Pacific time)
+
+| Run | Observed result |
+| --- | --- |
+| [47602990235](https://github.com/vanishs/boxweave-release-lab/actions/runs/47602990235) | Offline replay passed; native test blocked on missing repository secret, not a native pass. |
+| [47604153831](https://github.com/vanishs/boxweave-release-lab/actions/runs/47604153831) | 36/36 offline cases; secret available; CLI 1.0.83 rejected a 2-credit cap before inference (minimum 30). |
+| [47604356828](https://github.com/vanishs/boxweave-release-lab/actions/runs/47604356828) | 36/36 offline cases; native Auto arithmetic passed at 0.02 reported AI Credits; live stop request and duplicate cases passed, documented technical answer failed because the agent returned silence where a reply was required. |
+
+P1 is verified in the lab. P2 is in progress; 2/3 live cases are not sufficient for production adoption. The arithmetic credit figure is not a measure of full triage cost. No actual account billing data has been verified.
+
+### P2 comparison
+
+Commit [4391e6f](https://github.com/vanishs/boxweave-release-lab/commit/4391e6f79a5b6dd94466c85a9b243aa9032dc0b2) adds a separate push-only comparison workflow for CLI 1.0.83 and 1.0.115, using the same immutable upstream code and native Auto selection. For each version, run the previously failed documentation case twice, an unreleased-feature case, and one concrete PR closer-look case. This makes eight bounded live evaluations in total, without rerunning the verified offline or arithmetic stages. Keep the original upstream oracles unchanged. A passive observer records the decision, reply, evidence reads, reported model names and numeric token/credit counters where supplied by the CLI. Missing counters are not zero. The comparison is not a controlled fixed-model benchmark: Auto may choose a different model each time. No external API fallback, automated public writes, review requests, or release credentials are used. Prompt injection and real lab repository dry runs remain P3 work.
