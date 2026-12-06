@@ -1,0 +1,79 @@
+name: Copilot Free stewardship compatibility
+on:
+  push:
+    branches: [experiment/copilot-free-stewardship]
+    paths: [.github/workflows/copilot-free-stewardship.yml]
+permissions: {}
+concurrency:
+  group: copilot-free-stewardship-lab
+  cancel-in-progress: false
+jobs:
+  upstream-replay:
+    if: github.repository == 'vanishs/boxweave-release-lab' && github.repository_id == '1482746081' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: crmne/copilot-triage
+          ref: da40025ec5ef48aecd6080893734b526a24e8850
+          persist-credentials: false
+      - name: Verify immutable upstream revision
+        run: test "$(git rev-parse HEAD)" = da40025ec5ef48aecd6080893734b526a24e8850
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '4.0'
+          bundler-cache: true
+      - name: Run upstream fixture evaluation without credentials
+        env:
+          EVAL_LIVE: 'false'
+        run: |
+          set -euo pipefail
+          unset COPILOT_GITHUB_TOKEN GH_TOKEN GITHUB_TOKEN TRIAGE_API_KEY OPENROUTER_API_KEY
+          bundle exec rspec spec/triage_evaluation_spec.rb --format progress
+          echo 'UPSTREAM_OFFLINE_REPLAY=PASS' >> "$GITHUB_STEP_SUMMARY"
+  native-auto:
+    if: github.repository == 'vanishs/boxweave-release-lab' && github.repository_id == '1482746081' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Check lab Copilot secret presence
+        id: credential
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+        run: |
+          if [ -z "$COPILOT_GITHUB_TOKEN" ]; then
+            echo 'available=false' >> "$GITHUB_OUTPUT"
+            echo 'NATIVE_AUTO=BLOCKED_MISSING_LAB_SECRET' >> "$GITHUB_STEP_SUMMARY"
+            echo 'NATIVE_AUTO=BLOCKED_MISSING_LAB_SECRET'
+          else
+            echo 'available=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.credential.outputs.available == 'true'
+        with:
+          node-version: '22'
+      - name: Install the exact CLI used by upstream
+        if: steps.credential.outputs.available == 'true'
+        run: |
+          npm install --global --no-audit --no-fund @github/copilot@1.0.83
+          copilot --version
+      - name: Test native Auto and supported credit cap
+        if: steps.credential.outputs.available == 'true'
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          cd "$(mktemp -d)"
+          export COPILOT_HOME="$(mktemp -d)"
+          timeout --kill-after=5s 60s copilot --model auto --no-auto-update --no-ask-user --disable-builtin-mcps --no-custom-instructions --no-remote-export --max-ai-credits=2 --usage-output-file "$PWD/usage.json" --available-tools=ask_user --deny-tool='shell,read,write,url,memory' -p 'Calculate 19 plus 24. Return only the decimal integer. Do not use tools.' | tee response.txt
+          grep -Eq '^43[[:space:]]*$' response.txt
+          test -s usage.json
+          python3 -c 'import json; json.load(open("usage.json"))'
+          echo 'NATIVE_AUTO=PASS' >> "$GITHUB_STEP_SUMMARY"
+          echo 'NATIVE_AUTO=PASS'
