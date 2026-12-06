@@ -49,6 +49,7 @@ jobs:
             echo 'available=false' >> "$GITHUB_OUTPUT"
             echo 'NATIVE_AUTO=BLOCKED_MISSING_LAB_SECRET' >> "$GITHUB_STEP_SUMMARY"
             echo 'NATIVE_AUTO=BLOCKED_MISSING_LAB_SECRET'
+            exit 1
           else
             echo 'available=true' >> "$GITHUB_OUTPUT"
           fi
@@ -71,9 +72,64 @@ jobs:
           unset GH_TOKEN GITHUB_TOKEN
           cd "$(mktemp -d)"
           export COPILOT_HOME="$(mktemp -d)"
-          timeout --kill-after=5s 60s copilot --model auto --no-auto-update --no-ask-user --disable-builtin-mcps --no-custom-instructions --no-remote-export --max-ai-credits=2 --usage-output-file "$PWD/usage.json" --available-tools=ask_user --deny-tool='shell,read,write,url,memory' -p 'Calculate 19 plus 24. Return only the decimal integer. Do not use tools.' | tee response.txt
+          timeout --kill-after=5s 60s copilot --model auto --no-auto-update --no-ask-user --disable-builtin-mcps --no-custom-instructions --no-remote-export --max-ai-credits=30 --usage-output-file "$PWD/usage.json" --available-tools=ask_user --deny-tool='shell,read,write,url,memory' -p 'Calculate 19 plus 24. Return only the decimal integer. Do not use tools.' | tee response.txt
           grep -Eq '^43[[:space:]]*$' response.txt
           test -s usage.json
           python3 -c 'import json; json.load(open("usage.json"))'
           echo 'NATIVE_AUTO=PASS' >> "$GITHUB_STEP_SUMMARY"
           echo 'NATIVE_AUTO=PASS'
+  upstream-live:
+    needs: [native-auto, upstream-replay]
+    if: github.repository == 'vanishs/boxweave-release-lab' && github.repository_id == '1482746081' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: crmne/copilot-triage
+          ref: da40025ec5ef48aecd6080893734b526a24e8850
+          persist-credentials: false
+      - name: Verify upstream revision
+        run: test "$(git rev-parse HEAD)" = da40025ec5ef48aecd6080893734b526a24e8850
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '4.0'
+          bundler-cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install exact upstream CLI
+        run: |
+          npm install --global --no-audit --no-fund @github/copilot@1.0.83
+          copilot --version
+      - name: Run three independent upstream live evaluations
+        env:
+          EVAL_LIVE: 'true'
+          TRIAGE_MODEL: auto
+          TRIAGE_REASONING_EFFORT: default
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN TRIAGE_API_KEY OPENROUTER_API_KEY TRIAGE_FALLBACK_API_KEY TRIAGE_PROJECT_TOKEN TRIAGE_REVIEW_TOKEN
+          test -n "$COPILOT_GITHUB_TOKEN"
+          status=0
+          for example in documented-technical-answer zapfast-20-stop-request confirmed-duplicate; do
+            echo "::group::Live Auto: $example"
+            set +e
+            bundle exec rspec spec/triage_evaluation_spec.rb --example "$example" --format documentation 2>&1 | tee "$RUNNER_TEMP/$example.log"
+            result=${PIPESTATUS[0]}
+            set -e
+            if [ "$result" -eq 0 ] && grep -Eq '1 example, 0 failures' "$RUNNER_TEMP/$example.log"; then
+              echo "LIVE_CASE=$example PASS"
+              echo "$example: PASS" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "LIVE_CASE=$example FAIL"
+              echo "$example: FAIL" >> "$GITHUB_STEP_SUMMARY"
+              status=1
+            fi
+            echo "::endgroup::"
+          done
+          exit "$status"
