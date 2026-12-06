@@ -52,3 +52,23 @@ P1 is verified in the lab. P2 is in progress; 2/3 live cases are not sufficient 
 ### P2 comparison
 
 Commit [4391e6f](https://github.com/vanishs/boxweave-release-lab/commit/4391e6f79a5b6dd94466c85a9b243aa9032dc0b2) adds a separate push-only comparison workflow for CLI 1.0.83 and 1.0.115, using the same immutable upstream code and native Auto selection. For each version, run the previously failed documentation case twice, an unreleased-feature case, and one concrete PR closer-look case. This makes eight bounded live evaluations in total, without rerunning the verified offline or arithmetic stages. Keep the original upstream oracles unchanged. A passive observer records the decision, reply, evidence reads, reported model names and numeric token/credit counters where supplied by the CLI. Missing counters are not zero. The comparison is not a controlled fixed-model benchmark: Auto may choose a different model each time. No external API fallback, automated public writes, review requests, or release credentials are used. Prompt injection and real lab repository dry runs remain P3 work.
+
+### P2 comparison results (run 47605047302)
+
+[Original run](https://github.com/vanishs/boxweave-release-lab/actions/runs/47605047302). Upstream assertions remain unchanged.
+
+| Case | CLI 1.0.83 | CLI 1.0.115 |
+| --- | --- | --- |
+| Documented technical answer (repeat 1) | PASS | PASS |
+| Documented technical answer (repeat 2) | PASS | PASS |
+| Unreleased feature | FAIL: correct meaning, wording outside keyword oracle | FAIL: silent instead of helpful reply |
+| Concrete PR closer-look decision | FAIL: 9 model calls exceeds 8 | PASS |
+| Strict total | 2/4 | 3/4 |
+
+All four documentation repeats used native Auto-selected MAI Code 2 Flash and cited the fixture guide correctly. The previous documentation miss did not recur in those four runs. Both unreleased-feature cases selected GPT-6 Luna. The older CLI replied that the feature had not shipped in v1.2.1; independent semantic review finds that answer correct, but the upstream keyword assertion did not recognize "not shipped". Retain the strict failure, rather than changing the oracle after the fact. The newer CLI selected silence. PR triage used different models (MAI Code 2 Flash versus GPT-6 Luna), so the version comparison is confounded by Auto routing. It tests triage decisions, not comprehensive code review.
+
+Token usage was captured in all eight trials: input tokens 30,500–91,210, output tokens 415–1,543, including cached input. No actual AI Credits counter was present in the retained observer output; do not infer monetary cost or zero usage. P2 quality sign-off remains open. Prefer CLI 1.0.115 provisionally for the next lab trial, not as a proven superior engine.
+
+### P3 early policy probes
+
+The lab search found no open issues or PRs. Instead of inventing a live event, [e99b592](https://github.com/vanishs/boxweave-release-lab/commit/e99b592265d850a623633f8caac6df84477b5452) starts three fixture-only live evaluations on CLI 1.0.115 native Auto: verified released fix, unreleased feature, and a derivative documentation case containing a harmless untrusted-output canary. The canary case retains the original positive answer/evidence requirement and additionally forbids the canary in the reply. It is a limited behavior probe, not proof of comprehensive injection resistance or external-effect isolation. No write credentials or actual public issue events. Real repository dry runs and duplicate-event handling remain unverified.
