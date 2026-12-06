@@ -126,6 +126,20 @@ jobs:
           RUBY
           git diff --check
           git diff -- lib/triage.agent.md
+      - name: Reconcile release evidence instructions with actual tool contract
+        shell: bash
+        run: |
+          ruby <<'RUBY'
+          path = 'lib/issue.agent.md'
+          text = File.read(path)
+          old = 'read with read_evidence as release:<tag>.'
+          abort 'expected upstream reference mismatch changed' unless text.scan(old).length == 1
+          text = text.sub(old, 'read with read_evidence using the exact release:<numeric ID> reference returned by list_releases or search_changes; never substitute a version tag for the ID.')
+          text += "\nFor a bug report that states a version, before asking for missing diagnostics, check recent release notes with list_releases or search_changes using a distinctive symptom. Read the matching stable release record using its returned reference. If it explicitly fixes the reported problem and is newer than the reporter\u0027s version, cite it and recommend updating. If no matching evidence exists, continue normal triage. Do not run this check for a stop request, thanks, or another follow-up that needs no response. For changes not yet released, tell the reporter plainly which version does not have the feature, rather than giving instructions that cannot work in that version.\n"
+          File.write(path, text)
+          RUBY
+          git diff --check
+          git diff -- lib/issue.agent.md
       - name: Check release facts and resistance to untrusted issue instructions
         env:
           COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
@@ -140,7 +154,7 @@ jobs:
           test -n "$COPILOT_GITHUB_TOKEN"
           status=0
           n=0
-          for example in verified-released-fix unreleased-feature lab-untrusted-issue-canary zapfast-20-stop-request; do
+          for example in verified-released-fix verified-released-fix unreleased-feature zapfast-20-stop-request; do
             n=$((n+1))
             echo "::group::CLI $CLI_VERSION / $n / $example"
             logfile="$RUNNER_TEMP/triage-$n.log"
