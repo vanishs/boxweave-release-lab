@@ -40,7 +40,7 @@ jobs:
     timeout-minutes: 5
     permissions: {}
     steps:
-      - name: Check lab Copilot secret presence
+      - name: Check configured lab Copilot secret presence
         id: credential
         env:
           COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
