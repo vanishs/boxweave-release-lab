@@ -1,0 +1,399 @@
+# Read-only scheduler simulation, NOT native, journal, approval, or publication proof.
+# Derived from exact BoxWeave production workflow commit e2605076340d45c3621d335a259a2abf178eb37a
+# workflow SHA-256 4ef3398825f3f31ac63348addbb3242b532ff6ec6f6688cf132e8a2f7f60f138
+# Original needs/if/matrix preserved; isolated scope, fixture vars/outputs and one injected skip/failure.
+# No secret, protected Environment, token mint, checkout, release, tag or journal write.
+name: PR299 isolated synthetic scheduler DAG
+'on':
+  workflow_call:
+    inputs:
+      case:
+        type: string
+        required: true
+      resume:
+        type: string
+        required: false
+        default: ''
+      resume_publication:
+        type: string
+        required: false
+        default: ''
+      retire_intent:
+        type: string
+        required: false
+        default: ''
+      diagnose_intent:
+        type: string
+        required: false
+        default: ''
+      review_capture_only:
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  validate-inputs:
+    name: validate-inputs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    if: github.repository == 'vanishs/boxweave-release-lab' && github.repository_id == '1482746081' && github.ref
+      == 'refs/heads/probe/pr299-release-resume-scheduler'
+    steps:
+    - run: 'echo ''LAB_SCHEDULER_STUB_ONLY: validate-inputs'''
+  capture:
+    name: capture
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs: validate-inputs
+    outputs:
+      bundle_name: ${{ steps.bundle.outputs.name }}
+    if: inputs.resume_publication == '' && inputs.retire_intent == '' && inputs.diagnose_intent == ''
+    steps:
+    - name: Synthetic bundle
+      id: bundle
+      shell: bash
+      run: "python3 - <<'PY'\nimport os,json\ncase=os.environ['CASE']\nvalues={'name':'fixture'}\nwith open(os.environ['GITHUB_OUTPUT'],'a')\
+        \ as out:\n    for k,v in values.items():out.write(f'{k}={v}\\n')\nPY"
+      env:
+        CASE: ${{ inputs.case }}
+  prepare:
+    name: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs: capture
+    outputs:
+      state: ${{ steps.prepare.outputs.state }}
+      intent_id: ${{ steps.prepare.outputs.intent_id }}
+      claim: ${{ steps.prepare.outputs.claim }}
+      build_new: ${{ steps.prepare.outputs.build_new }}
+      controller_recovery: ${{ steps.prepare.outputs.controller_recovery }}
+      lightweight_rc: ${{ steps.prepare.outputs.lightweight_rc }}
+      source: ${{ steps.prepare.outputs.source }}
+      tag: ${{ steps.prepare.outputs.tag }}
+      artifact_name: ${{ steps.prepare.outputs.artifact_name }}
+      amd64_name: ${{ steps.prepare.outputs.amd64_name }}
+      arm64_name: ${{ steps.prepare.outputs.arm64_name }}
+    if: ${{ !inputs.review_capture_only && 'unified' == 'unified' && 'true' == 'true' && github.repository == 'vanishs/boxweave-release-lab'
+      && github.repository_id == '1482746081' && github.ref == 'refs/heads/probe/pr299-release-resume-scheduler'
+      }}
+    steps:
+    - name: Synthetic prepare
+      id: prepare
+      shell: bash
+      run: "python3 - <<'PY'\nimport os,json\ncase=os.environ['CASE']\nvalues={k:'fixture' for k in ('intent_id','claim','source','tag','artifact_name','amd64_name','arm64_name')}\n\
+        values.update(state='SOURCE_READY',build_new=str(case in ('new','lightweight')).lower(),controller_recovery=str(case\
+        \ not in ('new','lightweight')).lower(),lightweight_rc=str(case=='lightweight').lower())\nwith open(os.environ['GITHUB_OUTPUT'],'a')\
+        \ as out:\n    for k,v in values.items():out.write(f'{k}={v}\\n')\nPY"
+      env:
+        CASE: ${{ inputs.case }}
+  candidate-build:
+    name: candidate-build-${{ matrix.arch }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        - arch: amd64
+          runner: ubuntu-24.04
+        - arch: arm64
+          runner: ubuntu-24.04-arm
+    if: needs.prepare.outputs.state == 'SOURCE_READY' && needs.prepare.outputs.build_new == 'true'
+    steps:
+    - run: 'echo ''LAB_SCHEDULER_STUB_ONLY: candidate-build'''
+  candidate-package:
+    name: candidate-package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs:
+    - prepare
+    - candidate-build
+    if: needs.prepare.outputs.state == 'SOURCE_READY' && needs.prepare.outputs.build_new == 'true'
+    steps:
+    - run: 'echo ''LAB_SCHEDULER_STUB_ONLY: candidate-package'''
+  candidate-recover:
+    name: candidate-recover
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs:
+    - prepare
+    - candidate-package
+    outputs:
+      seal_sha256: ${{ steps.seal.outputs.sha256 }}
+      seal_index: ${{ steps.seal.outputs.index }}
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.prepare.outputs.state == 'SOURCE_READY' &&
+      ((needs.candidate-package.result == 'success' && needs.prepare.outputs.build_new == 'true') || (needs.candidate-package.result
+      == 'skipped' && needs.prepare.outputs.build_new == 'false')) }}
+    steps:
+    - name: Synthetic seal
+      id: seal
+      shell: bash
+      run: "python3 - <<'PY'\nimport os,json\ncase=os.environ['CASE']\nvalues={'sha256':'a'*64,'index':'fixture'}\n\
+        with open(os.environ['GITHUB_OUTPUT'],'a') as out:\n    for k,v in values.items():out.write(f'{k}={v}\\\
+        n')\nPY"
+      env:
+        CASE: ${{ inputs.case }}
+  candidate-bind:
+    name: candidate-bind
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs:
+    - prepare
+    - candidate-recover
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.prepare.outputs.state == 'SOURCE_READY' &&
+      needs.candidate-recover.result == 'success' && needs.candidate-recover.outputs.seal_sha256 != '' && 'unified'
+      == 'unified' && 'true' == 'true' && github.repository == 'vanishs/boxweave-release-lab' && github.repository_id
+      == '1482746081' && github.ref == 'refs/heads/probe/pr299-release-resume-scheduler' }}
+    steps:
+    - run: 'echo ''LAB_SCHEDULER_STUB_ONLY: candidate-bind'''
+  native-plan:
+    name: native-plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs:
+    - prepare
+    - candidate-recover
+    - candidate-bind
+    outputs:
+      selection: ${{ steps.plan.outputs.selection }}
+      n2_modes: ${{ steps.plan.outputs.n2_modes }}
+      n2_needed: ${{ steps.plan.outputs.n2_needed }}
+      s25_needed: ${{ steps.plan.outputs.s25_needed }}
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.prepare.outputs.state == 'SOURCE_READY' &&
+      needs.candidate-recover.result == 'success' && needs.candidate-bind.result == 'success' && needs.prepare.outputs.lightweight_rc
+      != 'true' }}
+    steps:
+    - name: Synthetic plan
+      id: plan
+      shell: bash
+      run: "python3 - <<'PY'\nimport os,json\ncase=os.environ['CASE']\nmodes=[] if case=='all-reused' else ['scoped','scoped-delete-wal-after']\
+        \ if case=='new' else ['scoped-delete-wal-after']\nvalues={'selection':'synthetic-scheduling-only','n2_modes':json.dumps(modes,separators=(',',':')),'n2_needed':str(bool(modes)).lower(),'s25_needed':str(case\
+        \ in ('new','unexpected-skip')).lower()}\nwith open(os.environ['GITHUB_OUTPUT'],'a') as out:\n    for k,v\
+        \ in values.items():out.write(f'{k}={v}\\n')\nPY"
+      env:
+        CASE: ${{ inputs.case }}
+  prepared-n2:
+    name: prepared-n2-${{ matrix.mode }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs:
+    - prepare
+    - candidate-recover
+    - candidate-bind
+    - native-plan
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: ${{ fromJSON(needs.native-plan.outputs.n2_modes) }}
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.prepare.outputs.state == 'SOURCE_READY' &&
+      needs.candidate-recover.result == 'success' && needs.candidate-bind.result == 'success' && needs.prepare.outputs.lightweight_rc
+      != 'true' && needs.native-plan.result == 'success' && needs.native-plan.outputs.n2_needed == 'true' }}
+    steps:
+    - name: Synthetic lane
+      id: lane
+      shell: bash
+      run: 'python3 - <<''PY''
+
+        import os
+
+        print(''LAB_FIXTURE_LANE'',os.environ[''MODE''])
+
+        if os.environ[''CASE'']==''failed-lane'': raise SystemExit(''INTENTIONAL_FIXTURE_LANE_FAILURE'')
+
+        PY'
+      env:
+        MODE: ${{ matrix.mode }}
+        CASE: ${{ inputs.case }}
+  prepared-s25:
+    name: prepared-s25
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs:
+    - prepare
+    - candidate-recover
+    - candidate-bind
+    - native-plan
+    if: ${{ (!cancelled() && needs.prepare.result == 'success' && needs.prepare.outputs.state == 'SOURCE_READY'
+      && needs.candidate-recover.result == 'success' && needs.candidate-bind.result == 'success' && needs.prepare.outputs.lightweight_rc
+      != 'true' && needs.native-plan.result == 'success' && needs.native-plan.outputs.s25_needed == 'true') && inputs.case
+      != 'unexpected-skip' }}
+    steps:
+    - run: 'echo ''LAB_SCHEDULER_STUB_ONLY: prepared-s25'''
+  prepared-crosswalk:
+    name: prepared-crosswalk
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs:
+    - prepare
+    - candidate-recover
+    - candidate-bind
+    - native-plan
+    - prepared-n2
+    - prepared-s25
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.prepare.outputs.state == 'SOURCE_READY' &&
+      needs.candidate-recover.result == 'success' && needs.candidate-bind.result == 'success' && needs.native-plan.result
+      == 'success' && ((needs.native-plan.outputs.n2_needed == 'true' && needs.prepared-n2.result == 'success')
+      || (needs.native-plan.outputs.n2_needed == 'false' && needs.prepared-n2.result == 'skipped')) && ((needs.native-plan.outputs.s25_needed
+      == 'true' && needs.prepared-s25.result == 'success') || (needs.native-plan.outputs.s25_needed == 'false' &&
+      needs.prepared-s25.result == 'skipped')) && needs.prepare.outputs.lightweight_rc != 'true' }}
+    steps:
+    - run: 'echo ''LAB_SCHEDULER_STUB_ONLY: prepared-crosswalk'''
+  acceptance-bind:
+    name: acceptance-bind
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs:
+    - prepare
+    - candidate-bind
+    - native-plan
+    - prepared-crosswalk
+    outputs:
+      report_sha256: ${{ steps.bind.outputs.report_sha256 }}
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.prepare.outputs.state == 'SOURCE_READY' &&
+      needs.prepare.outputs.lightweight_rc != 'true' && needs.candidate-bind.result == 'success' && needs.native-plan.result
+      == 'success' && needs.prepared-crosswalk.result == 'success' && 'unified' == 'unified' && 'true' == 'true'
+      && github.repository == 'vanishs/boxweave-release-lab' && github.repository_id == '1482746081' && github.ref
+      == 'refs/heads/probe/pr299-release-resume-scheduler' }}
+    steps:
+    - name: Synthetic bind
+      id: bind
+      shell: bash
+      run: "python3 - <<'PY'\nimport os,json\ncase=os.environ['CASE']\nvalues={'report_sha256':'b'*64}\nwith open(os.environ['GITHUB_OUTPUT'],'a')\
+        \ as out:\n    for k,v in values.items():out.write(f'{k}={v}\\n')\nPY"
+      env:
+        CASE: ${{ inputs.case }}
+  publication-review:
+    name: publication-review
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs:
+    - validate-inputs
+    - prepare
+    - candidate-bind
+    - prepared-crosswalk
+    - acceptance-bind
+    outputs:
+      publication_environment: ${{ steps.packet.outputs.publication_environment }}
+      lightweight_rc: ${{ steps.packet.outputs.lightweight_rc }}
+      closeout_only: ${{ steps.packet.outputs.closeout_only }}
+    if: always() && !cancelled() && needs.validate-inputs.result == 'success' && 'unified' == 'unified' && inputs.retire_intent
+      == '' && inputs.diagnose_intent == '' && !inputs.review_capture_only && 'true' == 'true' && github.repository
+      == 'vanishs/boxweave-release-lab' && github.repository_id == '1482746081' && github.ref == 'refs/heads/probe/pr299-release-resume-scheduler'
+      && ((inputs.resume_publication != '' && inputs.resume == '' && needs.prepare.result == 'skipped') || (inputs.resume_publication
+      == '' && 'true' == 'true' && needs.prepare.result == 'success' && ((needs.prepare.outputs.lightweight_rc ==
+      'true' && needs.candidate-bind.result == 'success') || (needs.prepare.outputs.lightweight_rc != 'true' &&
+      needs.prepared-crosswalk.result == 'success' && needs.acceptance-bind.result == 'success'))))
+    steps:
+    - name: Synthetic packet
+      id: packet
+      shell: bash
+      run: "python3 - <<'PY'\nimport os,json\ncase=os.environ['CASE']\nvalues={'publication_environment':'' if case=='closeout-resume'\
+        \ else 'boxweave-release-publication','lightweight_rc':str(case=='lightweight').lower(),'closeout_only':str(case=='closeout-resume').lower()}\n\
+        with open(os.environ['GITHUB_OUTPUT'],'a') as out:\n    for k,v in values.items():out.write(f'{k}={v}\\\
+        n')\nPY"
+      env:
+        CASE: ${{ inputs.case }}
+  publish-prepared:
+    name: publish-prepared
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs:
+    - validate-inputs
+    - prepare
+    - candidate-bind
+    - prepared-crosswalk
+    - acceptance-bind
+    - publication-review
+    if: always() && !cancelled() && needs.validate-inputs.result == 'success' && needs.publication-review.result
+      == 'success' && (needs.publication-review.outputs.publication_environment == 'boxweave-release-publication'
+      || needs.publication-review.outputs.publication_environment == 'boxweave-release-preparation') && 'unified'
+      == 'unified' && inputs.retire_intent == '' && inputs.diagnose_intent == '' && !inputs.review_capture_only
+      && 'true' == 'true' && github.repository == 'vanishs/boxweave-release-lab' && github.repository_id == '1482746081'
+      && github.ref == 'refs/heads/probe/pr299-release-resume-scheduler' && ((inputs.resume_publication != '' &&
+      inputs.resume == '' && needs.prepare.result == 'skipped') || (inputs.resume_publication == '' && 'true' ==
+      'true' && needs.prepare.result == 'success' && ((needs.prepare.outputs.lightweight_rc == 'true' && needs.candidate-bind.result
+      == 'success') || (needs.prepare.outputs.lightweight_rc != 'true' && needs.prepared-crosswalk.result == 'success'
+      && needs.acceptance-bind.result == 'success'))))
+    steps:
+    - run: 'echo ''LAB_SCHEDULER_STUB_ONLY: publish-prepared'''
+  closeout:
+    name: closeout
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs:
+    - prepare
+    - publish-prepared
+    - publication-review
+    if: always() && !cancelled() && needs.publication-review.outputs.lightweight_rc != 'true' && 'unified' == 'unified'
+      && 'true' == 'true' && needs.publication-review.result == 'success' && (needs.publish-prepared.result == 'success'
+      || (inputs.resume_publication != '' && needs.publication-review.outputs.closeout_only == 'true' && needs.publish-prepared.result
+      == 'skipped')) && github.repository == 'vanishs/boxweave-release-lab' && github.repository_id == '1482746081'
+      && github.ref == 'refs/heads/probe/pr299-release-resume-scheduler'
+    steps:
+    - run: 'echo ''LAB_SCHEDULER_STUB_ONLY: closeout'''
+  retire-intent:
+    name: retire-intent
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs: validate-inputs
+    if: inputs.retire_intent != '' && !inputs.review_capture_only && inputs.diagnose_intent == '' && inputs.resume
+      == '' && inputs.resume_publication == '' && 'unified' == 'unified' && 'true' == 'true' && github.repository
+      == 'vanishs/boxweave-release-lab' && github.repository_id == '1482746081' && github.ref == 'refs/heads/probe/pr299-release-resume-scheduler'
+    steps:
+    - run: 'echo ''LAB_SCHEDULER_STUB_ONLY: retire-intent'''
+  diagnose-intent:
+    name: diagnose-intent
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs: validate-inputs
+    if: inputs.diagnose_intent != '' && inputs.retire_intent == '' && inputs.resume == '' && inputs.resume_publication
+      == '' && github.repository == 'vanishs/boxweave-release-lab' && github.repository_id == '1482746081' && github.ref
+      == 'refs/heads/probe/pr299-release-resume-scheduler'
+    steps:
+    - run: 'echo ''LAB_SCHEDULER_STUB_ONLY: diagnose-intent'''
+  terminal-outcome:
+    name: terminal-outcome
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs:
+    - validate-inputs
+    - capture
+    - prepare
+    - candidate-build
+    - candidate-package
+    - candidate-recover
+    - candidate-bind
+    - native-plan
+    - prepared-n2
+    - prepared-s25
+    - prepared-crosswalk
+    - acceptance-bind
+    - publication-review
+    - publish-prepared
+    - closeout
+    - retire-intent
+    - diagnose-intent
+    if: ${{ always() && !cancelled() }}
+    steps:
+    - name: Synthetic verify
+      id: verify
+      shell: bash
+      run: "python3 - <<'PY'\nimport os,json\ncase=os.environ['CASE']\nneeds=json.loads(os.environ['NEEDS'])\nactual={k:v['result']\
+        \ for k,v in needs.items()}\nexpected={k:'skipped' for k in actual}\nexpected['validate-inputs']='success'\n\
+        if case in ('publication-resume','closeout-resume'):\n    expected.update({'publication-review':'success','closeout':'success'})\n\
+        \    if case=='publication-resume':expected['publish-prepared']='success'\nelse:\n    expected.update({k:'success'\
+        \ for k in ('capture','prepare','candidate-recover','candidate-bind')})\n    if case in ('new','lightweight'):expected.update({'candidate-build':'success','candidate-package':'success'})\n\
+        \    if case=='lightweight':\n        expected.update({'publication-review':'success','publish-prepared':'success'})\n\
+        \    else:\n        expected['native-plan']='success'\n        if case!='all-reused':expected['prepared-n2']='failure'\
+        \ if case=='failed-lane' else 'success'\n        if case=='new':expected['prepared-s25']='success'\n   \
+        \     if case not in ('failed-lane','unexpected-skip'):\n            expected.update({k:'success' for k\
+        \ in ('prepared-crosswalk','acceptance-bind','publication-review','publish-prepared','closeout')})\nprint('SCHEDULER_CASE',case)\n\
+        print('ACTUAL',json.dumps(actual,sort_keys=True))\nprint('EXPECTED',json.dumps(expected,sort_keys=True))\n\
+        assert actual==expected, 'Unexpected actual scheduler result'\nif case not in ('failed-lane','unexpected-skip','publication-resume','closeout-resume','lightweight'):\n\
+        \    assert needs['acceptance-bind']['outputs']['report_sha256']=='b'*64\nif case in ('failed-lane','unexpected-skip'):\n\
+        \    assert needs['acceptance-bind']['outputs'].get('report_sha256','')==''\nprint('LAB_SCHEDULER_PROBE_PASS',case,'NOT_NATIVE_OR_PUBLICATION_ACCEPTANCE')\n\
+        \nPY"
+      env:
+        CASE: ${{ inputs.case }}
+        NEEDS: ${{ toJSON(needs) }}

@@ -1,0 +1,38 @@
+# Read-only scheduler simulation, NOT native, journal, approval, or publication proof.
+# Derived from exact BoxWeave production workflow commit e2605076340d45c3621d335a259a2abf178eb37a
+# workflow SHA-256 4ef3398825f3f31ac63348addbb3242b532ff6ec6f6688cf132e8a2f7f60f138
+# Original needs/if/matrix preserved; isolated scope, fixture vars/outputs and one injected skip/failure.
+# No secret, protected Environment, token mint, checkout, release, tag or journal write.
+name: PR299 isolated synthetic scheduler probe
+'on':
+  push:
+    branches:
+    - probe/pr299-release-resume-scheduler
+    paths:
+    - .github/workflows/pr299-scheduler-probe.yml
+    - .github/workflows/pr299-scheduler-dag.yml
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: github.repository == 'vanishs/boxweave-release-lab' && github.repository_id == '1482746081' && github.ref
+      == 'refs/heads/probe/pr299-release-resume-scheduler'
+    strategy:
+      fail-fast: false
+      matrix:
+        case:
+        - new
+        - mixed
+        - all-reused
+        - unexpected-skip
+        - failed-lane
+        - publication-resume
+        - closeout-resume
+        - lightweight
+    uses: ./.github/workflows/pr299-scheduler-dag.yml
+    with:
+      case: ${{ matrix.case }}
+      resume: ${{ (matrix.case == 'mixed' || matrix.case == 'all-reused' || matrix.case == 'unexpected-skip' ||
+        matrix.case == 'failed-lane') && 'fixture' || '' }}
+      resume_publication: ${{ (matrix.case == 'publication-resume' || matrix.case == 'closeout-resume') && 'fixture'
+        || '' }}
